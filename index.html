@@ -84,13 +84,13 @@ h2{font-size:19px;line-height:1.6;margin:0 0 14px;color:#fff;border-bottom:3px s
 .lbh{background:#0f131a;color:#6b7686;font-size:11px;font-weight:700}
 .lbh b,.lbh .lbp{color:#6b7686;font-weight:700;font-size:11px}
 </style>
-<div id="tb"><div class="bn">My Study</div><div class="bc"><button class="tb-b" id="tbA" onclick="go(()=>account())">حساب</button><button class="tb-b" id="tbE"onclick="go(()=>errors())">الأخطاء</button><button class="tb-b tb-n" id="tbN" onclick="go(()=>notesScreen())" aria-label="الإشعارات"><span class="tb-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="tb-nt" id="tbNt">إشعارات</span><span class="bdg" id="tbNb">0</span></button><div class="tb-l" role="group" aria-label="Language"><button id="tbAr" onclick="setLang('ar')" title="العربية">ع</button><button id="tbEn" onclick="setLang('en')" title="English">EN</button></div></div></div>
+<div id="tb"><div class="bn">My Study</div><div class="bc"><button class="tb-b" id="tbA" onclick="go(()=>account())">حساب</button><button class="tb-b" id="tbE" onclick="go(()=>errors())">الأخطاء</button><button class="tb-b tb-n" id="tbN" onclick="go(()=>notesScreen())" aria-label="الإشعارات"><span class="tb-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="tb-nt" id="tbNt">إشعارات</span><span class="bdg" id="tbNb">0</span></button><div class="tb-l" role="group" aria-label="Language"><button id="tbAr" onclick="setLang('ar')" title="العربية">ع</button><button id="tbEn" onclick="setLang('en')" title="English">EN</button></div></div></div>
 <header><div class="b">My Study</div><div class="t" id="sub">لخّص · اختبر نفسك · اتعلم من غلطك</div></header>
 <main id="a"></main>
 <script>
 window.DATA=window.DATA||{};window.CONTENT=window.CONTENT||{};window.QUIZ=window.QUIZ||{};
 /* Google sign-in via Firebase Authentication (popup). Non-empty = sign-in required. */
-const GOOGLE_ID="firebase";
+const GOOGLE_ID="387989862311-jg325pf36esheaerjvv02c0jba7dalmn.apps.googleusercontent.com";
 let LANG="ar";
 try{if(localStorage.getItem("ms1lang")==="en")LANG="en"}catch(e){}
 const S={
@@ -221,7 +221,7 @@ showQ()}
 function group(n,gi,k){const g=GROUP[n][gi],ss=g[1].split(",");
 if(ss.length===1){return section(n,ss[0],0,k)}
 el('<h2 style="color:'+col(k)+'">'+en(g[0])+'</h2><div class="g">'+ss.map((x,i)=>cd(en(x),"go(()=>section(\'"+n+"\',\'"+x+"\',"+i+","+k+"))",bg(i))).join("")+'</div>'+bt(t("back")))}
-function section(n,x,i,k){
+functionsection(n,x,i,k){
 if(x==="نصوص"){el('<h2 style="color:'+col(i)+'">'+en("النصوص")+'</h2><div class="g">'+UNITS.map((u,j)=>cd(en(u),"go(()=>unit(\'"+n+"\',"+j+","+k+"))",bg(j))).join("")+'</div>'+bt(t("back")));return}
 const L=(secsOf(n)[x])||[];
 el('<h2 style="color:'+col(i)+'">'+en(n)+' — '+en(x)+'</h2>'+(L.length?L.map(y=>row(n,x,y,i)).join(""):'<div class="n">'+t("soon")+'</div>')+bt(t("back")))}
@@ -249,7 +249,8 @@ el('<h2 style="color:'+col(Q.i)+'">'+dt+' — '+t("q")+' '+(Q.p+1)+' '+t("of")+'
 +'<div class="q"><p>'+q.q+'</p>'+q.o.map((o,j)=>'<div class="o" id="o'+j+'" onclick="ans('+j+')">'+o+'</div>').join("")+'</div>'+bt(t("exit")));
 if(Q.ex)startTimer()}
 function startTimer(){clearInterval(TID);TID=setInterval(()=>{const e=document.getElementById("tm");if(!e){clearInterval(TID);return}Q.t--;if(Q.t<=0){clearInterval(TID);fin();return}const m=Math.floor(Q.t/60),s=Q.t%60;e.textContent="⏱ "+m+":"+(s<10?"0":"")+s},1000)}
-function ans(j){const q=Q.qs[Q.p];document.querySelectorAll(".o").forEach(e=>e.onclick=0);document.getElementById("o"+q.a).classList.add("r");
+function ans(j){const q=Q.qs[Q.p];document.querySelectorAll(".o").forEach(e=>e.onclick=0);
+document.getElementById("o"+q.a).classList.add("r");
 if(j!==q.a){document.getElementById("o"+j).classList.add("w");Q.w.push(q)}else Q.sc++;
 setTimeout(()=>{Q.p++;if(Q.p<Q.qs.length)showQ();else fin()},700)}
 function fin(){clearInterval(TID);Q.live=0;const s=store(),kk=key(Q.n,Q.sec,Q.x),p=Math.round(Q.sc/Q.qs.length*100);
@@ -297,15 +298,19 @@ function gCard(me){const ini=((me.name||"?").trim().charAt(0)||"?");
 return '<div class="gm"><div class="gav">'+esc(ini)+(me.pic?'<img src="'+esc(me.pic)+'" alt="" onerror="this.remove()">':'')+'</div>'
 +'<div style="min-width:0;flex:1"><b style="display:block;font-size:15px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(me.name||"")+'</b>'
 +'<span style="font-size:12px;color:#9aa5b8;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(me.email||"")+'</span></div>'
-+'<button class="k" style="margin:0" onclick="gOut()">'+t("gout")+'</button></div>'
-+((FB.ready&&FB.auth&&!FB.auth.currentUser)?'<button class="k" style="display:block;width:100%;margin:10px 0 0;border-color:#7c5cff;color:#c9b6ff" onclick="fbPopup()">'+(LANG==="en"?"Connect to the server":"اربط الحساب بالسيرفر")+'</button>':'')}
++'<button class="k" style="margin:0" onclick="gOut()">'+t("gout")+'</button></div>'}
 let GLOAD=0,GINIT=0;
-function gInit(){if(!GOOGLE_ID)return;gRender()}
-function gRender(){const lbl=LANG==="en"?"Sign in with Google":"تسجيل الدخول بحساب جوجل";
+function gInit(){if(!GOOGLE_ID)return;
+if(window.google&&google.accounts&&google.accounts.id){gRender();return}
+if(GLOAD)return;GLOAD=1;
+const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;s.defer=true;
+s.onload=function(){gRender()};s.onerror=function(){GLOAD=0};document.head.appendChild(s)}
+function gRender(){if(!(window.google&&google.accounts&&google.accounts.id))return;
+if(!GINIT){google.accounts.id.initialize({client_id:GOOGLE_ID,callback:gOn});GINIT=1}
 ["gbtn","gbtnG"].forEach(function(id){const e=document.getElementById(id);
 if(!e||e.getAttribute("data-g"))return;
-e.setAttribute("data-g","1");
-e.innerHTML='<button class="k" style="width:100%;padding:13px 16px;font-size:14px;border-color:#7c5cff;color:#c9b6ff" onclick="fbPopup()">'+lbl+'</button>'});
+e.setAttribute("data-g","1");e.innerHTML="";
+google.accounts.id.renderButton(e,{theme:"filled_black",size:"large",shape:"pill",text:"signin_with",locale:LANG==="en"?"en":"ar",width:260})});
 const m=document.getElementById("gmsg");if(m)m.textContent=t("gate_note")}
 function gateOn(){return !!GOOGLE_ID&&!ACC&&location.hash!=="#local"}
 function hideGate(){const g=document.getElementById("gate");if(g){g.style.display="none";g.innerHTML=""}
@@ -318,21 +323,18 @@ g.innerHTML='<div class="gk"><div class="gt">'+t("hero")+'</div><div class="gs">
 +'<button id="gEn" class="'+(LANG==="en"?"on":"")+'" onclick="setLang(\'en\')">EN</button></div></div>';
 g.style.display="flex";document.body.style.overflow="hidden";
 gInit();setTimeout(gFail,8000)}
-function gFail(){if(!gateOn())return;const e=document.getElementById("gbtnG");if(e&&e.children.length)return;gRender()}
-function gRetry(){gRender()}
+function gFail(){if(!gateOn())return;
+const e=document.getElementById("gbtnG"),ok=window.google&&google.accounts&&google.accounts.id;
+if(ok&&e&&e.children.length)return;
+const m=document.getElementById("gmsg");
+if(m)m.innerHTML=t("gate_fail")+' <span style="cursor:pointer;color:#7c5cff;font-weight:700" onclick="gRetry()">'+t("retry")+'</span>'}
+function gRetry(){GLOAD=0;const m=document.getElementById("gmsg");if(m)m.textContent=t("gate_note");gInit();setTimeout(gFail,6000)}
 function jwtPay(t){try{let b=String(t||"").split(".")[1];if(!b)return null;
 b=b.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
 return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))))}catch(e){return null}}
-function gOn(u){if(!u)return;
-const pd=(u.providerData&&u.providerData[0])||{},sub=pd.uid||u.uid;
-if(!sub)return;
-const pr=prof();pr.g[sub]={name:u.displayName||pd.displayName||"",email:u.email||pd.email||"",pic:u.photoURL||pd.photoURL||""};pr.cur=sub;saveProf(pr);
-ACC=sub;badge();hideGate();H=[home];home();fbWrite()}
-function fbErr(msg){const m=document.getElementById("gmsg");if(m)m.textContent=msg}
-function fbPopup(){if(!GOOGLE_ID)return;
-if(!FB.ready){fbLoad();fbErr(LANG==="en"?"Connecting to the server…":"بيتصل بالسيرفر…");let n=0;
-const w=setInterval(function(){n++;if(FB.ready){clearInterval(w);fbPopup()}else if(n>20){clearInterval(w);fbErr(LANG==="en"?"Server unreachable":"مش قادر أوصل للسيرفر")}},500);return}
-try{FB.auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider()).catch(function(e){fbErr((LANG==="en"?"Sign-in failed: ":"فشل تسجيل الدخول: ")+((e&&e.code)||""))})}catch(e){fbErr(String((e&&e.message)||e))}}
+function gOn(r){const p=jwtPay(r&&r.credential);if(!p||!p.sub)return;
+const pr=prof();pr.g[p.sub]={name:p.name||"",email:p.email||"",pic:p.picture||""};pr.cur=p.sub;saveProf(pr);
+ACC=p.sub;badge();hideGate();H=[home];home();fbSignIn(r&&r.credential)}
 function gOut(){const pr=prof();pr.cur=null;saveProf(pr);ACC=null;
 try{if(FB.auth)FB.auth.signOut()}catch(e){}
 try{if(window.google&&google.accounts&&google.accounts.id)google.accounts.id.disableAutoSelect()}catch(e){}
@@ -373,8 +375,7 @@ function fbInit(){try{
 if(!(window.firebase&&firebase.initializeApp)){FB.loading=0;return}
 if(!firebase.apps||!firebase.apps.length)firebase.initializeApp(FB.cfg);
 FB.auth=firebase.auth();FB.db=firebase.firestore();FB.ready=1;
-try{FB.auth.getRedirectResult().then(function(res){if(res&&res.user)gOn(res.user)}).catch(function(e){fbErr((LANG==="en"?"Sign-in failed: ":"فشل تسجيل الدخول: ")+((e&&e.code)||""))})}catch(e){}
-try{FB.auth.onAuthStateChanged(function(u){if(u&&!ACC){gOn(u);return}if(LB.v&&LB.v===NAV)lbLoad(LB.v)})}catch(e){}
+try{FB.auth.onAuthStateChanged(function(u){if(LB.v&&LB.v===NAV)lbLoad(LB.v)})}catch(e){}
 if(FB.pendingTok){const tk=FB.pendingTok;FB.pendingTok=null;fbSignIn(tk)}
 }catch(e){FB.ready=0;FB.loading=0}}
 function fbSignIn(tok){if(!tok)return;
