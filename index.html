@@ -1,24 +1,37 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Study</title><style>
-*{box-sizing:border-box}body{font-family:system-ui,Tahoma,sans-serif;background:#0a0d12;margin:0;padding:16px;color:#e8ecf2}
+*{box-sizing:border-box}body{font-family:system-ui,Tahoma,sans-serif;background:#0a0d12;margin:0;padding:62px 16px 16px;color:#e8ecf2}
+#tb{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(10,13,18,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #1e2630}
+#tb .bn{font-size:14px;font-weight:800;color:#fff;letter-spacing:.3px}
+#tb .bc{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
+.tb-n{display:inline-flex;align-items:center;gap:5px;position:relative}
+.tb-ic{display:inline-flex;align-items:center;line-height:1}
+.bdg{position:absolute;top:-6px;inset-inline-end:-6px;min-width:16px;height:16px;border-radius:9px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;line-height:16px;text-align:center;padding:0 4px;display:none}
+.tb-b{background:#12161d;border:1px solid #1e2630;border-radius:10px;color:#c9d1de;font-family:inherit;font-size:12.5px;font-weight:700;padding:7px 11px;cursor:pointer;white-space:nowrap}
+.tb-b:hover{border-color:#7c5cff;color:#fff}
+.tb-l{display:flex;border:1px solid #1e2630;border-radius:10px;overflow:hidden;background:#12161d}
+.tb-l button{background:transparent;border:0;color:#9aa5b8;font-family:inherit;font-size:12px;font-weight:800;padding:7px 10px;cursor:pointer;line-height:1.2}
+.tb-l button.on{background:#ff7a1a;color:#fff}
+@media(max-width:560px){#tb .bn{display:none}}
+@media(max-width:430px){#tb{gap:5px;padding:8px}#tb .bc{gap:5px}.tb-b{padding:7px 8px;font-size:12px}.tb-l button{padding:7px 8px;font-size:11.5px}}
+@media(max-width:400px){.tb-nt{display:none}}
 header{max-width:760px;margin:0 auto 16px;display:flex;align-items:baseline;gap:10px}
-.b{font-size:23px;font-weight:800;color:#fff}.t{font-size:11px;color:#ff7a1a;font-weight:700}
+.b{font-size:23px;font-weight:800;color:#fff;white-space:nowrap}.t{font-size:11px;color:#ff7a1a;font-weight:700;line-height:1.5}
 main{max-width:760px;margin:auto}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .c{border-radius:16px;padding:18px 14px;text-align:center;font-size:16px;font-weight:700;color:#fff;cursor:pointer;border:1px solid #1e2630}
-h2{font-size:19px;margin:0 0 14px;color:#fff;border-bottom:3px solid #ff7a1a;padding-bottom:6px;display:inline-block}
+h2{font-size:19px;line-height:1.6;margin:0 0 14px;color:#fff;border-bottom:3px solid #ff7a1a;padding-bottom:6px;display:inline-block}
 .k{background:#12161d;border:1px solid #1e2630;border-radius:10px;color:#c9d1de;font-size:14px;font-weight:600;cursor:pointer;padding:9px 16px;margin-top:18px}
 .n{background:#12161d;border:1px solid #1e2630;border-radius:12px;padding:12px;font-size:13px;color:#9aa5b8;margin-top:16px}
 .l{background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
 .s{display:flex;justify-content:space-between;align-items:center;background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:18px;margin-bottom:12px;font-size:19px;font-weight:700;cursor:pointer}
 .o1{color:#22c55e;font-weight:700;font-size:13px}
 .x{background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:16px;color:#dfe5ee}
-.x h3{color:#fff;font-size:17px;margin:16px 0 6px;padding:8px 10px;background:#1a2130;border-right:4px solid #ff7a1a}
+.x h3{color:#fff;font-size:17px;margin:16px 0 6px;padding:8px 10px;background:#1a2130;border-inline-end:4px solid #ff7a1a}
 .x p{margin:6px 0;line-height:2;font-size:16px}
-.x p.p{padding-right:16px;position:relative}
-.x p.p:before{content:"•";color:#7c5cff;position:absolute;right:0}
-.btn{background:#7c5cff;color:#fff;border:0;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:14px}
-.btn.g{background:#ff7a1a}
-.q{background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:18px}
+.x p.p{padding-inline-start:16px;position:relative}
+.x p.p:before{content:"•";color:#7c5cff;position:absolute;inset-inline-start:0}
+.btn{background:#7c5cff;color:#fff;border:0;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:14px;font-family:inherit}
+.btn.g{background:#ff7a1a}.q{background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:18px}
 .q p{margin:0 0 12px;color:#fff;font-weight:700;line-height:1.8;font-size:17px}
 .o{border:1px solid #1e2630;background:#0f131a;border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;font-size:15px}
 .o.r{border-color:#22c55e;background:#0f2418;color:#c7f5d8}
@@ -26,74 +39,206 @@ h2{font-size:19px;margin:0 0 14px;color:#fff;border-bottom:3px solid #ff7a1a;pad
 .r{text-align:center;background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:24px}
 .r b{font-size:34px;color:#ff7a1a;display:block;margin:6px 0}
 .tm{text-align:center;font-size:17px;font-weight:800;color:#ff7a1a;background:#12161d;border:1px solid #1e2630;border-radius:12px;padding:10px;margin-bottom:12px}
+.ac{background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:14px}
+.ac label{display:block;font-size:12px;font-weight:700;color:#9aa5b8;margin-bottom:8px}
+.ac input{width:100%;background:#0f131a;border:1px solid #1e2630;border-radius:12px;color:#e8ecf2;font-family:inherit;font-size:15px;padding:11px 13px}
+.gbx{margin:0 0 12px;min-height:44px}
+.gm{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.gav{position:relative;width:38px;height:38px;flex:0 0 auto;border-radius:50%;background:#1a2130;color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.st{background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:14px;text-align:center}
+.st b{display:block;font-size:24px;color:#ff7a1a;margin-bottom:4px}
+.st span{font-size:11.5px;color:#9aa5b8;font-weight:700}
 </style>
-<header><div class="b">My Study</div><div class="t">لخّص · اختبر نفسك · اتعلم من غلطك</div></header>
+<div id="tb"><div class="bn">My Study</div><div class="bc"><button class="tb-b" id="tbA" onclick="go(()=>account())">حساب</button><button class="tb-b" id="tbE" onclick="go(()=>errors())">الأخطاء</button><button class="tb-b tb-n" id="tbN" onclick="go(()=>notesScreen())" aria-label="الإشعارات"><span class="tb-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="tb-nt" id="tbNt">إشعارات</span><span class="bdg" id="tbNb">0</span></button><div class="tb-l" role="group" aria-label="Language"><button id="tbAr" onclick="setLang('ar')" title="العربية">ع</button><button id="tbEn" onclick="setLang('en')" title="English">EN</button></div></div></div>
+<header><div class="b">My Study</div><div class="t" id="sub">لخّص · اختبر نفسك · اتعلم من غلطك</div></header>
 <main id="a"></main>
 <script>
 window.DATA=window.DATA||{};window.CONTENT=window.CONTENT||{};window.QUIZ=window.QUIZ||{};
-const en=s=>s;
+/* Google sign-in: paste your OAuth client ID here, e.g. "123-abc.apps.googleusercontent.com". Empty = local profile only. */
+const GOOGLE_ID="";
+let LANG="ar";
+try{if(localStorage.getItem("ms1lang")==="en")LANG="en"}catch(e){}
+const S={
+ar:{account:"حساب",mistakes:"الأخطاء",back:"رجوع",hero:"البكالوريا",batch:"دفعة 2027",
+sub:"لخّص · اختبر نفسك · اتعلم من غلطك",learn:"اتعلم من غلطك",open:"افتحه",
+soon:"الدروس هتتضاف قريب.",exam:"امتحان",questions:"أسئلة",
+exam_locked:"الامتحان هيتفتح لما الدروس التلاتة تخلص.",test:"اختبر نفسك",exit:"خروج",q:"سؤال",of:"من",
+exam_res:"نتيجة الامتحان",grade:"درجتك",correct_of:"صح من",see:"شوف غلطاتك",no_mistakes:"مفيش غلطات محفوظة لسه. اختبر نفسك في أي درس.",soon_sum:"التلخيص هيتضاف قريب.",
+soon_q:"الأسئلة هتتضاف قريب.",no_q:"مفيش أسئلة لسه.",correct:"الصح:",
+name:"الاسم",name_ph:"اكتب اسمك",save:"حفظ",saved:"اتحفظ ✓",profile:"حسابك",
+done:"خلصتها",avg:"متوسط الدرجات",wrongs:"أسئلة في الأخطاء",last:"آخر نتائجك",
+reset:"تصفير التقدّم",reset_q:"متأكد؟ ده هيمسح كل الدرجات والأخطاء اللي محفوظة.",
+local:"البيانات دي محفوظة على الجهاز ده بس.",noprog:"لسه مفيش تقدّم. ابدأ من أي مادة.",
+notes:"الإشعارات",qcount:"الأسئلة",gneed:"تسجيل الدخول بجوجل مش مفعّل لسه.",gout:"خروج",
+gimp:"استخدم تقدّمي المحلي في الحساب ده",gown:"التقدّم ده محفوظ للحساب ده على الجهاز ده.",no_notes:"مفيش إشعارات لسه. أول ما تخلص درس أو امتحان هتلاقي النتيجة هنا.",
+clear_notes:"مسح الإشعارات",note_clr_q:"متأكد؟ ده هيمسح كل الإشعارات.",note_res:"نتيجة جديدة",note_wrong:"أسئلة جديدة في الأخطاء"},
+en:{account:"Account",mistakes:"Mistakes",back:"Back",hero:"Baccalaureate",batch:"Class of 2027",
+sub:"Summaries · Quizzes · Mistakes",learn:"Learn from your mistakes",open:"Open",
+soon:"Lessons coming soon.",exam:"Exam",questions:"questions",
+exam_locked:"The exam opens when the three lessons are done.",test:"Test yourself",exit:"Exit",q:"Question",of:"of",
+exam_res:"Exam result",grade:"Your score",correct_of:"correct out of",see:"See your mistakes",
+no_mistakes:"No saved mistakes yet. Test yourself in any lesson.",soon_sum:"Summary coming soon.",
+soon_q:"Questions coming soon.",no_q:"No questions yet.",correct:"Correct:",
+name:"Name",name_ph:"Type your name",save:"Save",saved:"Saved ✓",profile:"Your account",
+done:"Completed",avg:"Average score",wrongs:"Saved mistakes",last:"Recent results",
+reset:"Reset progress",reset_q:"Sure? This clears every saved score and mistake.",
+local:"Saved on this device only.",noprog:"No progress yet. Start with any subject.",
+notes:"Notifications",qcount:"Questions",gneed:"Google sign-in isn't enabled yet.",gout:"Sign out",
+gimp:"Use my local progress in this account",gown:"This progress is saved for this account on this device.",no_notes:"Nothing yet. Finish a lesson or an exam and the result lands here.",
+clear_notes:"Clear notifications",note_clr_q:"Sure? This clears every notification.",note_res:"New result",note_wrong:"New saved mistakes"}
+};
+const t=k=>(S[LANG]&&S[LANG][k])||S.ar[k]||k;
+const NM={"اللغة العربية":"Arabic","اللغة الإنجليزية":"English","التاريخ":"History","الرياضيات":"Math","الفيزياء":"Physics","الكيمياء":"Chemistry","البرمجة":"Programming","العلوم المتكاملة":"Integrated Science","النصوص":"Texts","النحو والبلاغة والإملاء والتعبير":"Grammar, rhetoric, spelling & writing","النحو":"Grammar","بلاغة":"Rhetoric","إملاء":"Spelling","التعبير":"Writing","القصة":"Story","قواعد":"Grammar","كلمات":"Vocabulary","مهارات":"Skills","الوحدة الأولى":"Unit 1","الوحدة الثانية":"Unit 2","الوحدة الثالثة":"Unit 3"};
+const en=s=>(LANG==="en"&&NM[s])?NM[s]:s;
+const num=n=>LANG==="en"?String(n):("٠١٢٣٤٥٦٧٨٩"[n]||String(n));function savedTxt(n){if(LANG==="en")return n===1?"1 saved question":n+" saved questions";return n===0?"مفيش أسئلة محفوظة":n===1?"سؤال واحد محفوظ":n===2?"سؤالان محفوظان":n+" أسئلة محفوظة"}
 const C=[["#7c5cff","#9d7bff"],["#ff7a1a","#ff9b4d"]];
 const col=i=>C[i%2][0],bg=i=>"background:linear-gradient(135deg,"+C[i%2][0]+","+C[i%2][1]+")";
 const A=document.getElementById("a"),el=h=>A.innerHTML=h;
-const bt=t=>'<button class="k" onclick="back()">'+t+'</button>';
-const cd=(t,f,s)=>'<div class="c" style="'+s+'" onclick="'+f+'">'+t+'</div>';
+const bt=x=>'<button class="k" onclick="back()">'+x+'</button>';
+const cd=(x,f,s)=>'<div class="c" style="'+s+'" onclick="'+f+'">'+x+'</div>';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const B=["اللغة العربية","اللغة الإنجليزية","التاريخ"];
 const GROUP={"اللغة العربية":[["النصوص","نصوص"],["النحو والبلاغة والإملاء والتعبير","نحو,بلاغة,إملاء,تعبير"],["القصة","قصة"]]};
 const UNITS=["الوحدة الأولى","الوحدة الثانية","الوحدة الثالثة"];
 let H=[],Q={},TID=null;
 const key=(a,b,c)=>a+"|"+b+"|"+c;
-function store(){try{return JSON.parse(localStorage.ms1)||{done:{},wrong:{}}}catch(e){return{done:{},wrong:{}}}}
-function save(s){localStorage.setItem("ms1",JSON.stringify(s))}
-function go(f){clearInterval(TID);H.push(f);f()}function back(){clearInterval(TID);if(H.length>1)H.pop();H.at(-1)()}
+function prof(){try{const p=JSON.parse(localStorage.getItem("ms1p"))||{};if(!p.g||typeof p.g!=="object")p.g={};return p}catch(e){return{name:"",g:{},cur:null}}}
+function saveProf(p){try{localStorage.setItem("ms1p",JSON.stringify(p))}catch(e){}}
+let ACC=(function(){try{const p=prof();return (p.cur&&p.g[p.cur])?p.cur:null}catch(e){return null}})();
+function skey(){return ACC?("ms1.g."+ACC):"ms1"}
+function nkey(){return ACC?("ms1n.g."+ACC):"ms1n"}
+function store(){try{return JSON.parse(localStorage.getItem(skey()))||{done:{},wrong:{}}}catch(e){return{done:{},wrong:{}}}}
+function save(s){localStorage.setItem(skey(),JSON.stringify(s))}
+function go(f){clearInterval(TID);Q.live=0;H.push(f);f()}
+function back(){clearInterval(TID);Q.live=0;if(H.length>1)H.pop();H.at(-1)()}
 function secsOf(n){return ((window.DATA||{})[n]||{}).sections||{}}
 function unitLessons(n,u){return (secsOf(n)["نصوص"]||[]).slice(u*3,u*3+3)}
 function poolOf(n,u){const o=[];unitLessons(n,u).forEach(x=>((window.QUIZ||{})[key(n,"نصوص",x)]||[]).forEach(q=>o.push(q)));return o}
-function home(){const s=store();
-el('<div style="text-align:center;margin:6px 0 30px"><div style="font-family:Impact,sans-serif;font-size:clamp(34px,10vw,78px);line-height:1.1;background:linear-gradient(120deg,#7c5cff,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transparent">البكالوريا</div><div style="font-size:13px;font-weight:700;color:#c9d1de;margin-top:10px;border:1px solid #1e2630;border-radius:20px;display:inline-block;padding:5px 18px;background:#12161d">دفعة 2027</div></div>'+
-B.map((x,i)=>'<div class="s" style="border-right:6px solid '+col(i)+'" onclick="go(()=>subject(\''+x+'\','+i+'))"><span>'+en(x)+'</span><span style="color:'+col(i)+';font-size:22px">‹</span></div>').join("")+
-'<div class="n">اتعلم من غلطك: '+Object.keys(s.wrong).length+' سؤال محفوظ. <span style="cursor:pointer;color:#7c5cff" onclick="go(()=>errors())">افتحه</span></div>')}
+function home(){const s=store(),chev=LANG==="en"?"›":"‹";
+el('<div style="text-align:center;margin:6px 0 30px"><div style="font-family:Impact,sans-serif;font-size:clamp(34px,10vw,78px);line-height:1.1;background:linear-gradient(120deg,#7c5cff,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transparent">'+t("hero")+'</div><div style="font-size:13px;font-weight:700;color:#c9d1de;margin-top:10px;border:1px solid #1e2630;border-radius:20px;display:inline-block;padding:5px 18px;background:#12161d">'+t("batch")+'</div></div>'
++B.map((x,i)=>'<div class="s" style="border-inline-start:6px solid '+col(i)+'" onclick="go(()=>subject(\''+x+'\','+i+'))"><span>'+en(x)+'</span><span style="color:'+col(i)+';font-size:22px">'+chev+'</span></div>').join("")
++'<div class="n">'+t("learn")+': '+savedTxt(Object.keys(s.wrong).length)+'. <span style="cursor:pointer;color:#7c5cff" onclick="go(()=>errors())">'+t("open")+'</span></div>')}
 function subject(n,k){const d=(window.DATA||{})[n]||{};
-if(!d.sections){const L=d.lessons||[];el('<h2 style="color:'+col(k)+'">'+en(n)+'</h2>'+(L.length?L.map(x=>row(n,"",x,k)).join(""):'<div class="n">الدروس هتتضاف قريب.</div>')+bt("رجوع"));return}
+if(!d.sections){const L=d.lessons||[];el('<h2 style="color:'+col(k)+'">'+en(n)+'</h2>'+(L.length?L.map(x=>row(n,"",x,k)).join(""):'<div class="n">'+t("soon")+'</div>')+bt(t("back")));return}
 const g=GROUP[n];
-if(g){el('<h2 style="color:'+col(k)+'">'+en(n)+'</h2><div class="g">'+g.map((x,i)=>cd(x[0],"go(()=>group(\'"+n+"\',"+i+","+k+"))",bg(i))).join("")+'</div>'+bt("رجوع"));return}
-const ks=Object.keys(d.sections);
-el('<h2 style="color:'+col(k)+'">'+en(n)+'</h2><div class="g">'+ks.map((x,i)=>cd(en(x),"go(()=>section(\'"+n+"\',\'"+x+"\',"+i+","+k+"))",bg(i))).join("")+'</div>'+bt("رجوع"))}
+if(g){el('<h2 style="color:'+col(k)+'">'+en(n)+'</h2><div class="g">'+g.map((x,i)=>cd(en(x[0]),"go(()=>group(\'"+n+"\',"+i+","+k+"))",bg(i))).join("")+'</div>'+bt(t("back")));return}
+const ks=Object.keys(d.sections);el('<h2 style="color:'+col(k)+'">'+en(n)+'</h2><div class="g">'+ks.map((x,i)=>cd(en(x),"go(()=>section(\'"+n+"\',\'"+x+"\',"+i+","+k+"))",bg(i))).join("")+'</div>'+bt(t("back")))}
 function group(n,gi,k){const g=GROUP[n][gi],ss=g[1].split(",");
 if(ss.length===1){return section(n,ss[0],0,k)}
-el('<h2 style="color:'+col(k)+'">'+en(g[0])+'</h2><div class="g">'+ss.map((x,i)=>cd(en(x),"go(()=>section(\'"+n+"\',\'"+x+"\',"+i+","+k+"))",bg(i))).join("")+'</div>'+bt("رجوع"))}
+el('<h2 style="color:'+col(k)+'">'+en(g[0])+'</h2><div class="g">'+ss.map((x,i)=>cd(en(x),"go(()=>section(\'"+n+"\',\'"+x+"\',"+i+","+k+"))",bg(i))).join("")+'</div>'+bt(t("back")))}
 function section(n,x,i,k){
-if(x==="نصوص"){el('<h2 style="color:'+col(i)+'">النصوص</h2><div class="g">'+UNITS.map((u,j)=>cd(u,"go(()=>unit(\'"+n+"\',"+j+","+k+"))",bg(j))).join("")+'</div>'+bt("رجوع"));return}
+if(x==="نصوص"){el('<h2 style="color:'+col(i)+'">'+en("النصوص")+'</h2><div class="g">'+UNITS.map((u,j)=>cd(en(u),"go(()=>unit(\'"+n+"\',"+j+","+k+"))",bg(j))).join("")+'</div>'+bt(t("back")));return}
 const L=(secsOf(n)[x])||[];
-el('<h2 style="color:'+col(i)+'">'+en(n)+' — '+en(x)+'</h2>'+(L.length?L.map(y=>row(n,x,y,i)).join(""):'<div class="n">الدروس هتتضاف قريب.</div>')+bt("رجوع"))}
+el('<h2 style="color:'+col(i)+'">'+en(n)+' — '+en(x)+'</h2>'+(L.length?L.map(y=>row(n,x,y,i)).join(""):'<div class="n">'+t("soon")+'</div>')+bt(t("back")))}
 function unit(n,u,k){const L=unitLessons(n,u),pool=poolOf(n,u),cut=Math.ceil(pool.length/2);
-let ex='<div class="n">الامتحان هيتفتح لما الدروس التلاتة تخلص.</div>';
-if(pool.length>1){ex='<div class="g" style="margin-top:18px">'+[1,2].map(h=>{const c=h===1?cut:pool.length-cut;if(c<1)return"";return cd("امتحان "+(h===1?"١":"٢")+" · "+c+" سؤال","go(()=>exam(\'"+n+"\',"+u+","+h+","+k+"))",bg(h))}).join("")+'</div>'}
-el('<h2 style="color:'+col(u)+'">'+UNITS[u]+'</h2>'+L.map(x=>row(n,"نصوص",x,u)).join("")+ex+bt("رجوع"))}
+let ex='<div class="n">'+t("exam_locked")+'</div>';
+if(pool.length>1){ex='<div class="g" style="margin-top:18px">'+[1,2].map(h=>{const c=h===1?cut:pool.length-cut;if(c<1)return"";return cd(t("exam")+" "+(h===1?"١":"٢")+" · "+c+" "+t("questions"),"go(()=>exam(\'"+n+"\',"+u+","+h+","+k+"))",bg(h))}).join("")+'</div>'}
+el('<h2 style="color:'+col(u)+'">'+en(UNITS[u])+'</h2>'+L.map(x=>row(n,"نصوص",x,u)).join("")+ex+bt(t("back")))}
 function row(n,sec,x,i){const s=store(),kk=key(n,sec,x),d=s.done[kk]?' <span class="o1">✓ '+s.done[kk]+'</span>':"";
 return '<div class="l" style="border-inline-start:6px solid '+col(i)+'" onclick="go(()=>lesson(\''+n+'\',\''+sec+'\',\''+x+'\','+i+'))"><b>'+x+'</b>'+d+'</div>'}
 function fmt(t){return t.split("\n").map(l=>{const s=l.trim();if(!s)return"";if(/^[٠-٩]/.test(s))return'<h3>'+s+'</h3>';if(s[0]==="•")return'<p class="p">'+s.slice(1)+'</p>';return'<p>'+s+'</p>'}).join("")}
 function lesson(n,sec,x,i){const c=(window.CONTENT||{})[key(n,sec,x)],qs=(window.QUIZ||{})[key(n,sec,x)]||[];
-el('<h2 style="color:'+col(i)+'">'+x+'</h2><div class="x">'+(c?fmt(c):"التلخيص هيتضاف قريب.")+'</div>'+(qs.length?'<button class="btn" onclick="sq(\''+n+'\',\''+sec+'\',\''+x+'\','+i+')">اختبر نفسك ('+qs.length+' أسئلة)</button>':'<div class="n">الأسئلة هتتضاف قريب.</div>')+bt("رجوع"))}function exam(n,u,half,k){const pool=poolOf(n,u),cut=Math.ceil(pool.length/2);
+el('<h2 style="color:'+col(i)+'">'+x+'</h2><div class="x">'+(c?fmt(c):t("soon_sum"))+'</div>'
++(qs.length?'<button class="btn" onclick="sq(\''+n+'\',\''+sec+'\',\''+x+'\','+i+')">'+t("test")+' ('+qs.length+' '+t("questions")+')</button>':'<div class="n">'+t("soon_q")+'</div>')
++bt(t("back")))}
+function exam(n,u,half,k){const pool=poolOf(n,u),cut=Math.ceil(pool.length/2);
 const qs=half===1?pool.slice(0,cut):pool.slice(cut);
-if(!qs.length){el('<div class="n">مفيش أسئلة لسه.</div>'+bt("رجوع"));return}
-Q={n:n,sec:"امتحان",x:UNITS[u]+" — امتحان "+(half===1?"١":"٢"),i:k,qs:qs,p:0,sc:0,w:[],t:1800,ex:1};
+if(!qs.length){el('<div class="n">'+t("no_q")+'</div>'+bt(t("back")));return}
+Q={n:n,sec:"امتحان",x:UNITS[u]+" — امتحان "+(half===1?"١":"٢"),i:k,qs:qs,p:0,sc:0,w:[],t:1800,ex:1,u:u,h:half,live:1};
 showQ()}
-function sq(n,sec,x,i){Q={n:n,sec:sec,x:x,i:i,qs:(window.QUIZ||{})[key(n,sec,x)]||[],p:0,sc:0,w:[],ex:0};showQ()}
-function showQ(){const q=Q.qs[Q.p];
-el('<h2 style="color:'+col(Q.i)+'">'+Q.x+' — سؤال '+(Q.p+1)+' من '+Q.qs.length+'</h2>'+(Q.ex?'<div class="tm" id="tm">⏱ 30:00</div>':'')+'<div class="q"><p>'+q.q+'</p>'+q.o.map((o,j)=>'<div class="o" id="o'+j+'" onclick="ans('+j+')">'+o+'</div>').join("")+'</div>'+bt("خروج"));
+function sq(n,sec,x,i){Q={n:n,sec:sec,x:x,i:i,qs:(window.QUIZ||{})[key(n,sec,x)]||[],p:0,sc:0,w:[],ex:0,live:1};showQ()}
+function showQ(){const q=Q.qs[Q.p],mm=Math.floor(Q.t/60),ss=Q.t%60;
+const dt=qTitle();
+el('<h2 style="color:'+col(Q.i)+'">'+dt+' — '+t("q")+' '+(Q.p+1)+' '+t("of")+' '+Q.qs.length+'</h2>'
++(Q.ex?'<div class="tm" id="tm">⏱ '+mm+':'+(ss<10?"0":"")+ss+'</div>':'')
++'<div class="q"><p>'+q.q+'</p>'+q.o.map((o,j)=>'<div class="o" id="o'+j+'" onclick="ans('+j+')">'+o+'</div>').join("")+'</div>'+bt(t("exit")));
 if(Q.ex)startTimer()}
 function startTimer(){clearInterval(TID);TID=setInterval(()=>{const e=document.getElementById("tm");if(!e){clearInterval(TID);return}Q.t--;if(Q.t<=0){clearInterval(TID);fin();return}const m=Math.floor(Q.t/60),s=Q.t%60;e.textContent="⏱ "+m+":"+(s<10?"0":"")+s},1000)}
 function ans(j){const q=Q.qs[Q.p];document.querySelectorAll(".o").forEach(e=>e.onclick=0);
 document.getElementById("o"+q.a).classList.add("r");
 if(j!==q.a){document.getElementById("o"+j).classList.add("w");Q.w.push(q)}else Q.sc++;
-setTimeout(()=>{Q.p++;if(Q.p<Q.qs.length)showQ();else fin()},700)}
-function fin(){clearInterval(TID);const s=store(),kk=key(Q.n,Q.sec,Q.x),p=Math.round(Q.sc/Q.qs.length*100);
+setTimeout(()=>{Q.p++;if(Q.p<Q.qs.length)showQ();else fin()},700)}function fin(){clearInterval(TID);Q.live=0;const s=store(),kk=key(Q.n,Q.sec,Q.x),p=Math.round(Q.sc/Q.qs.length*100);
 s.done[kk]=p+"%";if(!s.wrong[kk])s.wrong[kk]=[];
 Q.w.forEach(q=>{if(!s.wrong[kk].some(w=>w.q===q.q))s.wrong[kk].push(q)});save(s);
-el('<div class="r"><div style="color:#9aa5b8;font-size:13px">'+(Q.ex?'نتيجة الامتحان':'درجتك')+'</div><b>'+p+'%</b><div>'+Q.sc+' صح من '+Q.qs.length+'</div></div>'+(Q.w.length?'<button class="btn g" onclick="go(()=>errors())">شوف غلطاتك</button>':'')+bt("رجوع"))}
+pushNote({k:"res",x:Q.ex?null:Q.x,u:Q.ex?Q.u:null,h:Q.ex?Q.h:null,p:p+"%",c:Q.qs.length});
+if(Q.w.length)pushNote({k:"wrong",x:Q.ex?null:Q.x,u:Q.ex?Q.u:null,h:Q.ex?Q.h:null,c:Q.w.length});
+el('<div class="r"><div style="color:#9aa5b8;font-size:13px">'+(Q.ex?t("exam_res"):t("grade"))+'</div><b>'+p+'%</b><div>'+Q.sc+' '+t("correct_of")+' '+Q.qs.length+'</div></div>'
++(Q.w.length?'<button class="btn g" onclick="go(()=>errors())">'+t("see")+'</button>':'')+bt(t("back")))}
 function errors(){const s=store(),ks=Object.keys(s.wrong).filter(k=>s.wrong[k].length);
-el('<h2 style="color:#fff">اتعلم من غلطك</h2>'+(ks.length?ks.map(k=>{const p=k.split("|");
-return '<div class="l" style="display:block"><b>'+p[2]+'</b>'+s.wrong[k].map(q=>'<p style="margin:8px 0 0;line-height:1.8">'+q.q+'<br><span style="color:#1aa179">الصح: '+q.o[q.a]+'</span></p>').join("")+'</div>'}).join(""):'<div class="n">مفيش غلطات محفوظة لسه. اختبر نفسك في أي درس.</div>')+bt("رجوع"))}
+el('<h2 style="color:#fff">'+t("learn")+'</h2>'+(ks.length?ks.map(k=>{const p=k.split("|");
+return '<div class="l" style="display:block"><b>'+p[2]+'</b>'+s.wrong[k].map(q=>'<p style="margin:8px 0 0;line-height:1.8">'+q.q+'<br><span style="color:#1aa179">'+t("correct")+' '+q.o[q.a]+'</span></p>').join("")+'</div>'}).join(""):'<div class="n">'+t("no_mistakes")+'</div>')+bt(t("back")))}
+function account(){const s=store(),d=Object.keys(s.done),w=Object.keys(s.wrong).reduce((a,k)=>a+(s.wrong[k]||[]).length,0);
+const avg=d.length?Math.round(d.reduce((a,k)=>a+(parseInt(s.done[k],10)||0),0)/d.length):0,p=prof(),me=ACC?p.g[ACC]:null;
+el('<h2 style="color:#fff">'+t("profile")+'</h2>'
++'<div class="ac">'+(me?gCard(me):(GOOGLE_ID?'<div class="gbx" id="gbtn"></div>':'<div class="n" style="margin:0 0 12px">'+t("gneed")+'</div>'))
++(me?'':'<label for="nm">'+t("name")+'</label><input id="nm" value="'+esc(p.name||"")+'" placeholder="'+t("name_ph")+'"><button class="btn" onclick="saveName()">'+t("save")+'</button>')
++'<div class="n" id="nmr">'+(me?t("gown"):t("local"))+'</div></div>'
++'<div class="g" style="margin-top:14px"><div class="st"><b>'+d.length+'</b><span>'+t("done")+'</span></div>'
++'<div class="st"><b>'+avg+'%</b><span>'+t("avg")+'</span></div>'
++'<div class="st"><b>'+w+'</b><span>'+t("wrongs")+'</span></div></div>'
++(d.length?'<h2 style="margin-top:22px">'+t("last")+'</h2>'+d.slice(-8).reverse().map(k=>{const p2=k.split("|");
+return '<div class="l"><b>'+p2[2]+'</b><span style="color:#ff7a1a;font-weight:700">'+s.done[k]+'</span></div>'}).join(""):'<div class="n">'+t("noprog")+'</div>')
++(canImport()?'<button class="k" style="border-color:#7c5cff;color:#c9b6ff;display:block;width:100%" onclick="importLocal()">'+t("gimp")+'</button>':'')
++'<button class="k" style="border-color:#ef4444;color:#ff9b9b;display:block;width:100%" onclick="resetAll()">'+t("reset")+'</button>'+bt(t("back")));
+gInit()}
+function saveName(){const e=document.getElementById("nm"),v=e?e.value.trim():"";
+const pr=prof();pr.name=v;saveProf(pr);
+const r=document.getElementById("nmr");if(r)r.textContent=t("saved")}
+function resetAll(){if(!confirm(t("reset_q")))return;try{localStorage.removeItem(skey())}catch(e){}badge();account()}
+function setLang(l){LANG=(l==="en")?"en":"ar";try{localStorage.setItem("ms1lang",LANG)}catch(e){}applyLang();rerender()}
+function applyLang(){const en_=LANG==="en";document.documentElement.lang=en_?"en":"ar";document.documentElement.dir=en_?"ltr":"rtl";
+const sub=document.getElementById("sub");if(sub)sub.textContent=t("sub");
+document.getElementById("tbA").textContent=t("account");
+document.getElementById("tbE").textContent=t("mistakes");
+const nt=document.getElementById("tbNt"),nb=document.getElementById("tbN");
+if(nt)nt.textContent=t("notes");if(nb)nb.setAttribute("aria-label",t("notes"));badge();
+document.getElementById("tbAr").className=en_?"":"on";
+document.getElementById("tbEn").className=en_?"on":""}function rerender(){if(Q&&Q.live&&Q.qs&&Q.qs.length)showQ();else H.at(-1)()}
+function gCard(me){const ini=((me.name||"?").trim().charAt(0)||"?");
+return '<div class="gm"><div class="gav">'+esc(ini)+(me.pic?'<img src="'+esc(me.pic)+'" alt="" onerror="this.remove()">':'')+'</div>'
++'<div style="min-width:0;flex:1"><b style="display:block;font-size:15px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(me.name||"")+'</b>'
++'<span style="font-size:12px;color:#9aa5b8;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(me.email||"")+'</span></div>'
++'<button class="k" style="margin:0" onclick="gOut()">'+t("gout")+'</button></div>'}
+let GLOAD=0;
+function gInit(){if(!GOOGLE_ID)return;
+if(window.google&&google.accounts&&google.accounts.id){gRender();return}
+if(GLOAD)return;GLOAD=1;
+const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;s.defer=true;
+s.onload=function(){gRender()};s.onerror=function(){GLOAD=0};document.head.appendChild(s)}
+function gRender(){if(!(window.google&&google.accounts&&google.accounts.id))return;
+const e=document.getElementById("gbtn");if(!e)return;
+google.accounts.id.initialize({client_id:GOOGLE_ID,callback:gOn});
+e.innerHTML="";google.accounts.id.renderButton(e,{theme:"filled_black",size:"large",shape:"pill",text:"signin_with",locale:LANG==="en"?"en":"ar",width:260})}
+function jwtPay(t){try{let b=String(t||"").split(".")[1];if(!b)return null;
+b=b.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
+return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))))}catch(e){return null}}
+function gOn(r){const p=jwtPay(r&&r.credential);if(!p||!p.sub)return;
+const pr=prof();pr.g[p.sub]={name:p.name||"",email:p.email||"",pic:p.picture||""};pr.cur=p.sub;saveProf(pr);
+ACC=p.sub;badge();account()}
+function gOut(){const pr=prof();pr.cur=null;saveProf(pr);ACC=null;
+try{if(window.google&&google.accounts&&google.accounts.id)google.accounts.id.disableAutoSelect()}catch(e){}
+badge();account()}
+function canImport(){if(!ACC)return false;if(Object.keys(store().done).length)return false;
+try{const l=JSON.parse(localStorage.getItem("ms1")||"null");return !!(l&&((l.done&&Object.keys(l.done).length)||(l.wrong&&Object.keys(l.wrong).length)))}catch(e){return false}}
+function importLocal(){try{const l=JSON.parse(localStorage.getItem("ms1")||"null")||{},cur=store();
+Object.keys(l.done||{}).forEach(k=>{if((parseInt(l.done[k],10)||0)>(parseInt(cur.done[k],10)||-1))cur.done[k]=l.done[k]});
+Object.keys(l.wrong||{}).forEach(k=>{cur.wrong[k]=cur.wrong[k]||[];(l.wrong[k]||[]).forEach(q=>{if(!cur.wrong[k].some(w=>w.q===q.q))cur.wrong[k].push(q)})});
+save(cur)}catch(e){}account()}
+function qTitle(){return Q.ex?(en(UNITS[Q.u])+" — "+t("exam")+" "+num(Q.h)):Q.x}
+function notes(){try{return JSON.parse(localStorage.getItem(nkey()))||[]}catch(e){return[]}}
+function saveNotes(a){try{localStorage.setItem(nkey(),JSON.stringify(a.slice(-40)))}catch(e){}}
+function pushNote(o){const a=notes();o.t=Date.now();o.seen=0;a.push(o);saveNotes(a);badge()}
+function badge(){const n=notes().filter(x=>!x.seen).length,e=document.getElementById("tbNb");
+if(!e)return;e.textContent=n>9?"9+":num(n);e.style.display=n?"block":"none"}
+function when(ts){try{return new Date(ts).toLocaleString(LANG==="en"?"en-GB":"ar-EG",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
+function noteName(o){return (o.u!=null)?(en(UNITS[o.u])+" — "+t("exam")+" "+num(o.h)):o.x}
+function markRead(){const a=notes();let c=0;a.forEach(o=>{if(!o.seen){o.seen=1;c=1}});if(c)saveNotes(a);badge()}
+function notesScreen(){const a=notes().slice().reverse();el('<h2 style="color:#fff">'+t("notes")+'</h2>'+(a.length?a.map(o=>'<div class="l" style="display:block;cursor:default"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+(o.k==="wrong"?t("note_wrong"):t("note_res"))+'</b><span style="color:#6b7686;font-size:11px">'+when(o.t)+'</span></div><div style="font-size:13px;color:#9aa5b8;margin-top:6px">'+noteName(o)+(o.p?" · "+o.p:"")+(o.c?" · "+t("qcount")+" "+num(o.c):"")+'</div></div>').join(""):'<div class="n">'+t("no_notes")+'</div>')
++(a.length?'<button class="k" style="border-color:#ef4444;color:#ff9b9b;display:block;width:100%" onclick="clearNotes()">'+t("clear_notes")+'</button>':'')+bt(t("back")));
+markRead()}
+function clearNotes(){if(!confirm(t("note_clr_q")))return;saveNotes([]);notesScreen()}
+applyLang();
 H=[home];home();
-["data.js","content.js","quiz.js","l1.js","l2.js","l3.js","l4.js","l5.js","l6.js","l7.js","l8.js","l9.js","l10.js","l11.js","l12.js"].forEach(f=>{const t=document.createElement("script");t.async=false;t.src=f;document.head.appendChild(t)});
+["data.js","content.js","quiz.js","l1.js","l2.js","l3.js","l4.js","l5.js","l6.js","l7.js","l8.js","l9.js","l10.js","l11.js","l12.js"].forEach(f=>{const sc=document.createElement("script");sc.async=false;sc.src=f;document.head.appendChild(sc)});
 </script></html>
