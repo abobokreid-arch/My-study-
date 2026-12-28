@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ماي ستادي</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,Tahoma,sans-serif;background:#eef3f0;margin:0;padding:16px;color:#16211c}
+header{max-width:760px;margin:0 auto 14px;text-align:center}
+h1{font-size:28px;margin:6px 0 2px;color:#0b2d5c}
+.sub{color:#5d6f67;font-size:14px;margin:0}
+main{max-width:760px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{border-radius:16px;padding:18px 14px;text-align:center;font-size:16px;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(15,40,30,.15);transition:.15s}
+.card:hover{transform:translateY(-3px)}
+.card.off{filter:grayscale(.8);opacity:.65;cursor:default}
+.card.off:hover{transform:none}
+.badge{display:block;font-size:12px;font-weight:600;background:rgba(255,255,255,.3);border-radius:20px;padding:3px 10px;margin-top:8px;width:fit-content;margin-inline:auto}
+h2{font-size:19px;margin:0 0 12px}
+.back{background:#fff;border:1px solid #d8e2dc;border-radius:10px;color:#0b2d5c;font-size:14px;font-weight:600;cursor:pointer;padding:9px 16px;margin-top:16px}
+.note{background:#fff8e1;border:1px solid #f0e0a8;border-radius:12px;padding:10px 12px;font-size:13px;color:#6b5b1f;margin-top:16px}
+.lesson{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 8px rgba(15,40,30,.07);cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.lesson b{display:block;font-weight:600}
+.ok{color:#147d9e;font-weight:700;font-size:13px;white-space:nowrap}
+.txt{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 2px 8px rgba(15,40,30,.07)}
+.txt h3{color:#0b2d5c;font-size:17px;margin:16px 0 6px;padding-right:10px;border-right:4px solid #28a8c9;line-height:1.7}
+.txt p{margin:6px 0;line-height:2;font-size:16px}
+.txt p.b{padding-right:16px;position:relative}
+.txt p.b:before{content:"•";color:#28a8c9;position:absolute;right:0;font-weight:700}
+.btn{background:#0b2d5c;color:#fff;border:0;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:14px}
+.btn.g{background:#147d9e}
+.q{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 8px rgba(15,40,30,.07)}
+.q p.qt{font-size:17px;font-weight:700;line-height:1.8;margin:0 0 12px}
+.opt{border:2px solid #d8e2dc;border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;font-size:15px;line-height:1.7}.opt:hover{border-color:#28a8c9}
+.opt.right{border-color:#1aa179;background:#eaf7f1}
+.opt.wrong{border-color:#be123c;background:#fdeef1}
+.res{text-align:center;background:#fff;border-radius:14px;padding:24px;box-shadow:0 2px 8px rgba(15,40,30,.07)}
+.res b{font-size:34px;color:#0b2d5c;display:block;margin:6px 0}
+</style>
+<header><h1>ماي ستادي</h1><p class="sub">لخّص، اختبر نفسك، واتعلم من غلطك</p></header>
+<main id="app"></main>
+<script>
+window.DATA=window.DATA||{};
+window.CONTENT=window.CONTENT||{};
+window.QUIZ=window.QUIZ||{};
+const C=[["#0b2d5c","#1c5aa8"],["#147d9e","#28a8c9"]];
+const bg=i=>{const c=C[i%C.length];return "background:linear-gradient(135deg,"+c[0]+","+c[1]+")"};
+const col=i=>C[i%C.length][0];
+const app=document.getElementById("app");
+const el=h=>app.innerHTML=h;
+const bt=t=>'<button class="back" onclick="back()">'+t+'</button>';
+const cd=(t,f,style)=>'<div class="card" style="'+style+'" onclick="'+f+'">'+t+'</div>';
+const BASE=["اللغة العربية","اللغة الإنجليزية","التاريخ"];
+const G1=["اللغة العربية","اللغة الإنجليزية","الرياضيات","التاريخ","البرمجة","العلوم المتكاملة"];
+const TRACKS={"مسار الفنون":null,"مسار الأعمال":null,"مسار الطب وعلوم الحياة":["الرياضيات","الفيزياء"],"مسار الهندسة وعلوم الحاسب":["الكيمياء","البرمجة"]};
+let H=[];
+function go(f){H.push(f);f()}
+function back(){if(H.length>1)H.pop();H[H.length-1]()}
+function key(a,b,c){return a+"|"+b+"|"+c}
+function store(){
+ try{return JSON.parse(localStorage.getItem("ms1"))||{done:{},wrong:{},scores:{}}}catch(e){return {done:{},wrong:{},scores:{}}}
+}
+function save(s){localStorage.setItem("ms1",JSON.stringify(s))}
+function home(){
+ const s=store();
+ el('<div class="grid">'+
+ cd("الصف الأول الثانوي","go(()=>subjects(G1,\'الصف الأول الثانوي\',0))",bg(0))+
+ cd("الثاني الثانوي بكالوريا","go(()=>grade2())",bg(1))+
+ '<div class="card off" style="'+bg(0)+'">الصف الثالث الثانوي<span class="badge">قريبًا</span></div>'+
+ '</div>'+
+ '<div class="note">اتعلم من غلطك: '+Object.keys(s.wrong).length+' سؤال محفوظ. <span style="cursor:pointer;text-decoration:underline" onclick="go(()=>errors())">افتحه</span></div>');
+}
+function grade2(){
+ el('<h2>اختر المسار</h2><div class="grid">'+
+ Object.keys(TRACKS).map((t,i)=>cd(t,"go(()=>pick(\'"+t+"\'))",bg(i))).join("")+
+ '</div>'+bt("رجوع"));
+}
+function pick(t){
+ const s=TRACKS[t];
+ if(!s)return subjects(BASE,t,0);
+ el('<h2>اختر مادة التخصص</h2><div class="grid">'+
+ s.map((x,i)=>cd(x,"go(()=>subjects(BASE.concat([\'"+x+"\']),\'"+t+"\',0))",bg(i))).join("")+
+ '</div>'+bt("رجوع"));
+}
+function subjects(list,title,off){
+ off=off||0;el('<h2>'+title+'</h2><div class="grid">'+
+ list.map((s,i)=>cd(s,"go(()=>subject(\'"+s+"\',"+(i+off)+"))",bg(i+off))).join("")+
+ '</div>'+bt("رجوع"));
+}
+function subject(n,k){
+ const d=(window.DATA||{})[n]||{lessons:[]};
+ if(!d.sections){
+  const L=d.lessons||[];
+  el('<h2 style="color:'+col(k)+'">'+n+'</h2>'+
+  (L.length?L.map(x=>lessonRow(n,"",x,k)).join(""):'<div class="note">الدروس هتتضاف قريب.</div>')+
+  bt("رجوع"));
+  return;
+ }
+ const ks=Object.keys(d.sections);
+ el('<h2 style="color:'+col(k)+'">'+n+'</h2><div class="grid">'+
+ ks.map((x,i)=>cd(x,"go(()=>section(\'"+n+"\',\'"+x+"\',"+i+","+k+"))",bg(i))).join("")+
+ '</div>'+bt("رجوع"));
+}
+function section(n,x,i,k){
+ const list=((window.DATA||{})[n].sections[x])||[];
+ el('<h2 style="color:'+col(i)+'">'+n+' — '+x+'</h2>'+
+ (list.length?list.map(y=>lessonRow(n,x,y,i)).join(""):'<div class="note">الدروس هتتضاف قريب.</div>')+
+ bt("رجوع"));
+}
+function lessonRow(n,sec,x,i){
+ const s=store(),kk=key(n,sec,x),done=s.done[kk]?(' <span class="ok">✓ '+s.done[kk]+'</span>'):"";
+ return '<div class="lesson" style="border-inline-start:6px solid '+col(i)+'" onclick="go(()=>lesson(\''+n+'\',\''+sec+'\',\''+x+'\','+i+'))"><b>'+x+'</b>'+done+'</div>';
+}
+function fmt(t){
+ return t.split("\n").map(function(l){
+  var s=l.trim();
+  if(!s)return "";
+  if(/^[٠-٩]+/.test(s))return '<h3>'+s+'</h3>';
+  if(s.charAt(0)==="•")return '<p class="b">'+s.slice(1)+'</p>';
+  return '<p>'+s+'</p>';
+ }).join("");
+}
+function lesson(n,sec,x,i){
+ const c=(window.CONTENT||{})[key(n,sec,x)];
+ const qs=(window.QUIZ||{})[key(n,sec,x)]||[];
+ el('<h2 style="color:'+col(i)+'">'+x+'</h2>'+
+ '<div class="txt">'+(c?fmt(c):"التلخيص هيتضاف قريب.")+'</div>'+
+ (qs.length?'<button class="btn" onclick="startQuiz(\''+n+'\',\''+sec+'\',\''+x+'\','+i+')">اختبر نفسك ('+qs.length+' أسئلة)</button>':'<div class="note">أسئلة الدرس ده هتتضاف قريب.</div>')+
+ bt("رجوع"));
+}
+let Q={};
+function startQuiz(n,sec,x,i){
+ const qs=(window.QUIZ||{})[key(n,sec,x)]||[];
+ Q={n:n,sec:sec,x:x,i:i,qs:qs,p:0,score:0,wrong:[]};
+ showQ();
+}
+function showQ(){
+ const q=Q.qs[Q.p];
+ el('<h2 style="color:'+col(Q.i)+'">'+Q.x+' — سؤال '+(Q.p+1)+' من '+Q.qs.length+'</h2>'+
+ '<div class="q"><p class="qt">'+q.q+'</p>'+
+ q.o.map((o,j)=>'<div class="opt" id="o'+j+'" onclick="answer('+j+')">'+o+'</div>').join("")+
+ '</div>'+bt("خروج"));
+}
+function answer(j){
+ const q=Q.qs[Q.p];
+ document.querySelectorAll(".opt").forEach(e=>e.onclick=null);
+ document.getElementById("o"+q.a).classList.add("right");
+ if(j!==q.a){document.getElementById("o"+j).classList.add("wrong");Q.wrong.push(q)}else Q.score++;
+ setTimeout(()=>{Q.p++;if(Q.p<Q.qs.length)showQ();else finish()},700);
+}
+function finish(){
+ const s=store(),kk=key(Q.n,Q.sec,Q.x);
+ const pct=Math.round(Q.score/Q.qs.length*100);
+ s.done[kk]=pct+"%";s.scores[kk]=pct;
+ if(!s.wrong[kk])s.wrong[kk]=[];
+ Q.wrong.forEach(q=>{if(!s.wrong[kk].some(w=>w.q===q.q))s.wrong[kk].push(q)});
+ save(s);
+ el('<div class="res"><div>درجتك</div><b>'+pct+'%</b><div>'+Q.score+' صح من '+Q.qs.length+'</div></div>'+
+ (Q.wrong.length?'<button class="btn g" onclick="go(()=>errors())">شوف غلطاتك</button>':'')+
+ bt("رجوع للدرس"));
+}
+function errors(){
+ const s=store(),keys=Object.keys(s.wrong).filter(k=>s.wrong[k].length);
+ el('<h2 style="color:#0b2d5c">اتعلم من غلطك</h2>'+
+ (keys.length?keys.map(k=>{
+   const p=k.split("|");
+   return '<div class="lesson" style="display:block"><b>'+p[2]+'</b>'+
+   s.wrong[k].map(q=>'<p style="margin:8px 0 0;line-height:1.8">'+q.q+'<br><span style="color:#1aa179">الصح: '+q.o[q.a]+'</span></p>').join("")+
+   '</div>';
+ }).join(""):'<div class="note">مفيش غلطات محفوظة لسه. اختبر نفسك في أي درس.</div>')+
+ bt("رجوع"));
+}
+H=[home];home();
+["data.js","content.js","quiz.js"].forEach(function(f){var t=document.createElement("script");t.src=f;document.head.appendChild(t)});
+</script></html>
