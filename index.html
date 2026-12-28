@@ -47,8 +47,6 @@ const el=h=>app.innerHTML=h;
 const bt=t=>'<button class="back" onclick="back()">'+t+'</button>';
 const cd=(t,f,style)=>'<div class="card" style="'+style+'" onclick="'+f+'">'+t+'</div>';
 const BASE=["اللغة العربية","اللغة الإنجليزية","التاريخ"];
-const G1=["اللغة العربية","اللغة الإنجليزية","الرياضيات","التاريخ","البرمجة","العلوم المتكاملة"];
-const TRACKS={"مسار الفنون":null,"مسار الأعمال":null,"مسار الطب وعلوم الحياة":["الرياضيات","الفيزياء"],"مسار الهندسة وعلوم الحاسب":["الكيمياء","البرمجة"]};
 let H=[];
 function go(f){H.push(f);f()}
 function back(){if(H.length>1)H.pop();H[H.length-1]()}
@@ -59,23 +57,14 @@ function store(){
 function save(s){localStorage.setItem("ms1",JSON.stringify(s))}
 function home(){
  const s=store();
- el('<div class="grid">'+
- cd("الصف الأول الثانوي","go(()=>subjects(G1,\'الصف الأول الثانوي\',0))",bg(0))+
- cd("الثاني الثانوي بكالوريا","go(()=>grade2())",bg(1))+
- '<div class="card off" style="'+bg(0)+'">الصف الثالث الثانوي<span class="badge">قريبًا</span></div>'+
+ el('<div style="text-align:center;margin:6px 0 22px">'+
+ '<div style="font-size:36px;font-weight:800;color:#1e5fa8;letter-spacing:1px">البكالوريا</div>'+
+ '<div style="font-size:18px;font-weight:700;color:#c2185b;margin-top:8px;background:#fff8dd;border:1px solid #ffd24d;border-radius:20px;display:inline-block;padding:4px 16px">دفعة 2027</div>'+
+ '</div>'+
+ '<div class="grid">'+
+ BASE.map((x,i)=>cd(x,"go(()=>subject(\'"+x+"\',"+i+"))",bg(i))).join("")+
  '</div>'+
  '<div class="note">اتعلم من غلطك: '+Object.keys(s.wrong).length+' سؤال محفوظ. <span style="cursor:pointer;text-decoration:underline" onclick="go(()=>errors())">افتحه</span></div>');
-}
-function grade2(){
- el('<h2>اختر المسار</h2><div class="grid">'+
- Object.keys(TRACKS).map((t,i)=>cd(t,"go(()=>pick(\'"+t+"\'))",bg(i))).join("")+
- '</div>'+bt("رجوع"));
-}
-function pick(t){
- const s=TRACKS[t];
- if(!s)return subjects(BASE,t,0);
- el('<h2>اختر مادة التخصص</h2><div class="grid">'+s.map((x,i)=>cd(x,"go(()=>subjects(BASE.concat([\'"+x+"\']),\'"+t+"\',0))",bg(i))).join("")+
- '</div>'+bt("رجوع"));
 }
 function subjects(list,title,off){
  off=off||0;
@@ -87,8 +76,7 @@ function subject(n,k){
  const d=(window.DATA||{})[n]||{lessons:[]};
  if(!d.sections){
   const L=d.lessons||[];
-  el('<h2 style="color:'+col(k)+'">'+n+'</h2>'+
-  (L.length?L.map(x=>lessonRow(n,"",x,k)).join(""):'<div class="note">الدروس هتتضاف قريب.</div>')+
+  el('<h2 style="color:'+col(k)+'">'+n+'</h2>'+(L.length?L.map(x=>lessonRow(n,"",x,k)).join(""):'<div class="note">الدروس هتتضاف قريب.</div>')+
   bt("رجوع"));
   return;
  }
@@ -138,7 +126,8 @@ function showQ(){
  '</div>'+bt("خروج"));
 }
 function answer(j){
- const q=Q.qs[Q.p];document.querySelectorAll(".opt").forEach(e=>e.onclick=null);
+ const q=Q.qs[Q.p];
+ document.querySelectorAll(".opt").forEach(e=>e.onclick=null);
  document.getElementById("o"+q.a).classList.add("right");
  if(j!==q.a){document.getElementById("o"+j).classList.add("wrong");Q.wrong.push(q)}
  else Q.score++;
@@ -148,8 +137,7 @@ function finish(){
  const s=store(),kk=key(Q.n,Q.sec,Q.x);
  const pct=Math.round(Q.score/Q.qs.length*100);
  s.done[kk]=pct+"%";s.scores[kk]=pct;
- if(!s.wrong[kk])s.wrong[kk]=[];
- Q.wrong.forEach(q=>{if(!s.wrong[kk].some(w=>w.q===q.q))s.wrong[kk].push(q)});
+ if(!s.wrong[kk])s.wrong[kk]=[];Q.wrong.forEach(q=>{if(!s.wrong[kk].some(w=>w.q===q.q))s.wrong[kk].push(q)});
  save(s);
  el('<div class="res"><div>درجتك</div><b>'+pct+'%</b><div>'+Q.score+' صح من '+Q.qs.length+'</div></div>'+
  (Q.wrong.length?'<button class="btn g" onclick="go(()=>errors())">شوف غلطاتك</button>':'')+
