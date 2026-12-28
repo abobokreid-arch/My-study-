@@ -221,7 +221,7 @@ showQ()}
 function group(n,gi,k){const g=GROUP[n][gi],ss=g[1].split(",");
 if(ss.length===1){return section(n,ss[0],0,k)}
 el('<h2 style="color:'+col(k)+'">'+en(g[0])+'</h2><div class="g">'+ss.map((x,i)=>cd(en(x),"go(()=>section(\'"+n+"\',\'"+x+"\',"+i+","+k+"))",bg(i))).join("")+'</div>'+bt(t("back")))}
-functionsection(n,x,i,k){
+function section(n,x,i,k){
 if(x==="نصوص"){el('<h2 style="color:'+col(i)+'">'+en("النصوص")+'</h2><div class="g">'+UNITS.map((u,j)=>cd(en(u),"go(()=>unit(\'"+n+"\',"+j+","+k+"))",bg(j))).join("")+'</div>'+bt(t("back")));return}
 const L=(secsOf(n)[x])||[];
 el('<h2 style="color:'+col(i)+'">'+en(n)+' — '+en(x)+'</h2>'+(L.length?L.map(y=>row(n,x,y,i)).join(""):'<div class="n">'+t("soon")+'</div>')+bt(t("back")))}
