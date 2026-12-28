@@ -5,7 +5,7 @@ header{max-width:760px;margin:0 auto 16px;display:flex;align-items:baseline;gap:
 main{max-width:760px;margin:auto}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .c{border-radius:16px;padding:18px 14px;text-align:center;font-size:16px;font-weight:700;color:#fff;cursor:pointer;border:1px solid #1e2630}
-h2{font-size:19px;margin:0 0 14px;color:#fff;border-bottom:3px solid #ff7a1a;display:inline-block}
+h2{font-size:19px;margin:0 0 14px;color:#fff;border-bottom:3px solid #ff7a1a;padding-bottom:6px;display:inline-block}
 .k{background:#12161d;border:1px solid #1e2630;border-radius:10px;color:#c9d1de;font-size:14px;font-weight:600;cursor:pointer;padding:9px 16px;margin-top:18px}
 .n{background:#12161d;border:1px solid #1e2630;border-radius:12px;padding:12px;font-size:13px;color:#9aa5b8;margin-top:16px}
 .l{background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
@@ -26,12 +26,11 @@ h2{font-size:19px;margin:0 0 14px;color:#fff;border-bottom:3px solid #ff7a1a;dis
 .r{text-align:center;background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:24px}
 .r b{font-size:34px;color:#ff7a1a;display:block;margin:6px 0}
 </style>
-<header><div class="b">My Study</div><div class="t">SUMMARIES · QUIZZES · LEARN FROM MISTAKES</div></header>
+<header><div class="b">My Study</div><div class="t">لخّص · اختبر نفسك · اتعلم من غلطك</div></header>
 <main id="a"></main>
 <script>
 window.DATA=window.DATA||{};window.CONTENT=window.CONTENT||{};window.QUIZ=window.QUIZ||{};
-const EN={"اللغة العربية":"Arabic","اللغة الإنجليزية":"English","التاريخ":"History","نصوص":"Texts","بلاغة":"Rhetoric","نحو":"Grammar","إملاء":"Spelling","التعبير":"Writing","قصة":"Novels","قواعد":"Grammar"};
-const en=s=>EN[s]||s;
+const en=s=>s;
 const C=[["#7c5cff","#9d7bff"],["#ff7a1a","#ff9b4d"]];
 const col=i=>C[i%2][0],bg=i=>"background:linear-gradient(135deg,"+C[i%2][0]+","+C[i%2][1]+")";
 const A=document.getElementById("a"),el=h=>A.innerHTML=h;
@@ -45,23 +44,23 @@ function save(s){localStorage.setItem("ms1",JSON.stringify(s))}
 function go(f){H.push(f);f()}
 function back(){if(H.length>1)H.pop();H.at(-1)()}
 function home(){const s=store();
-el('<div style="text-align:center;margin:6px 0 30px"><div style="font-family:Impact,sans-serif;font-size:clamp(34px,10vw,78px);line-height:1.1;background:linear-gradient(120deg,#7c5cff,#ff7a1a'+');-webkit-background-clip:text;background-clip:text;color:transparent">Baccalaureate</div><div style="font-size:13px;font-weight:700;color:#c9d1de;margin-top:10px;border:1px solid #1e2630;border-radius:20px;display:inline-block;padding:5px 18px;background:#12161d">CLASS OF 2027</div></div>'+
+el('<div style="text-align:center;margin:6px 0 30px"><div style="font-family:Impact,sans-serif;font-size:clamp(34px,10vw,78px);line-height:1.1;background:linear-gradient(120deg,#7c5cff,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transpar'+'ent">البكالوريا</div><div style="font-size:13px;font-weight:700;color:#c9d1de;margin-top:10px;border:1px solid #1e2630;border-radius:20px;display:inline-block;padding:5px 18px;background:#12161d">دفعة 2027</div></div>'+
 B.map((x,i)=>'<div class="s" style="border-right:6px solid '+col(i)+'" onclick="go(()=>subject(\''+x+'\','+i+'))"><span>'+en(x)+'</span><span style="color:'+col(i)+';font-size:22px">‹</span></div>').join("")+
-'<div class="n">Learn from mistakes: '+Object.keys(s.wrong).length+' saved questions. <span style="cursor:pointer;color:#7c5cff" onclick="go(()=>errors())">Open</span></div>')}
+'<div class="n">اتعلم من غلطك: '+Object.keys(s.wrong).length+' سؤال محفوظ. <span style="cursor:pointer;color:#7c5cff" onclick="go(()=>errors())">افتحه</span></div>')}
 function subject(n,k){const d=(window.DATA||{})[n]||{};
-if(!d.sections){const L=d.lessons||[];el('<h2 style="color:'+col(k)+'">'+en(n)+'</h2>'+(L.length?L.map(x=>row(n,"",x,k)).join(""):'<div class="n">Lessons coming soon.</div>')+bt("Back"));return}
+if(!d.sections){const L=d.lessons||[];el('<h2 style="color:'+col(k)+'">'+en(n)+'</h2>'+(L.length?L.map(x=>row(n,"",x,k)).join(""):'<div class="n">الدروس هتتضاف قريب.</div>')+bt("رجوع"));return}
 const ks=Object.keys(d.sections);
-el('<h2 style="color:'+col(k)+'">'+en(n)+'</h2><div class="g">'+ks.map((x,i)=>cd(en(x),"go(()=>section(\'"+n+"\',\'"+x+"\',"+i+","+k+"))",bg(i))).join("")+'</div>'+bt("Back"))}
+el('<h2 style="color:'+col(k)+'">'+en(n)+'</h2><div class="g">'+ks.map((x,i)=>cd(en(x),"go(()=>section(\'"+n+"\',\'"+x+"\',"+i+","+k+"))",bg(i))).join("")+'</div>'+bt("رجوع"))}
 function section(n,x,i,k){const L=((window.DATA||{})[n].sections[x])||[];
-el('<h2 style="color:'+col(i)+'">'+en(n)+' — '+en(x)+'</h2>'+(L.length?L.map(y=>row(n,x,y,i)).join(""):'<div class="n">Lessons coming soon.</div>')+bt("Back"))}
+el('<h2 style="color:'+col(i)+'">'+en(n)+' — '+en(x)+'</h2>'+(L.length?L.map(y=>row(n,x,y,i)).join(""):'<div class="n">الدروس هتتضاف قريب.</div>')+bt("رجوع"))}
 function row(n,sec,x,i){const s=store(),kk=key(n,sec,x),d=s.done[kk]?' <span class="o1">✓ '+s.done[kk]+'</span>':"";
 return '<div class="l" style="border-inline-start:6px solid '+col(i)+'" onclick="go(()=>lesson(\''+n+'\',\''+sec+'\',\''+x+'\','+i+'))"><b>'+x+'</b>'+d+'</div>'}
 function fmt(t){return t.split("\n").map(l=>{const s=l.trim();if(!s)return"";if(/^[٠-٩]/.test(s))return'<h3>'+s+'</h3>';if(s[0]==="•")return'<p class="p">'+s.slice(1)+'</p>';return'<p>'+s+'</p>'}).join("")}
 function lesson(n,sec,x,i){const c=(window.CONTENT||{})[key(n,sec,x)],qs=(window.QUIZ||{})[key(n,sec,x)]||[];
-el('<h2 style="color:'+col(i)+'">'+x+'</h2><div class="x">'+(c?fmt(c):"Summary coming soon.")+'</div>'+(qs.length?'<button class="btn" onclick="sq(\''+n+'\',\''+sec+'\',\''+x+'\','+i+')">Test yourself ('+qs.length+' questions)</button>':'<div class="n">Questions coming soon.</div>')+bt("Back"))}
+el('<h2 style="color:'+col(i)+'">'+x+'</h2><div class="x">'+(c?fmt(c):"التلخيص هيتضاف قريب.")+'</div>'+(qs.length?'<button class="btn" onclick="sq(\''+n+'\',\''+sec+'\',\''+x+'\','+i+')">اختبر نفسك ('+qs.length+' أسئلة)</button>':'<div class="n">الأسئلة هتتضاف قريب.</div>')+bt("رجوع"))}
 function sq(n,sec,x,i){Q={n:n,sec:sec,x:x,i:i,qs:(window.QUIZ||{})[key(n,sec,x)]||[],p:0,sc:0,w:[]};showQ()}
 function showQ(){const q=Q.qs[Q.p];
-el('<h2 style="color:'+col(Q.i)+'">'+Q.x+' — Question '+(Q.p+1)+' of '+Q.qs.length+'</h2><div class="q"><p>'+q.q+'</p>'+q.o.map((o,j)=>'<div class="o" id="o'+j+'" onclick="ans('+j+')">'+o+'</div>').join("")+'</div>'+bt("Exit"))}
+el('<h2 style="color:'+col(Q.i)+'">'+Q.x+' — سؤال '+(Q.p+1)+' من '+Q.qs.length+'</h2><div class="q"><p>'+q.q+'</p>'+q.o.map((o,j)=>'<div class="o" id="o'+j+'" onclick="ans('+j+')">'+o+'</div>').join("")+'</div>'+bt("خروج"))}
 function ans(j){const q=Q.qs[Q.p];document.querySelectorAll(".o").forEach(e=>e.onclick=0);
 document.getElementById("o"+q.a).classList.add("r");
 if(j!==q.a){document.getElementById("o"+j).classList.add("w");Q.w.push(q)}else Q.sc++;
@@ -69,10 +68,10 @@ setTimeout(()=>{Q.p++;if(Q.p<Q.qs.length)showQ();else fin()},700)}
 function fin(){const s=store(),kk=key(Q.n,Q.sec,Q.x),p=Math.round(Q.sc/Q.qs.length*100);
 s.done[kk]=p+"%";if(!s.wrong[kk])s.wrong[kk]=[];
 Q.w.forEach(q=>{if(!s.wrong[kk].some(w=>w.q===q.q))s.wrong[kk].push(q)});save(s);
-el('<div class="r"><div style="color:#9aa5b8;font-size:13px">YOUR SCORE</div><b>'+p+'%</b><div>'+Q.sc+' correct out of '+Q.qs.length+'</div></div>'+(Q.w.length?'<button class="btn g" onclick="go(()=>errors())">See your mistakes</button>':'')+bt("Back to lesson"))}
+el('<div class="r"><div style="color:#9aa5b8;font-size:13px">درجتك</div><b>'+p+'%</b><div>'+Q.sc+' صح من '+Q.qs.length+'</div></div>'+(Q.w.length?'<button class="btn g" onclick="go(()=>errors())">شوف غلطاتك</button>':'')+bt("رجوع للدرس"))}
 function errors(){const s=store(),ks=Object.keys(s.wrong).filter(k=>s.wrong[k].length);
-el('<h2 style="color:#fff">Learn from mistakes</h2>'+(ks.length?ks.map(k=>{const p=k.split("|");
-return '<div class="l" style="display:block"><b>'+p[2]+'</b>'+s.wrong[k].map(q=>'<p style="margin:8px 0 0;line-height:1.8">'+q.q+'<br><span style="color:#1aa179">Correct: '+q.o[q.a]+'</span></p>').join("")+'</div>'}).join(""):'<div class="n">No saved mistakes yet. Take a quiz in any lesson.</div>')+bt("Back"))}
+el('<h2 style="color:#fff">اتعلم من غلطك</h2>'+(ks.length?ks.map(k=>{const p=k.split("|");
+return '<div class="l" style="display:block"><b>'+p[2]+'</b>'+s.wrong[k].map(q=>'<p style="margin:8px 0 0;line-height:1.8">'+q.q+'<br><span style="color:#1aa179">الصح: '+q.o[q.a]+'</span></p>').join("")+'</div>'}).join(""):'<div class="n">مفيش غلطات محفوظة لسه. اختبر نفسك في أي درس.</div>')+bt("رجوع"))}
 H=[home];home();
 ["data.js","content.js","quiz.js"].forEach(f=>{const t=document.createElement("script");t.src=f;document.head.appendChild(t)});
 </script></html>
