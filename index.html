@@ -1,164 +1,78 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Study — البكالوريا</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}
-body{font-family:system-ui,Tahoma,sans-serif;background:#0a0d12;margin:0;padding:16px;color:#e8ecf2}
+<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Study</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,Tahoma,sans-serif;background:#0a0d12;margin:0;padding:16px;color:#e8ecf2}
+header{max-width:760px;margin:0 auto 16px;display:flex;align-items:baseline;gap:10px}
+.b{font-size:23px;font-weight:800;color:#fff}.t{font-size:11px;color:#ff7a1a;font-weight:700}
 main{max-width:760px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.card{border-radius:16px;padding:18px 14px;text-align:center;font-size:16px;font-weight:700;color:#fff;cursor:pointer;border:1px solid #1e2630;transition:.15s}
-.card:hover{border-color:#7c5cff;transform:translateY(-3px)}
-.card.off{filter:grayscale(.7);opacity:.5;cursor:default}
-.badge{display:block;font-size:12px;font-weight:600;background:#1b2130;border-radius:20px;padding:3px 10px;margin-top:8px;width:fit-content;margin-inline:auto;color:#9aa5b8}
-h2{font-size:19px;margin:0 0 14px;color:#fff;border-bottom:3px solid #ff7a1a;padding-bottom:6px;display:inline-block}
-.back{background:#12161d;border:1px solid #1e2630;border-radius:10px;color:#c9d1de;font-size:14px;font-weight:600;cursor:pointer;padding:9px 16px;margin-top:18px}
-.back:hover{border-color:#7c5cff;color:#fff}
-.note{background:#12161d;border:1px solid #1e2630;border-radius:12px;padding:12px;font-size:13px;color:#9aa5b8;margin-top:16px}
-.lesson{background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;color:#e8ecf2}
-.lesson:hover{border-color:#7c5cff}
-.subject{display:flex;justify-content:space-between;align-items:center;background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:20px 18px;margin-bottom:12px;font-size:19px;font-weight:700;color:#e8ecf2;cursor:pointer}
-.subject:hover{border-color:#7c5cff;background:#151a23}
-.lesson b{display:block;font-weight:600}
-.ok{color:#22c55e;font-weight:700;font-size:13px;white-space:nowrap}
-.txt{background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:16px 18px;color:#dfe5ee}
-.txt h3{color:#fff;font-size:17px;margin:16px 0 6px;padding:8px 10px;background:#1a2130;border-right:4px solid #ff7a1a;border-radius:6px;line-height:1.7}
-.txt p{margin:6px 0;line-height:2;font-size:16px}
-.txt p.b{padding-right:16px;position:relative}
-.txt p.b:before{content:"•";color:#7c5cff;position:absolute;right:0;font-weight:700}.btn{background:#7c5cff;color:#fff;border:0;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:14px}
-.btn:hover{background:#6b4bf0}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.c{border-radius:16px;padding:18px 14px;text-align:center;font-size:16px;font-weight:700;color:#fff;cursor:pointer;border:1px solid #1e2630}
+h2{font-size:19px;margin:0 0 14px;color:#fff;border-bottom:3px solid #ff7a1a;display:inline-block}
+.k{background:#12161d;border:1px solid #1e2630;border-radius:10px;color:#c9d1de;font-size:14px;font-weight:600;cursor:pointer;padding:9px 16px;margin-top:18px}
+.n{background:#12161d;border:1px solid #1e2630;border-radius:12px;padding:12px;font-size:13px;color:#9aa5b8;margin-top:16px}
+.l{background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.s{display:flex;justify-content:space-between;align-items:center;background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:18px;margin-bottom:12px;font-size:19px;font-weight:700;cursor:pointer}
+.o1{color:#22c55e;font-weight:700;font-size:13px}
+.x{background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:16px;color:#dfe5ee}
+.x h3{color:#fff;font-size:17px;margin:16px 0 6px;padding:8px 10px;background:#1a2130;border-right:4px solid #ff7a1a}
+.x p{margin:6px 0;line-height:2;font-size:16px}
+.x p.p{padding-right:16px;position:relative}
+.x p.p:before{content:"•";color:#7c5cff;position:absolute;right:0}
+.btn{background:#7c5cff;color:#fff;border:0;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:14px}
 .btn.g{background:#ff7a1a}
 .q{background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:18px}
-.q p.qt{font-size:17px;font-weight:700;line-height:1.8;margin:0 0 12px;color:#fff}
-.opt{border:1px solid #1e2630;background:#0f131a;border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;font-size:15px;line-height:1.7;color:#dfe5ee}
-.opt:hover{border-color:#7c5cff}
-.opt.right{border-color:#22c55e;background:#0f2418;color:#c7f5d8}
-.opt.wrong{border-color:#ef4444;background:#2a1014;color:#ffd4d4}
-.res{text-align:center;background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:24px}
-.res b{font-size:34px;color:#ff7a1a;display:block;margin:6px 0}
+.q p{margin:0 0 12px;color:#fff;font-weight:700;line-height:1.8;font-size:17px}
+.o{border:1px solid #1e2630;background:#0f131a;border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;font-size:15px}
+.o.r{border-color:#22c55e;background:#0f2418;color:#c7f5d8}
+.o.w{border-color:#ef4444;background:#2a1014;color:#ffd4d4}
+.r{text-align:center;background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:24px}
+.r b{font-size:34px;color:#ff7a1a;display:block;margin:6px 0}
 </style>
-<header><h1>ماي ستادي</h1><p class="sub">لخّص، اختبر نفسك، واتعلم من غلطك</p></header>
-<main id="app"></main>
+<header><div class="b">My Study</div><div class="t">SUMMARIES · QUIZZES · LEARN FROM MISTAKES</div></header>
+<main id="a"></main>
 <script>
-window.DATA=window.DATA||{};
-window.CONTENT=window.CONTENT||{};
-window.QUIZ=window.QUIZ||{};
+window.DATA=window.DATA||{};window.CONTENT=window.CONTENT||{};window.QUIZ=window.QUIZ||{};
+const EN={"اللغة العربية":"Arabic","اللغة الإنجليزية":"English","التاريخ":"History","نصوص":"Texts","بلاغة":"Rhetoric","نحو":"Grammar","إملاء":"Spelling","التعبير":"Writing","قصة":"Novels","قواعد":"Grammar"};
+const en=s=>EN[s]||s;
 const C=[["#7c5cff","#9d7bff"],["#ff7a1a","#ff9b4d"]];
-const bg=i=>{const c=C[i%C.length];return "background:linear-gradient(135deg,"+c[0]+","+c[1]+")"};
-const col=i=>C[i%C.length][0];
-const app=document.getElementById("app");
-const el=h=>app.innerHTML=h;
-const bt=t=>'<button class="back" onclick="back()">'+t+'</button>';
-const cd=(t,f,style)=>'<div class="card" style="'+style+'" onclick="'+f+'">'+t+'</div>';
-const BASE=["اللغة العربية","اللغة الإنجليزية","التاريخ"];
-let H=[];
-function go(f){H.push(f);f()}
-function back(){if(H.length>1)H.pop();H[H.length-1]()}
-function key(a,b,c){return a+"|"+b+"|"+c}
-function store(){
- try{return JSON.parse(localStorage.getItem("ms1"))||{done:{},wrong:{},scores:{}}}catch(e){return {done:{},wrong:{},scores:{}}}
-}
+const col=i=>C[i%2][0],bg=i=>"background:linear-gradient(135deg,"+C[i%2][0]+","+C[i%2][1]+")";
+const A=document.getElementById("a"),el=h=>A.innerHTML=h;
+const bt=t=>'<button class="k" onclick="back()">'+t+'</button>';
+const cd=(t,f,s)=>'<div class="c" style="'+s+'" onclick="'+f+'">'+t+'</div>';
+const B=["اللغة العربية","اللغة الإنجليزية","التاريخ"];
+let H=[],Q={};
+const key=(a,b,c)=>a+"|"+b+"|"+c;
+function store(){try{return JSON.parse(localStorage.ms1)||{done:{},wrong:{}}}catch(e){return{done:{},wrong:{}}}}
 function save(s){localStorage.setItem("ms1",JSON.stringify(s))}
-function home(){
- const s=store();
- el('<div style="text-align:left;margin-bottom:4px">'+
- '<div style="font-size:22px;font-weight:800;color:#fff;letter-spacing:.5px">My Study</div>'+
- '<div style="font-size:11px;color:#ff7a1a;letter-spacing:2px;font-weight:700">لخّص · اختبر نفسك · اتعلم من غلطك</div>'+
- '</div>'+
- '<div style="text-align:center;margin:18px 0 30px">'+
- '<div style="font-family:Lalezar,Tahoma,sans-serif;font-size:clamp(54px,17vw,96px);line-height:1.2;background:linear-gradient(120deg,#7c5cff,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transparent">البكالوريا</div>'+'<div style="font-size:15px;font-weight:700;color:#c9d1de;margin-top:6px;border:1px solid #1e2630;border-radius:20px;display:inline-block;padding:5px 18px;background:#12161d">دفعة 2027</div>'+
- '</div>'+
- BASE.map((x,i)=>'<div class="subject" style="border-right:6px solid '+col(i)+'" onclick="go(()=>subject(\''+x+'\','+i+'))"><span>'+x+'</span><span style="color:'+col(i)+';font-size:22px">‹</span></div>').join("")+
- '<div class="note">اتعلم من غلطك: '+Object.keys(s.wrong).length+' سؤال محفوظ. <span style="cursor:pointer;text-decoration:underline" onclick="go(()=>errors())">افتحه</span></div>');
-}
-function subjects(list,title,off){
- off=off||0;
- el('<h2>'+title+'</h2><div class="grid">'+
- list.map((s,i)=>cd(s,"go(()=>subject(\'"+s+"\',"+(i+off)+"))",bg(i+off))).join("")+
- '</div>'+bt("رجوع"));
-}
-function subject(n,k){
- const d=(window.DATA||{})[n]||{lessons:[]};
- if(!d.sections){
-  const L=d.lessons||[];
-  el('<h2 style="color:'+col(k)+'">'+n+'</h2>'+
-  (L.length?L.map(x=>lessonRow(n,"",x,k)).join(""):'<div class="note">الدروس هتتضاف قريب.</div>')+
-  bt("رجوع"));
-  return;
- }
- const ks=Object.keys(d.sections);
- el('<h2 style="color:'+col(k)+'">'+n+'</h2><div class="grid">'+
- ks.map((x,i)=>cd(x,"go(()=>section(\'"+n+"\',\'"+x+"\',"+i+","+k+"))",bg(i))).join("")+
- '</div>'+bt("رجوع"));
-}
-function section(n,x,i,k){
- const list=((window.DATA||{})[n].sections[x])||[];
- el('<h2 style="color:'+col(i)+'">'+n+' — '+x+'</h2>'+
- (list.length?list.map(y=>lessonRow(n,x,y,i)).join(""):'<div class="note">الدروس هتتضاف قريب.</div>')+
- bt("رجوع"));
-}
-function lessonRow(n,sec,x,i){
- const s=store(),kk=key(n,sec,x),done=s.done[kk]?(' <span class="ok">✓ '+s.done[kk]+'</span>'):"";
- return '<div class="lesson" style="border-inline-start:6px solid '+col(i)+'" onclick="go(()=>lesson(\''+n+'\',\''+sec+'\',\''+x+'\','+i+'))"><b>'+x+'</b>'+done+'</div>';
-}
-function fmt(t){
- return t.split("\n").map(function(l){
-  var s=l.trim();
-  if(!s)return "";
-  if(/^[٠-٩]+/.test(s))return '<h3>'+s+'</h3>';
-  if(s.charAt(0)==="•")return '<p class="b">'+s.slice(1)+'</p>';
-  return '<p>'+s+'</p>';
- }).join("");
-}
-function lesson(n,sec,x,i){
- const c=(window.CONTENT||{})[key(n,sec,x)];
- const qs=(window.QUIZ||{})[key(n,sec,x)]||[];
- el('<h2 style="color:'+col(i)+'">'+x+'</h2>'+
- '<div class="txt">'+(c?fmt(c):"التلخيص هيتضاف قريب.")+'</div>'+
- (qs.length?'<button class="btn" onclick="startQuiz(\''+n+'\',\''+sec+'\',\''+x+'\','+i+')">اختبر نفسك ('+qs.length+' أسئلة)</button>':'<div class="note">أسئلة الدرس ده هتتضاف قريب.</div>')+
- bt("رجوع"));
-}
-let Q={};
-function startQuiz(n,sec,x,i){الجزء 4 من 4
- const qs=(window.QUIZ||{})[key(n,sec,x)]||[];
- Q={n:n,sec:sec,x:x,i:i,qs:qs,p:0,score:0,wrong:[]};
- showQ();
-}
-function showQ(){
- const q=Q.qs[Q.p];
- el('<h2 style="color:'+col(Q.i)+'">'+Q.x+' — سؤال '+(Q.p+1)+' من '+Q.qs.length+'</h2>'+
- '<div class="q"><p class="qt">'+q.q+'</p>'+
- q.o.map((o,j)=>'<div class="opt" id="o'+j+'" onclick="answer('+j+')">'+o+'</div>').join("")+
- '</div>'+bt("خروج"));
-}
-function answer(j){
- const q=Q.qs[Q.p];
- document.querySelectorAll(".opt").forEach(e=>e.onclick=null);
- document.getElementById("o"+q.a).classList.add("right");
- if(j!==q.a){document.getElementById("o"+j).classList.add("wrong");Q.wrong.push(q)}
- else Q.score++;
- setTimeout(()=>{Q.p++;if(Q.p<Q.qs.length)showQ();else finish()},700);
-}
-function finish(){
- const s=store(),kk=key(Q.n,Q.sec,Q.x);
- const pct=Math.round(Q.score/Q.qs.length*100);
- s.done[kk]=pct+"%";s.scores[kk]=pct;
- if(!s.wrong[kk])s.wrong[kk]=[];
- Q.wrong.forEach(q=>{if(!s.wrong[kk].some(w=>w.q===q.q))s.wrong[kk].push(q)});
- save(s);
- el('<div class="res"><div>درجتك</div><b>'+pct+'%</b><div>'+Q.score+' صح من '+Q.qs.length+'</div></div>'+
- (Q.wrong.length?'<button class="btn g" onclick="go(()=>errors())">شوف غلطاتك</button>':'')+
- bt("رجوع للدرس"));
-}
-function errors(){
- const s=store(),keys=Object.keys(s.wrong).filter(k=>s.wrong[k].length);
- el('<h2 style="color:#fff">اتعلم من غلطك</h2>'+
- (keys.length?keys.map(k=>{
-   const p=k.split("|");
-   return '<div class="lesson" style="display:block"><b>'+p[2]+'</b>'+
-   s.wrong[k].map(q=>'<p style="margin:8px 0 0;line-height:1.8">'+q.q+'<br><span style="color:#1aa179">الصح: '+q.o[q.a]+'</span></p>').join("")+
-   '</div>';
- }).join(""):'<div class="note">مفيش غلطات محفوظة لسه. اختبر نفسك في أي درس.</div>')+
- bt("رجوع"));
-}
+function go(f){H.push(f);f()}
+function back(){if(H.length>1)H.pop();H.at(-1)()}
+function home(){const s=store();
+el('<div style="text-align:center;margin:6px 0 30px"><div style="font-family:Impact,sans-serif;font-size:clamp(34px,10vw,78px);line-height:1.1;background:linear-gradient(120deg,#7c5cff,#ff7a1a'+');-webkit-background-clip:text;background-clip:text;color:transparent">Baccalaureate</div><div style="font-size:13px;font-weight:700;color:#c9d1de;margin-top:10px;border:1px solid #1e2630;border-radius:20px;display:inline-block;padding:5px 18px;background:#12161d">CLASS OF 2027</div></div>'+
+B.map((x,i)=>'<div class="s" style="border-right:6px solid '+col(i)+'" onclick="go(()=>subject(\''+x+'\','+i+'))"><span>'+en(x)+'</span><span style="color:'+col(i)+';font-size:22px">‹</span></div>').join("")+
+'<div class="n">Learn from mistakes: '+Object.keys(s.wrong).length+' saved questions. <span style="cursor:pointer;color:#7c5cff" onclick="go(()=>errors())">Open</span></div>')}
+function subject(n,k){const d=(window.DATA||{})[n]||{};
+if(!d.sections){const L=d.lessons||[];el('<h2 style="color:'+col(k)+'">'+en(n)+'</h2>'+(L.length?L.map(x=>row(n,"",x,k)).join(""):'<div class="n">Lessons coming soon.</div>')+bt("Back"));return}
+const ks=Object.keys(d.sections);
+el('<h2 style="color:'+col(k)+'">'+en(n)+'</h2><div class="g">'+ks.map((x,i)=>cd(en(x),"go(()=>section(\'"+n+"\',\'"+x+"\',"+i+","+k+"))",bg(i))).join("")+'</div>'+bt("Back"))}
+function section(n,x,i,k){const L=((window.DATA||{})[n].sections[x])||[];
+el('<h2 style="color:'+col(i)+'">'+en(n)+' — '+en(x)+'</h2>'+(L.length?L.map(y=>row(n,x,y,i)).join(""):'<div class="n">Lessons coming soon.</div>')+bt("Back"))}
+function row(n,sec,x,i){const s=store(),kk=key(n,sec,x),d=s.done[kk]?' <span class="o1">✓ '+s.done[kk]+'</span>':"";
+return '<div class="l" style="border-inline-start:6px solid '+col(i)+'" onclick="go(()=>lesson(\''+n+'\',\''+sec+'\',\''+x+'\','+i+'))"><b>'+x+'</b>'+d+'</div>'}
+function fmt(t){return t.split("\n").map(l=>{const s=l.trim();if(!s)return"";if(/^[٠-٩]/.test(s))return'<h3>'+s+'</h3>';if(s[0]==="•")return'<p class="p">'+s.slice(1)+'</p>';return'<p>'+s+'</p>'}).join("")}
+function lesson(n,sec,x,i){const c=(window.CONTENT||{})[key(n,sec,x)],qs=(window.QUIZ||{})[key(n,sec,x)]||[];
+el('<h2 style="color:'+col(i)+'">'+x+'</h2><div class="x">'+(c?fmt(c):"Summary coming soon.")+'</div>'+(qs.length?'<button class="btn" onclick="sq(\''+n+'\',\''+sec+'\',\''+x+'\','+i+')">Test yourself ('+qs.length+' questions)</button>':'<div class="n">Questions coming soon.</div>')+bt("Back"))}
+function sq(n,sec,x,i){Q={n:n,sec:sec,x:x,i:i,qs:(window.QUIZ||{})[key(n,sec,x)]||[],p:0,sc:0,w:[]};showQ()}
+function showQ(){const q=Q.qs[Q.p];
+el('<h2 style="color:'+col(Q.i)+'">'+Q.x+' — Question '+(Q.p+1)+' of '+Q.qs.length+'</h2><div class="q"><p>'+q.q+'</p>'+q.o.map((o,j)=>'<div class="o" id="o'+j+'" onclick="ans('+j+')">'+o+'</div>').join("")+'</div>'+bt("Exit"))}
+function ans(j){const q=Q.qs[Q.p];document.querySelectorAll(".o").forEach(e=>e.onclick=0);
+document.getElementById("o"+q.a).classList.add("r");
+if(j!==q.a){document.getElementById("o"+j).classList.add("w");Q.w.push(q)}else Q.sc++;
+setTimeout(()=>{Q.p++;if(Q.p<Q.qs.length)showQ();else fin()},700)}
+function fin(){const s=store(),kk=key(Q.n,Q.sec,Q.x),p=Math.round(Q.sc/Q.qs.length*100);
+s.done[kk]=p+"%";if(!s.wrong[kk])s.wrong[kk]=[];
+Q.w.forEach(q=>{if(!s.wrong[kk].some(w=>w.q===q.q))s.wrong[kk].push(q)});save(s);
+el('<div class="r"><div style="color:#9aa5b8;font-size:13px">YOUR SCORE</div><b>'+p+'%</b><div>'+Q.sc+' correct out of '+Q.qs.length+'</div></div>'+(Q.w.length?'<button class="btn g" onclick="go(()=>errors())">See your mistakes</button>':'')+bt("Back to lesson"))}
+function errors(){const s=store(),ks=Object.keys(s.wrong).filter(k=>s.wrong[k].length);
+el('<h2 style="color:#fff">Learn from mistakes</h2>'+(ks.length?ks.map(k=>{const p=k.split("|");
+return '<div class="l" style="display:block"><b>'+p[2]+'</b>'+s.wrong[k].map(q=>'<p style="margin:8px 0 0;line-height:1.8">'+q.q+'<br><span style="color:#1aa179">Correct: '+q.o[q.a]+'</span></p>').join("")+'</div>'}).join(""):'<div class="n">No saved mistakes yet. Take a quiz in any lesson.</div>')+bt("Back"))}
 H=[home];home();
-["data.js","content.js","quiz.js"].forEach(function(f){var t=document.createElement("script");t.src=f;document.head.appendChild(t)});
+["data.js","content.js","quiz.js"].forEach(f=>{const t=document.createElement("script");t.src=f;document.head.appendChild(t)});
 </script></html>
