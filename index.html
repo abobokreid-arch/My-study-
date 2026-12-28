@@ -49,7 +49,8 @@ h2{font-size:19px;line-height:1.6;margin:0 0 14px;color:#fff;border-bottom:3px s
 .gt{font-family:Impact,sans-serif;font-size:34px;line-height:1.15;background:linear-gradient(120deg,#7c5cff,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
 .gs{font-size:13.5px;color:#c9d1de;line-height:1.9;margin-bottom:16px}
 .gn{font-size:12px;color:#9aa5b8;margin-top:14px;line-height:1.8}
-.gl{display:inline-flex;border:1px solid #1e2630;border-radius:10px;overflow:hidden;background:#0f131a;margin-top:16px}.gl button{background:transparent;border:0;color:#9aa5b8;font-family:inherit;font-size:12px;font-weight:800;padding:7px 12px;cursor:pointer}
+.gl{display:inline-flex;border:1px solid #1e2630;border-radius:10px;overflow:hidden;background:#0f131a;margin-top:16px}
+.gl button{background:transparent;border:0;color:#9aa5b8;font-family:inherit;font-size:12px;font-weight:800;padding:7px 12px;cursor:pointer}
 .gl button.on{background:#ff7a1a;color:#fff}
 #gate .gbx{display:flex;justify-content:center;margin:0;min-height:44px}
 .gbx{margin:0 0 12px;min-height:44px}
@@ -83,7 +84,7 @@ h2{font-size:19px;line-height:1.6;margin:0 0 14px;color:#fff;border-bottom:3px s
 .lbh{background:#0f131a;color:#6b7686;font-size:11px;font-weight:700}
 .lbh b,.lbh .lbp{color:#6b7686;font-weight:700;font-size:11px}
 </style>
-<div id="tb"><div class="bn">My Study</div><div class="bc"><button class="tb-b" id="tbA" onclick="go(()=>account())">حساب</button><button class="tb-b" id="tbE" onclick="go(()=>errors())">الأخطاء</button><button class="tb-b tb-n" id="tbN" onclick="go(()=>notesScreen())" aria-label="الإشعارات"><span class="tb-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="tb-nt" id="tbNt">إشعارات</span><span class="bdg" id="tbNb">0</span></button><div class="tb-l" role="group" aria-label="Language"><button id="tbAr" onclick="setLang('ar')" title="العربية">ع</button><button id="tbEn" onclick="setLang('en')" title="English">EN</button></div></div></div>
+<div id="tb"><div class="bn">My Study</div><div class="bc"><button class="tb-b" id="tbA" onclick="go(()=>account())">حساب</button><button class="tb-b" id="tbE"onclick="go(()=>errors())">الأخطاء</button><button class="tb-b tb-n" id="tbN" onclick="go(()=>notesScreen())" aria-label="الإشعارات"><span class="tb-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="tb-nt" id="tbNt">إشعارات</span><span class="bdg" id="tbNb">0</span></button><div class="tb-l" role="group" aria-label="Language"><button id="tbAr" onclick="setLang('ar')" title="العربية">ع</button><button id="tbEn" onclick="setLang('en')" title="English">EN</button></div></div></div>
 <header><div class="b">My Study</div><div class="t" id="sub">لخّص · اختبر نفسك · اتعلم من غلطك</div></header>
 <main id="a"></main>
 <script>
@@ -248,8 +249,7 @@ el('<h2 style="color:'+col(Q.i)+'">'+dt+' — '+t("q")+' '+(Q.p+1)+' '+t("of")+'
 +'<div class="q"><p>'+q.q+'</p>'+q.o.map((o,j)=>'<div class="o" id="o'+j+'" onclick="ans('+j+')">'+o+'</div>').join("")+'</div>'+bt(t("exit")));
 if(Q.ex)startTimer()}
 function startTimer(){clearInterval(TID);TID=setInterval(()=>{const e=document.getElementById("tm");if(!e){clearInterval(TID);return}Q.t--;if(Q.t<=0){clearInterval(TID);fin();return}const m=Math.floor(Q.t/60),s=Q.t%60;e.textContent="⏱ "+m+":"+(s<10?"0":"")+s},1000)}
-function ans(j){const q=Q.qs[Q.p];document.querySelectorAll(".o").forEach(e=>e.onclick=0);
-document.getElementById("o"+q.a).classList.add("r");
+function ans(j){const q=Q.qs[Q.p];document.querySelectorAll(".o").forEach(e=>e.onclick=0);document.getElementById("o"+q.a).classList.add("r");
 if(j!==q.a){document.getElementById("o"+j).classList.add("w");Q.w.push(q)}else Q.sc++;
 setTimeout(()=>{Q.p++;if(Q.p<Q.qs.length)showQ();else fin()},700)}
 function fin(){clearInterval(TID);Q.live=0;const s=store(),kk=key(Q.n,Q.sec,Q.x),p=Math.round(Q.sc/Q.qs.length*100);
@@ -332,8 +332,7 @@ function fbErr(msg){const m=document.getElementById("gmsg");if(m)m.textContent=m
 function fbPopup(){if(!GOOGLE_ID)return;
 if(!FB.ready){fbLoad();fbErr(LANG==="en"?"Connecting to the server…":"بيتصل بالسيرفر…");let n=0;
 const w=setInterval(function(){n++;if(FB.ready){clearInterval(w);fbPopup()}else if(n>20){clearInterval(w);fbErr(LANG==="en"?"Server unreachable":"مش قادر أوصل للسيرفر")}},500);return}
-try{FB.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(function(res){gOn(res&&res.user)})
-.catch(function(e){fbErr((LANG==="en"?"Sign-in failed: ":"فشل تسجيل الدخول: ")+((e&&e.code)||""))})}catch(e){fbErr(String((e&&e.message)||e))}}
+try{FB.auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider()).catch(function(e){fbErr((LANG==="en"?"Sign-in failed: ":"فشل تسجيل الدخول: ")+((e&&e.code)||""))})}catch(e){fbErr(String((e&&e.message)||e))}}
 function gOut(){const pr=prof();pr.cur=null;saveProf(pr);ACC=null;
 try{if(FB.auth)FB.auth.signOut()}catch(e){}
 try{if(window.google&&google.accounts&&google.accounts.id)google.accounts.id.disableAutoSelect()}catch(e){}
@@ -374,6 +373,7 @@ function fbInit(){try{
 if(!(window.firebase&&firebase.initializeApp)){FB.loading=0;return}
 if(!firebase.apps||!firebase.apps.length)firebase.initializeApp(FB.cfg);
 FB.auth=firebase.auth();FB.db=firebase.firestore();FB.ready=1;
+try{FB.auth.getRedirectResult().then(function(res){if(res&&res.user)gOn(res.user)}).catch(function(e){fbErr((LANG==="en"?"Sign-in failed: ":"فشل تسجيل الدخول: ")+((e&&e.code)||""))})}catch(e){}
 try{FB.auth.onAuthStateChanged(function(u){if(u&&!ACC){gOn(u);return}if(LB.v&&LB.v===NAV)lbLoad(LB.v)})}catch(e){}
 if(FB.pendingTok){const tk=FB.pendingTok;FB.pendingTok=null;fbSignIn(tk)}
 }catch(e){FB.ready=0;FB.loading=0}}
