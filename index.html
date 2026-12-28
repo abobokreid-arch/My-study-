@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ماي ستادي</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Study — البكالوريا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{font-family:system-ui,Tahoma,sans-serif;background:#eef4fb;margin:0;padding:16px;color:#16211c}
@@ -16,17 +17,19 @@ h2{font-size:19px;margin:0 0 12px;color:#c2185b;border-bottom:4px solid #ffd24d;
 .back{background:#fff;border:1px solid #bcd7ee;border-radius:10px;color:#1e5fa8;font-size:14px;font-weight:600;cursor:pointer;padding:9px 16px;margin-top:16px}
 .note{background:#fff8dd;border:1px solid #ffd24d;border-radius:12px;padding:10px 12px;font-size:13px;color:#7a5c00;margin-top:16px}
 .lesson{background:#eaf3fd;border:1px solid #bcd7ee;border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.subject{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #bcd7ee;border-radius:14px;padding:20px 18px;margin-bottom:12px;font-size:19px;font-weight:700;color:#1e5fa8;cursor:pointer;box-shadow:0 2px 10px rgba(30,95,168,.09)}
+.subject:hover{background:#f5faff}
 .lesson b{display:block;font-weight:600}
 .ok{color:#c2185b;font-weight:700;font-size:13px;white-space:nowrap}
 .txt{background:#fff;border:1px solid #bcd7ee;border-radius:14px;padding:16px 18px}
 .txt h3{color:#1e5fa8;font-size:17px;margin:16px 0 6px;padding:6px 10px;background:#eaf3fd;border-right:4px solid #ffd24d;border-radius:6px;line-height:1.7}
 .txt p{margin:6px 0;line-height:2;font-size:16px}
-.txt p.b{padding-right:16px;position:relative}
-.txt p.b:before{content:"•";color:#2aa8b8;position:absolute;right:0;font-weight:700}
+.txt p.b{padding-right:16px;position:relative}.txt p.b:before{content:"•";color:#2aa8b8;position:absolute;right:0;font-weight:700}
 .btn{background:#1e5fa8;color:#fff;border:0;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:14px}
 .btn.g{background:#2aa8b8}
 .q{background:#fff;border:1px solid #bcd7ee;border-radius:14px;padding:18px}
-.q p.qt{font-size:17px;font-weight:700;line-height:1.8;margin:0 0 12px}.opt{border:2px solid #bcd7ee;border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;font-size:15px;line-height:1.7}
+.q p.qt{font-size:17px;font-weight:700;line-height:1.8;margin:0 0 12px}
+.opt{border:2px solid #bcd7ee;border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;font-size:15px;line-height:1.7}
 .opt:hover{border-color:#2f7fd0;background:#f5faff}
 .opt.right{border-color:#1aa179;background:#eaf7f1}
 .opt.wrong{border-color:#be123c;background:#fdeef1}
@@ -57,13 +60,14 @@ function store(){
 function save(s){localStorage.setItem("ms1",JSON.stringify(s))}
 function home(){
  const s=store();
- el('<div style="text-align:center;margin:6px 0 22px">'+
- '<div style="font-size:36px;font-weight:800;color:#1e5fa8;letter-spacing:1px">البكالوريا</div>'+
- '<div style="font-size:18px;font-weight:700;color:#c2185b;margin-top:8px;background:#fff8dd;border:1px solid #ffd24d;border-radius:20px;display:inline-block;padding:4px 16px">دفعة 2027</div>'+
+ el('<div style="text-align:left;margin-bottom:4px">'+
+ '<div style="font-size:22px;font-weight:800;color:#1e5fa8;letter-spacing:.5px">My Study</div>'+
+ '<div style="font-size:12px;color:#5d6f67">لخص، اختبر نفسك، واتعلم من غلطك</div>'+
  '</div>'+
- '<div class="grid">'+
- BASE.map((x,i)=>cd(x,"go(()=>subject(\'"+x+"\',"+i+"))",bg(i))).join("")+
- '</div>'+
+ '<div style="text-align:center;margin:16px 0 28px">'+
+ '<div style="font-family:Lalezar,Tahoma,sans-serif;font-size:clamp(54px,17vw,96px);line-height:1.2;color:#1e5fa8;text-shadow:3px 3px 0 #ffd24d">البكالوريا</div>'+
+ '<div style="font-size:20px;font-weight:700;color:#c2185b;margin-top:6px">دفعة 2027</div>'+
+ '</div>'+BASE.map((x,i)=>'<div class="subject" style="border-right:6px solid '+col(i)+'" onclick="go(()=>subject(\''+x+'\','+i+'))"><span>'+x+'</span><span style="color:'+col(i)+';font-size:22px">‹</span></div>').join("")+
  '<div class="note">اتعلم من غلطك: '+Object.keys(s.wrong).length+' سؤال محفوظ. <span style="cursor:pointer;text-decoration:underline" onclick="go(()=>errors())">افتحه</span></div>');
 }
 function subjects(list,title,off){
@@ -76,7 +80,8 @@ function subject(n,k){
  const d=(window.DATA||{})[n]||{lessons:[]};
  if(!d.sections){
   const L=d.lessons||[];
-  el('<h2 style="color:'+col(k)+'">'+n+'</h2>'+(L.length?L.map(x=>lessonRow(n,"",x,k)).join(""):'<div class="note">الدروس هتتضاف قريب.</div>')+
+  el('<h2 style="color:'+col(k)+'">'+n+'</h2>'+
+  (L.length?L.map(x=>lessonRow(n,"",x,k)).join(""):'<div class="note">الدروس هتتضاف قريب.</div>')+
   bt("رجوع"));
   return;
  }
@@ -119,8 +124,7 @@ function startQuiz(n,sec,x,i){
  showQ();
 }
 function showQ(){
- const q=Q.qs[Q.p];
- el('<h2 style="color:'+col(Q.i)+'">'+Q.x+' — سؤال '+(Q.p+1)+' من '+Q.qs.length+'</h2>'+
+ const q=Q.qs[Q.p];el('<h2 style="color:'+col(Q.i)+'">'+Q.x+' — سؤال '+(Q.p+1)+' من '+Q.qs.length+'</h2>'+
  '<div class="q"><p class="qt">'+q.q+'</p>'+
  q.o.map((o,j)=>'<div class="opt" id="o'+j+'" onclick="answer('+j+')">'+o+'</div>').join("")+
  '</div>'+bt("خروج"));
@@ -137,7 +141,8 @@ function finish(){
  const s=store(),kk=key(Q.n,Q.sec,Q.x);
  const pct=Math.round(Q.score/Q.qs.length*100);
  s.done[kk]=pct+"%";s.scores[kk]=pct;
- if(!s.wrong[kk])s.wrong[kk]=[];Q.wrong.forEach(q=>{if(!s.wrong[kk].some(w=>w.q===q.q))s.wrong[kk].push(q)});
+ if(!s.wrong[kk])s.wrong[kk]=[];
+ Q.wrong.forEach(q=>{if(!s.wrong[kk].some(w=>w.q===q.q))s.wrong[kk].push(q)});
  save(s);
  el('<div class="res"><div>درجتك</div><b>'+pct+'%</b><div>'+Q.score+' صح من '+Q.qs.length+'</div></div>'+
  (Q.wrong.length?'<button class="btn g" onclick="go(()=>errors())">شوف غلطاتك</button>':'')+
