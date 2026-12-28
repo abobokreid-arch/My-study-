@@ -44,7 +44,7 @@ function save(s){localStorage.setItem("ms1",JSON.stringify(s))}
 function go(f){H.push(f);f()}
 function back(){if(H.length>1)H.pop();H.at(-1)()}
 function home(){const s=store();
-el('<div style="text-align:center;margin:6px 0 30px"><div style="font-family:Impact,sans-serif;font-size:clamp(34px,10vw,78px);line-height:1.1;background:linear-gradient(120deg,#7c5cff,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transpar'+'ent">البكالوريا</div><div style="font-size:13px;font-weight:700;color:#c9d1de;margin-top:10px;border:1px solid #1e2630;border-radius:20px;display:inline-block;padding:5px 18px;background:#12161d">دفعة 2027</div></div>'+
+el('<div style="text-align:center;margin:6px 0 30px"><div style="font-family:Impact,sans-serif;font-size:clamp(34px,10vw,78px);line-height:1.1;background:linear-gradient(120deg,#7c5cff,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transparent">البكالوريا</div><div style="font-size:13px;font'+'-weight:700;color:#c9d1de;margin-top:10px;border:1px solid #1e2630;border-radius:20px;display:inline-block;padding:5px 18px;background:#12161d">دفعة 2027</div></div>'+
 B.map((x,i)=>'<div class="s" style="border-right:6px solid '+col(i)+'" onclick="go(()=>subject(\''+x+'\','+i+'))"><span>'+en(x)+'</span><span style="color:'+col(i)+';font-size:22px">‹</span></div>').join("")+
 '<div class="n">اتعلم من غلطك: '+Object.keys(s.wrong).length+' سؤال محفوظ. <span style="cursor:pointer;color:#7c5cff" onclick="go(()=>errors())">افتحه</span></div>')}
 function subject(n,k){const d=(window.DATA||{})[n]||{};
@@ -73,5 +73,5 @@ function errors(){const s=store(),ks=Object.keys(s.wrong).filter(k=>s.wrong[k].l
 el('<h2 style="color:#fff">اتعلم من غلطك</h2>'+(ks.length?ks.map(k=>{const p=k.split("|");
 return '<div class="l" style="display:block"><b>'+p[2]+'</b>'+s.wrong[k].map(q=>'<p style="margin:8px 0 0;line-height:1.8">'+q.q+'<br><span style="color:#1aa179">الصح: '+q.o[q.a]+'</span></p>').join("")+'</div>'}).join(""):'<div class="n">مفيش غلطات محفوظة لسه. اختبر نفسك في أي درس.</div>')+bt("رجوع"))}
 H=[home];home();
-["data.js","content.js","quiz.js"].forEach(f=>{const t=document.createElement("script");t.src=f;document.head.appendChild(t)});
+["data.js","content.js","quiz.js","l1.js","l2.js","l3.js","l4.js","l5.js","l6.js","l7.js","l8.js","l9.js","l10.js","l11.js","l12.js"].forEach(f=>{const t=document.createElement("script");t.async=false;t.src=f;document.head.appendChild(t)});
 </script></html>
