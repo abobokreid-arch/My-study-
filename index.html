@@ -26,7 +26,8 @@ h2{font-size:19px;line-height:1.6;margin:0 0 14px;color:#fff;border-bottom:3px s
 .s{display:flex;justify-content:space-between;align-items:center;background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:18px;margin-bottom:12px;font-size:19px;font-weight:700;cursor:pointer}
 .o1{color:#22c55e;font-weight:700;font-size:13px}
 .x{background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:16px;color:#dfe5ee}
-.x h3{color:#fff;font-size:17px;margin:16px 0 6px;padding:8px 10px;background:#1a2130;border-inline-end:4px solid #ff7a1a}.x p{margin:6px 0;line-height:2;font-size:16px}
+.x h3{color:#fff;font-size:17px;margin:16px 0 6px;padding:8px 10px;background:#1a2130;border-inline-end:4px solid #ff7a1a}
+.x p{margin:6px 0;line-height:2;font-size:16px}
 .x p.p{padding-inline-start:16px;position:relative}
 .x p.p:before{content:"•";color:#7c5cff;position:absolute;inset-inline-start:0}
 .btn{background:#7c5cff;color:#fff;border:0;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:14px;font-family:inherit}
@@ -48,8 +49,7 @@ h2{font-size:19px;line-height:1.6;margin:0 0 14px;color:#fff;border-bottom:3px s
 .gt{font-family:Impact,sans-serif;font-size:34px;line-height:1.15;background:linear-gradient(120deg,#7c5cff,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
 .gs{font-size:13.5px;color:#c9d1de;line-height:1.9;margin-bottom:16px}
 .gn{font-size:12px;color:#9aa5b8;margin-top:14px;line-height:1.8}
-.gl{display:inline-flex;border:1px solid #1e2630;border-radius:10px;overflow:hidden;background:#0f131a;margin-top:16px}
-.gl button{background:transparent;border:0;color:#9aa5b8;font-family:inherit;font-size:12px;font-weight:800;padding:7px 12px;cursor:pointer}
+.gl{display:inline-flex;border:1px solid #1e2630;border-radius:10px;overflow:hidden;background:#0f131a;margin-top:16px}.gl button{background:transparent;border:0;color:#9aa5b8;font-family:inherit;font-size:12px;font-weight:800;padding:7px 12px;cursor:pointer}
 .gl button.on{background:#ff7a1a;color:#fff}
 #gate .gbx{display:flex;justify-content:center;margin:0;min-height:44px}
 .gbx{margin:0 0 12px;min-height:44px}
@@ -62,7 +62,8 @@ h2{font-size:19px;line-height:1.6;margin:0 0 14px;color:#fff;border-bottom:3px s
 .rgw{display:flex;justify-content:center;margin:4px 0 18px}
 .rg{position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center}
 .rg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.rv{position:relative;text-align:center;line-height:1.25;max-width:110px}.rv b{display:block;font-size:30px;font-weight:800;color:#fff}
+.rv{position:relative;text-align:center;line-height:1.25;max-width:110px}
+.rv b{display:block;font-size:30px;font-weight:800;color:#fff}
 .rv span{display:block;font-size:11px;color:#9aa5b8;font-weight:700;margin-top:4px}
 .sl{background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:12px 14px;margin:16px 0 0}
 .slr{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:#9aa5b8;font-weight:600;padding:3px 0}
@@ -87,8 +88,8 @@ h2{font-size:19px;line-height:1.6;margin:0 0 14px;color:#fff;border-bottom:3px s
 <main id="a"></main>
 <script>
 window.DATA=window.DATA||{};window.CONTENT=window.CONTENT||{};window.QUIZ=window.QUIZ||{};
-/* Google sign-in: paste your OAuth client ID here, e.g. "123-abc.apps.googleusercontent.com". Empty = local profile only. */
-const GOOGLE_ID="561445385266-nk6rsc08r5a6ir741f3ach9bl2pn6a93.apps.googleusercontent.com";
+/* Google sign-in via Firebase Authentication (popup). Non-empty = sign-in required. */
+const GOOGLE_ID="firebase";
 let LANG="ar";
 try{if(localStorage.getItem("ms1lang")==="en")LANG="en"}catch(e){}
 const S={
@@ -97,7 +98,8 @@ sub:"لخّص · اختبر نفسك · اتعلم من غلطك",learn:"اتع�
 soon:"الدروس هتتضاف قريب.",exam:"امتحان",questions:"أسئلة",
 exam_locked:"الامتحان هيتفتح لما الدروس التلاتة تخلص.",test:"اختبر نفسك",exit:"خروج",q:"سؤال",of:"من",
 exam_res:"نتيجة الامتحان",grade:"درجتك",correct_of:"صح من",see:"شوف غلطاتك",
-no_mistakes:"مفيش غلطات محفوظة لسه. اختبر نفسك في أي درس.",soon_sum:"التلخيص هيتضاف قريب.",soon_q:"الأسئلة هتتضاف قريب.",no_q:"مفيش أسئلة لسه.",correct:"الصح:",
+no_mistakes:"مفيش غلطات محفوظة لسه. اختبر نفسك في أي درس.",soon_sum:"التلخيص هيتضاف قريب.",
+soon_q:"الأسئلة هتتضاف قريب.",no_q:"مفيش أسئلة لسه.",correct:"الصح:",
 name:"الاسم",name_ph:"اكتب اسمك",save:"حفظ",saved:"اتحفظ ✓",profile:"حسابك",
 done:"خلصتها",avg:"متوسط الدرجات",wrongs:"أسئلة في الأخطاء",last:"آخر نتائجك",
 reset:"تصفير التقدّم",reset_q:"متأكد؟ ده هيمسح كل الدرجات والأخطاء اللي محفوظة.",
@@ -127,7 +129,8 @@ gate_sub:"Sign in with Google to start.",gate_note:"Your progress stays on this 
 gate_fail:"Sign-in did not load. Check your connection and try again.",retry:"Retry",no_notes:"Nothing yet. Finish a lesson or an exam and the result lands here.",
 clear_notes:"Clear notifications",note_clr_q:"Sure? This clears every notification.",note_res:"New result",note_wrong:"New saved mistakes",
 ring_label:"Subject progress",less_done:"Lessons completed",subj_wrongs:"In your mistakes",subj_exam:"Subject exam",
-welcome:"Welcome",welcome_any:"Welcome",board:"Leaderboard",board_sub:"Top 100 students",rank:"Your rank",rank_you:"You",rank_none:"No result for you yet. Finish any quiz and your rank shows up here.",rank_out:"Outside the top 100",board_need:"Sign in with Google to see your rank.",board_fail:"Couldn't load the leaderboard. Try again later.",board_empty:"No results yet.",pct_word:"Percent",correct_word:"Correct answers",student:"Student",correct_short:"Correct",board_loading:"Loading the leaderboard…"}
+welcome:"Welcome",welcome_any:"Welcome",
+board:"Leaderboard",board_sub:"Top 100 students",rank:"Your rank",rank_you:"You",rank_none:"No result for you yet. Finish any quiz and your rank shows up here.",rank_out:"Outside the top 100",board_need:"Sign in with Google to see your rank.",board_fail:"Couldn't load the leaderboard. Try again later.",board_empty:"No results yet.",pct_word:"Percent",correct_word:"Correct answers",student:"Student",correct_short:"Correct",board_loading:"Loading the leaderboard…"}
 };
 const t=k=>(S[LANG]&&S[LANG][k])||S.ar[k]||k;
 const NM={"اللغة العربية":"Arabic","اللغة الإنجليزية":"English","التاريخ":"History","الرياضيات":"Math","الفيزياء":"Physics","الكيمياء":"Chemistry","البرمجة":"Programming","العلوم المتكاملة":"Integrated Science","النصوص":"Texts","النحو والبلاغة والإملاء والتعبير":"Grammar, rhetoric, spelling & writing","النحو":"Grammar","بلاغة":"Rhetoric","إملاء":"Spelling","البلاغة":"Rhetoric","الإملاء":"Spelling","التعبير":"Writing","القصة":"Story","قواعد":"Grammar","كلمات":"Vocabulary","مهارات":"Skills","الوحدة الأولى":"Unit 1","الوحدة الثانية":"Unit 2","الوحدة الثالثة":"Unit 3"};
@@ -158,7 +161,8 @@ function go(f){clearInterval(TID);Q.live=0;NAV++;H.push(f);f()}
 function back(){clearInterval(TID);Q.live=0;NAV++;if(H.length>1)H.pop();H.at(-1)()}
 function secsOf(n){return ((window.DATA||{})[n]||{}).sections||{}}
 function unitLessons(n,u){return (secsOf(n)["نصوص"]||[]).slice(u*3,u*3+3)}
-function poolOf(n,u){const o=[];unitLessons(n,u).forEach(x=>((window.QUIZ||{})[key(n,"نصوص",x)]||[]).forEach(q=>o.push(q)));return o}function home(){const s=store(),chev=LANG==="en"?"›":"‹";
+function poolOf(n,u){const o=[];unitLessons(n,u).forEach(x=>((window.QUIZ||{})[key(n,"نصوص",x)]||[]).forEach(q=>o.push(q)));return o}
+function home(){const s=store(),chev=LANG==="en"?"›":"‹";
 const fn=ACC?greetName():"";
 const hi=ACC?('<div class="hi">'+t("welcome")+(fn?(LANG==="en"?", ":" ")+'<b>'+esc(fn)+'</b>':"")+'</div>'):"";
 el(hi+'<div style="text-align:center;margin:6px 0 30px"><div style="font-family:Impact,sans-serif;font-size:clamp(34px,10vw,78px);line-height:1.1;background:linear-gradient(120deg,#7c5cff,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transparent">'+t("hero")+'</div><div style="font-size:13px;font-weight:700;color:#c9d1de;margin-top:10px;border:1px solid #1e2630;border-radius:20px;display:inline-block;padding:5px 18px;background:#12161d">'+t("batch")+'</div></div>'
@@ -188,7 +192,8 @@ return '<div class="rgw"><div class="rg" role="img" aria-label="'+label+' '+pct+
 +'<circle cx="60" cy="60" r="'+r+'" fill="none" stroke="#1e2630" stroke-width="10"/>'
 +'<circle cx="60" cy="60" r="'+r+'" fill="none" stroke="url(#rgG)" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+off+'" transform="rotate(-90 60 60)"/>'
 +'</svg><div class="rv"><b>'+pct+'%</b><span>'+label+'</span></div></div></div>'}
-function subjLines(st){if(!st.total&&!st.wrong&&!st.nq)return"";const lp=st.total?Math.round(st.done/st.total*100):0;
+function subjLines(st){if(!st.total&&!st.wrong&&!st.nq)return"";
+const lp=st.total?Math.round(st.done/st.total*100):0;
 return '<div class="sl"><div class="slr"><span>'+t("less_done")+'</span><b><span dir="ltr">'+st.done+' / '+st.total+'</span></b></div>'
 +'<div class="pb"><i style="width:'+lp+'%"></i></div>'
 +'<div class="slr"><span>'+t("subj_wrongs")+'</span><b>'+st.wrong+'</b></div></div>'}
@@ -225,7 +230,8 @@ if(pool.length>1){ex='<div class="g" style="margin-top:18px">'+[1,2].map(h=>{con
 el('<h2 style="color:'+col(u)+'">'+en(UNITS[u])+'</h2>'+L.map(x=>row(n,"نصوص",x,u)).join("")+ex+bt(t("back")))}
 function row(n,sec,x,i){const s=store(),kk=key(n,sec,x),d=s.done[kk]?' <span class="o1">✓ '+s.done[kk]+'</span>':"";
 return '<div class="l" style="border-inline-start:6px solid '+col(i)+'" onclick="go(()=>lesson(\''+n+'\',\''+sec+'\',\''+x+'\','+i+'))"><b>'+x+'</b>'+d+'</div>'}
-function fmt(t){return t.split("\n").map(l=>{const s=l.trim();if(!s)return"";if(/^[٠-٩]/.test(s))return'<h3>'+s+'</h3>';if(s[0]==="•")return'<p class="p">'+s.slice(1)+'</p>';return'<p>'+s+'</p>'}).join("")}function lesson(n,sec,x,i){const c=(window.CONTENT||{})[key(n,sec,x)],qs=(window.QUIZ||{})[key(n,sec,x)]||[];
+function fmt(t){return t.split("\n").map(l=>{const s=l.trim();if(!s)return"";if(/^[٠-٩]/.test(s))return'<h3>'+s+'</h3>';if(s[0]==="•")return'<p class="p">'+s.slice(1)+'</p>';return'<p>'+s+'</p>'}).join("")}
+function lesson(n,sec,x,i){const c=(window.CONTENT||{})[key(n,sec,x)],qs=(window.QUIZ||{})[key(n,sec,x)]||[];
 el('<h2 style="color:'+col(i)+'">'+x+'</h2><div class="x">'+(c?fmt(c):t("soon_sum"))+'</div>'
 +(qs.length?'<button class="btn" onclick="sq(\''+n+'\',\''+sec+'\',\''+x+'\','+i+')">'+t("test")+' ('+qs.length+' '+t("questions")+')</button>':'<div class="n">'+t("soon_q")+'</div>')
 +bt(t("back")))}
@@ -260,7 +266,8 @@ function errors(){const s=store(),ks=Object.keys(s.wrong).filter(k=>s.wrong[k].l
 el('<h2 style="color:#fff">'+t("learn")+'</h2>'+(ks.length?ks.map(k=>{const p=k.split("|");
 return '<div class="l" style="display:block"><b>'+p[2]+'</b>'+s.wrong[k].map(q=>'<p style="margin:8px 0 0;line-height:1.8">'+q.q+'<br><span style="color:#1aa179">'+t("correct")+' '+q.o[q.a]+'</span></p>').join("")+'</div>'}).join(""):'<div class="n">'+t("no_mistakes")+'</div>')+bt(t("back")))}
 function account(){const s=store(),d=Object.keys(s.done),w=Object.keys(s.wrong).reduce((a,k)=>a+(s.wrong[k]||[]).length,0);
-const avg=d.length?Math.round(d.reduce((a,k)=>a+(parseInt(s.done[k],10)||0),0)/d.length):0,p=prof(),me=ACC?p.g[ACC]:null;el('<h2 style="color:#fff">'+t("profile")+'</h2>'
+const avg=d.length?Math.round(d.reduce((a,k)=>a+(parseInt(s.done[k],10)||0),0)/d.length):0,p=prof(),me=ACC?p.g[ACC]:null;
+el('<h2 style="color:#fff">'+t("profile")+'</h2>'
 +'<div class="ac">'+(me?gCard(me):(GOOGLE_ID?'<div class="gbx" id="gbtn"></div>':'<div class="n" style="margin:0 0 12px">'+t("gneed")+'</div>'))
 +(me?'':'<label for="nm">'+t("name")+'</label><input id="nm" value="'+esc(p.name||"")+'" placeholder="'+t("name_ph")+'"><button class="btn" onclick="saveName()">'+t("save")+'</button>')
 +'<div class="n" id="nmr">'+(me?t("gown"):t("local"))+'</div></div>'
@@ -290,18 +297,15 @@ function gCard(me){const ini=((me.name||"?").trim().charAt(0)||"?");
 return '<div class="gm"><div class="gav">'+esc(ini)+(me.pic?'<img src="'+esc(me.pic)+'" alt="" onerror="this.remove()">':'')+'</div>'
 +'<div style="min-width:0;flex:1"><b style="display:block;font-size:15px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(me.name||"")+'</b>'
 +'<span style="font-size:12px;color:#9aa5b8;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(me.email||"")+'</span></div>'
-+'<button class="k" style="margin:0" onclick="gOut()">'+t("gout")+'</button></div>'}
++'<button class="k" style="margin:0" onclick="gOut()">'+t("gout")+'</button></div>'
++((FB.ready&&FB.auth&&!FB.auth.currentUser)?'<button class="k" style="display:block;width:100%;margin:10px 0 0;border-color:#7c5cff;color:#c9b6ff" onclick="fbPopup()">'+(LANG==="en"?"Connect to the server":"اربط الحساب بالسيرفر")+'</button>':'')}
 let GLOAD=0,GINIT=0;
-function gInit(){if(!GOOGLE_ID)return;
-if(window.google&&google.accounts&&google.accounts.id){gRender();return}
-if(GLOAD)return;GLOAD=1;
-const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;s.defer=true;
-s.onload=function(){gRender()};s.onerror=function(){GLOAD=0};document.head.appendChild(s)}function gRender(){if(!(window.google&&google.accounts&&google.accounts.id))return;
-if(!GINIT){google.accounts.id.initialize({client_id:GOOGLE_ID,callback:gOn});GINIT=1}
+function gInit(){if(!GOOGLE_ID)return;gRender()}
+function gRender(){const lbl=LANG==="en"?"Sign in with Google":"تسجيل الدخول بحساب جوجل";
 ["gbtn","gbtnG"].forEach(function(id){const e=document.getElementById(id);
 if(!e||e.getAttribute("data-g"))return;
-e.setAttribute("data-g","1");e.innerHTML="";
-google.accounts.id.renderButton(e,{theme:"filled_black",size:"large",shape:"pill",text:"signin_with",locale:LANG==="en"?"en":"ar",width:260})});
+e.setAttribute("data-g","1");
+e.innerHTML='<button class="k" style="width:100%;padding:13px 16px;font-size:14px;border-color:#7c5cff;color:#c9b6ff" onclick="fbPopup()">'+lbl+'</button>'});
 const m=document.getElementById("gmsg");if(m)m.textContent=t("gate_note")}
 function gateOn(){return !!GOOGLE_ID&&!ACC&&location.hash!=="#local"}
 function hideGate(){const g=document.getElementById("gate");if(g){g.style.display="none";g.innerHTML=""}
@@ -314,18 +318,22 @@ g.innerHTML='<div class="gk"><div class="gt">'+t("hero")+'</div><div class="gs">
 +'<button id="gEn" class="'+(LANG==="en"?"on":"")+'" onclick="setLang(\'en\')">EN</button></div></div>';
 g.style.display="flex";document.body.style.overflow="hidden";
 gInit();setTimeout(gFail,8000)}
-function gFail(){if(!gateOn())return;
-const e=document.getElementById("gbtnG"),ok=window.google&&google.accounts&&google.accounts.id;
-if(ok&&e&&e.children.length)return;
-const m=document.getElementById("gmsg");
-if(m)m.innerHTML=t("gate_fail")+' <span style="cursor:pointer;color:#7c5cff;font-weight:700" onclick="gRetry()">'+t("retry")+'</span>'}
-function gRetry(){GLOAD=0;const m=document.getElementById("gmsg");if(m)m.textContent=t("gate_note");gInit();setTimeout(gFail,6000)}
+function gFail(){if(!gateOn())return;const e=document.getElementById("gbtnG");if(e&&e.children.length)return;gRender()}
+function gRetry(){gRender()}
 function jwtPay(t){try{let b=String(t||"").split(".")[1];if(!b)return null;
 b=b.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
 return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))))}catch(e){return null}}
-function gOn(r){const p=jwtPay(r&&r.credential);if(!p||!p.sub)return;
-const pr=prof();pr.g[p.sub]={name:p.name||"",email:p.email||"",pic:p.picture||""};pr.cur=p.sub;saveProf(pr);
-ACC=p.sub;badge();hideGate();H=[home];home();fbSignIn(r&&r.credential)}
+function gOn(u){if(!u)return;
+const pd=(u.providerData&&u.providerData[0])||{},sub=pd.uid||u.uid;
+if(!sub)return;
+const pr=prof();pr.g[sub]={name:u.displayName||pd.displayName||"",email:u.email||pd.email||"",pic:u.photoURL||pd.photoURL||""};pr.cur=sub;saveProf(pr);
+ACC=sub;badge();hideGate();H=[home];home();fbWrite()}
+function fbErr(msg){const m=document.getElementById("gmsg");if(m)m.textContent=msg}
+function fbPopup(){if(!GOOGLE_ID)return;
+if(!FB.ready){fbLoad();fbErr(LANG==="en"?"Connecting to the server…":"بيتصل بالسيرفر…");let n=0;
+const w=setInterval(function(){n++;if(FB.ready){clearInterval(w);fbPopup()}else if(n>20){clearInterval(w);fbErr(LANG==="en"?"Server unreachable":"مش قادر أوصل للسيرفر")}},500);return}
+try{FB.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(function(res){gOn(res&&res.user)})
+.catch(function(e){fbErr((LANG==="en"?"Sign-in failed: ":"فشل تسجيل الدخول: ")+((e&&e.code)||""))})}catch(e){fbErr(String((e&&e.message)||e))}}
 function gOut(){const pr=prof();pr.cur=null;saveProf(pr);ACC=null;
 try{if(FB.auth)FB.auth.signOut()}catch(e){}
 try{if(window.google&&google.accounts&&google.accounts.id)google.accounts.id.disableAutoSelect()}catch(e){}
@@ -335,7 +343,8 @@ try{const l=JSON.parse(localStorage.getItem("ms1")||"null");return !!(l&&((l.don
 function importLocal(){try{const l=JSON.parse(localStorage.getItem("ms1")||"null")||{},cur=store();
 Object.keys(l.done||{}).forEach(k=>{if((parseInt(l.done[k],10)||0)>(parseInt(cur.done[k],10)||-1))cur.done[k]=l.done[k]});
 Object.keys(l.wrong||{}).forEach(k=>{cur.wrong[k]=cur.wrong[k]||[];(l.wrong[k]||[]).forEach(q=>{if(!cur.wrong[k].some(w=>w.q===q.q))cur.wrong[k].push(q)})});
-save(cur)}catch(e){}account()}function qTitle(){return Q.ex?(Q.su?(en(Q.su)+" — "+t("subj_exam")):(en(UNITS[Q.u])+" — "+t("exam")+" "+num(Q.h))):Q.x}
+save(cur)}catch(e){}account()}
+function qTitle(){return Q.ex?(Q.su?(en(Q.su)+" — "+t("subj_exam")):(en(UNITS[Q.u])+" — "+t("exam")+" "+num(Q.h))):Q.x}
 function notes(){try{return JSON.parse(localStorage.getItem(nkey()))||[]}catch(e){return[]}}
 function saveNotes(a){try{localStorage.setItem(nkey(),JSON.stringify(a.slice(-40)))}catch(e){}}
 function pushNote(o){const a=notes();o.t=Date.now();o.seen=0;a.push(o);saveNotes(a);badge()}
@@ -365,12 +374,13 @@ function fbInit(){try{
 if(!(window.firebase&&firebase.initializeApp)){FB.loading=0;return}
 if(!firebase.apps||!firebase.apps.length)firebase.initializeApp(FB.cfg);
 FB.auth=firebase.auth();FB.db=firebase.firestore();FB.ready=1;
-try{FB.auth.onAuthStateChanged(function(u){if(LB.v&&LB.v===NAV)lbLoad(LB.v)})}catch(e){}
+try{FB.auth.onAuthStateChanged(function(u){if(u&&!ACC){gOn(u);return}if(LB.v&&LB.v===NAV)lbLoad(LB.v)})}catch(e){}
 if(FB.pendingTok){const tk=FB.pendingTok;FB.pendingTok=null;fbSignIn(tk)}
 }catch(e){FB.ready=0;FB.loading=0}}
 function fbSignIn(tok){if(!tok)return;
 if(!FB.ready){FB.pendingTok=tok;return}
-try{FB.auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(tok)).then(function(){fbWrite()}).catch(function(){})}catch(e){}}function okBase(s){if(typeof s.ok==="number")return s.ok;
+try{FB.auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(tok)).then(function(){fbWrite()}).catch(function(){})}catch(e){}}
+function okBase(s){if(typeof s.ok==="number")return s.ok;
 let c=0;const done=s.done||{};
 Object.keys(done).forEach(function(k){const p=k.split("|"),qs=((window.QUIZ||{})[key(p[0],p[1],p[2])]||[]),pc=parseInt(done[k],10)||0;
 if(qs.length)c+=Math.round(pc*qs.length/100)});
@@ -385,7 +395,6 @@ return {pct:Math.max(0,Math.min(100,pct)),correct:okBase(s)}}
 function fbWrite(){try{
 if(location.hash==="#local")return;
 if(!FB.ready||!FB.auth||!FB.auth.currentUser||!ACC)return;
-if(FB.auth.currentUser.uid!==ACC)return;
 const a=overall(),nm=(greetName()||"").slice(0,40);
 FB.db.collection("leaderboard").doc(FB.auth.currentUser.uid).set({name:nm,pct:a.pct,correct:a.correct,updated:Date.now()},{merge:true}).catch(function(){});
 }catch(e){}}
@@ -421,7 +430,8 @@ function lbPaint(v){if(v!==NAV)return;const box=document.getElementById("lbBox")
 if(LB.err){lbMsg(LB.err);box.innerHTML="";return}
 lbMsg("");
 let h="";
-if(LB.me){h+='<div class="sl" style="margin:0 0 14px"><div class="slr"><span>'+t("rank")+'</span><b>'+(LB.rank?("#"+LB.rank):t("rank_out"))+'</b></div>'+'<div class="slr"><span>'+t("pct_word")+'</span><b>'+LB.me.pct+'%</b></div>'
+if(LB.me){h+='<div class="sl" style="margin:0 0 14px"><div class="slr"><span>'+t("rank")+'</span><b>'+(LB.rank?("#"+LB.rank):t("rank_out"))+'</b></div>'
++'<div class="slr"><span>'+t("pct_word")+'</span><b>'+LB.me.pct+'%</b></div>'
 +'<div class="slr"><span>'+t("correct_word")+'</span><b>'+(LB.me.correct||0)+'</b></div></div>'}
 else h+='<div class="n" style="margin:0 0 14px">'+t("rank_none")+'</div>';
 if(LB.rows.length){h+='<div class="lb"><div class="lbr lbh"><span class="lbi">#</span><b>'+t("student")+'</b><span class="lbp">'+t("pct_word")+'</span><span class="lbc">'+t("correct_short")+'</span></div>'+LB.rows.map(function(r,i){
