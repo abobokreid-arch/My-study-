@@ -25,6 +25,7 @@ h2{font-size:19px;margin:0 0 14px;color:#fff;border-bottom:3px solid #ff7a1a;pad
 .o.w{border-color:#ef4444;background:#2a1014;color:#ffd4d4}
 .r{text-align:center;background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:24px}
 .r b{font-size:34px;color:#ff7a1a;display:block;margin:6px 0}
+.tm{text-align:center;font-size:17px;font-weight:800;color:#ff7a1a;background:#12161d;border:1px solid #1e2630;border-radius:12px;padding:10px;margin-bottom:12px}
 </style>
 <header><div class="b">My Study</div><div class="t">لخّص · اختبر نفسك · اتعلم من غلطك</div></header>
 <main id="a"></main>
@@ -37,38 +38,59 @@ const A=document.getElementById("a"),el=h=>A.innerHTML=h;
 const bt=t=>'<button class="k" onclick="back()">'+t+'</button>';
 const cd=(t,f,s)=>'<div class="c" style="'+s+'" onclick="'+f+'">'+t+'</div>';
 const B=["اللغة العربية","اللغة الإنجليزية","التاريخ"];
-let H=[],Q={};
+const GROUP={"اللغة العربية":[["النصوص","نصوص"],["النحو والبلاغة والإملاء والتعبير","نحو,بلاغة,إملاء,تعبير"],["القصة","قصة"]]};
+const UNITS=["الوحدة الأولى","الوحدة الثانية","الوحدة الثالثة"];
+let H=[],Q={},TID=null;
 const key=(a,b,c)=>a+"|"+b+"|"+c;
 function store(){try{return JSON.parse(localStorage.ms1)||{done:{},wrong:{}}}catch(e){return{done:{},wrong:{}}}}
 function save(s){localStorage.setItem("ms1",JSON.stringify(s))}
-function go(f){H.push(f);f()}
-function back(){if(H.length>1)H.pop();H.at(-1)()}
+function go(f){clearInterval(TID);H.push(f);f()}function back(){clearInterval(TID);if(H.length>1)H.pop();H.at(-1)()}
+function secsOf(n){return ((window.DATA||{})[n]||{}).sections||{}}
+function unitLessons(n,u){return (secsOf(n)["نصوص"]||[]).slice(u*3,u*3+3)}
+function poolOf(n,u){const o=[];unitLessons(n,u).forEach(x=>((window.QUIZ||{})[key(n,"نصوص",x)]||[]).forEach(q=>o.push(q)));return o}
 function home(){const s=store();
-el('<div style="text-align:center;margin:6px 0 30px"><div style="font-family:Impact,sans-serif;font-size:clamp(34px,10vw,78px);line-height:1.1;background:linear-gradient(120deg,#7c5cff,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transparent">البكالوريا</div><div style="font-size:13px;font'+'-weight:700;color:#c9d1de;margin-top:10px;border:1px solid #1e2630;border-radius:20px;display:inline-block;padding:5px 18px;background:#12161d">دفعة 2027</div></div>'+
+el('<div style="text-align:center;margin:6px 0 30px"><div style="font-family:Impact,sans-serif;font-size:clamp(34px,10vw,78px);line-height:1.1;background:linear-gradient(120deg,#7c5cff,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transparent">البكالوريا</div><div style="font-size:13px;font-weight:700;color:#c9d1de;margin-top:10px;border:1px solid #1e2630;border-radius:20px;display:inline-block;padding:5px 18px;background:#12161d">دفعة 2027</div></div>'+
 B.map((x,i)=>'<div class="s" style="border-right:6px solid '+col(i)+'" onclick="go(()=>subject(\''+x+'\','+i+'))"><span>'+en(x)+'</span><span style="color:'+col(i)+';font-size:22px">‹</span></div>').join("")+
 '<div class="n">اتعلم من غلطك: '+Object.keys(s.wrong).length+' سؤال محفوظ. <span style="cursor:pointer;color:#7c5cff" onclick="go(()=>errors())">افتحه</span></div>')}
 function subject(n,k){const d=(window.DATA||{})[n]||{};
 if(!d.sections){const L=d.lessons||[];el('<h2 style="color:'+col(k)+'">'+en(n)+'</h2>'+(L.length?L.map(x=>row(n,"",x,k)).join(""):'<div class="n">الدروس هتتضاف قريب.</div>')+bt("رجوع"));return}
+const g=GROUP[n];
+if(g){el('<h2 style="color:'+col(k)+'">'+en(n)+'</h2><div class="g">'+g.map((x,i)=>cd(x[0],"go(()=>group(\'"+n+"\',"+i+","+k+"))",bg(i))).join("")+'</div>'+bt("رجوع"));return}
 const ks=Object.keys(d.sections);
 el('<h2 style="color:'+col(k)+'">'+en(n)+'</h2><div class="g">'+ks.map((x,i)=>cd(en(x),"go(()=>section(\'"+n+"\',\'"+x+"\',"+i+","+k+"))",bg(i))).join("")+'</div>'+bt("رجوع"))}
-function section(n,x,i,k){const L=((window.DATA||{})[n].sections[x])||[];
+function group(n,gi,k){const g=GROUP[n][gi],ss=g[1].split(",");
+if(ss.length===1){return section(n,ss[0],0,k)}
+el('<h2 style="color:'+col(k)+'">'+en(g[0])+'</h2><div class="g">'+ss.map((x,i)=>cd(en(x),"go(()=>section(\'"+n+"\',\'"+x+"\',"+i+","+k+"))",bg(i))).join("")+'</div>'+bt("رجوع"))}
+function section(n,x,i,k){
+if(x==="نصوص"){el('<h2 style="color:'+col(i)+'">النصوص</h2><div class="g">'+UNITS.map((u,j)=>cd(u,"go(()=>unit(\'"+n+"\',"+j+","+k+"))",bg(j))).join("")+'</div>'+bt("رجوع"));return}
+const L=(secsOf(n)[x])||[];
 el('<h2 style="color:'+col(i)+'">'+en(n)+' — '+en(x)+'</h2>'+(L.length?L.map(y=>row(n,x,y,i)).join(""):'<div class="n">الدروس هتتضاف قريب.</div>')+bt("رجوع"))}
+function unit(n,u,k){const L=unitLessons(n,u),pool=poolOf(n,u),cut=Math.ceil(pool.length/2);
+let ex='<div class="n">الامتحان هيتفتح لما الدروس التلاتة تخلص.</div>';
+if(pool.length>1){ex='<div class="g" style="margin-top:18px">'+[1,2].map(h=>{const c=h===1?cut:pool.length-cut;if(c<1)return"";return cd("امتحان "+(h===1?"١":"٢")+" · "+c+" سؤال","go(()=>exam(\'"+n+"\',"+u+","+h+","+k+"))",bg(h))}).join("")+'</div>'}
+el('<h2 style="color:'+col(u)+'">'+UNITS[u]+'</h2>'+L.map(x=>row(n,"نصوص",x,u)).join("")+ex+bt("رجوع"))}
 function row(n,sec,x,i){const s=store(),kk=key(n,sec,x),d=s.done[kk]?' <span class="o1">✓ '+s.done[kk]+'</span>':"";
 return '<div class="l" style="border-inline-start:6px solid '+col(i)+'" onclick="go(()=>lesson(\''+n+'\',\''+sec+'\',\''+x+'\','+i+'))"><b>'+x+'</b>'+d+'</div>'}
 function fmt(t){return t.split("\n").map(l=>{const s=l.trim();if(!s)return"";if(/^[٠-٩]/.test(s))return'<h3>'+s+'</h3>';if(s[0]==="•")return'<p class="p">'+s.slice(1)+'</p>';return'<p>'+s+'</p>'}).join("")}
 function lesson(n,sec,x,i){const c=(window.CONTENT||{})[key(n,sec,x)],qs=(window.QUIZ||{})[key(n,sec,x)]||[];
-el('<h2 style="color:'+col(i)+'">'+x+'</h2><div class="x">'+(c?fmt(c):"التلخيص هيتضاف قريب.")+'</div>'+(qs.length?'<button class="btn" onclick="sq(\''+n+'\',\''+sec+'\',\''+x+'\','+i+')">اختبر نفسك ('+qs.length+' أسئلة)</button>':'<div class="n">الأسئلة هتتضاف قريب.</div>')+bt("رجوع"))}
-function sq(n,sec,x,i){Q={n:n,sec:sec,x:x,i:i,qs:(window.QUIZ||{})[key(n,sec,x)]||[],p:0,sc:0,w:[]};showQ()}
+el('<h2 style="color:'+col(i)+'">'+x+'</h2><div class="x">'+(c?fmt(c):"التلخيص هيتضاف قريب.")+'</div>'+(qs.length?'<button class="btn" onclick="sq(\''+n+'\',\''+sec+'\',\''+x+'\','+i+')">اختبر نفسك ('+qs.length+' أسئلة)</button>':'<div class="n">الأسئلة هتتضاف قريب.</div>')+bt("رجوع"))}function exam(n,u,half,k){const pool=poolOf(n,u),cut=Math.ceil(pool.length/2);
+const qs=half===1?pool.slice(0,cut):pool.slice(cut);
+if(!qs.length){el('<div class="n">مفيش أسئلة لسه.</div>'+bt("رجوع"));return}
+Q={n:n,sec:"امتحان",x:UNITS[u]+" — امتحان "+(half===1?"١":"٢"),i:k,qs:qs,p:0,sc:0,w:[],t:1800,ex:1};
+showQ()}
+function sq(n,sec,x,i){Q={n:n,sec:sec,x:x,i:i,qs:(window.QUIZ||{})[key(n,sec,x)]||[],p:0,sc:0,w:[],ex:0};showQ()}
 function showQ(){const q=Q.qs[Q.p];
-el('<h2 style="color:'+col(Q.i)+'">'+Q.x+' — سؤال '+(Q.p+1)+' من '+Q.qs.length+'</h2><div class="q"><p>'+q.q+'</p>'+q.o.map((o,j)=>'<div class="o" id="o'+j+'" onclick="ans('+j+')">'+o+'</div>').join("")+'</div>'+bt("خروج"))}
+el('<h2 style="color:'+col(Q.i)+'">'+Q.x+' — سؤال '+(Q.p+1)+' من '+Q.qs.length+'</h2>'+(Q.ex?'<div class="tm" id="tm">⏱ 30:00</div>':'')+'<div class="q"><p>'+q.q+'</p>'+q.o.map((o,j)=>'<div class="o" id="o'+j+'" onclick="ans('+j+')">'+o+'</div>').join("")+'</div>'+bt("خروج"));
+if(Q.ex)startTimer()}
+function startTimer(){clearInterval(TID);TID=setInterval(()=>{const e=document.getElementById("tm");if(!e){clearInterval(TID);return}Q.t--;if(Q.t<=0){clearInterval(TID);fin();return}const m=Math.floor(Q.t/60),s=Q.t%60;e.textContent="⏱ "+m+":"+(s<10?"0":"")+s},1000)}
 function ans(j){const q=Q.qs[Q.p];document.querySelectorAll(".o").forEach(e=>e.onclick=0);
 document.getElementById("o"+q.a).classList.add("r");
 if(j!==q.a){document.getElementById("o"+j).classList.add("w");Q.w.push(q)}else Q.sc++;
 setTimeout(()=>{Q.p++;if(Q.p<Q.qs.length)showQ();else fin()},700)}
-function fin(){const s=store(),kk=key(Q.n,Q.sec,Q.x),p=Math.round(Q.sc/Q.qs.length*100);
+function fin(){clearInterval(TID);const s=store(),kk=key(Q.n,Q.sec,Q.x),p=Math.round(Q.sc/Q.qs.length*100);
 s.done[kk]=p+"%";if(!s.wrong[kk])s.wrong[kk]=[];
 Q.w.forEach(q=>{if(!s.wrong[kk].some(w=>w.q===q.q))s.wrong[kk].push(q)});save(s);
-el('<div class="r"><div style="color:#9aa5b8;font-size:13px">درجتك</div><b>'+p+'%</b><div>'+Q.sc+' صح من '+Q.qs.length+'</div></div>'+(Q.w.length?'<button class="btn g" onclick="go(()=>errors())">شوف غلطاتك</button>':'')+bt("رجوع للدرس"))}
+el('<div class="r"><div style="color:#9aa5b8;font-size:13px">'+(Q.ex?'نتيجة الامتحان':'درجتك')+'</div><b>'+p+'%</b><div>'+Q.sc+' صح من '+Q.qs.length+'</div></div>'+(Q.w.length?'<button class="btn g" onclick="go(()=>errors())">شوف غلطاتك</button>':'')+bt("رجوع"))}
 function errors(){const s=store(),ks=Object.keys(s.wrong).filter(k=>s.wrong[k].length);
 el('<h2 style="color:#fff">اتعلم من غلطك</h2>'+(ks.length?ks.map(k=>{const p=k.split("|");
 return '<div class="l" style="display:block"><b>'+p[2]+'</b>'+s.wrong[k].map(q=>'<p style="margin:8px 0 0;line-height:1.8">'+q.q+'<br><span style="color:#1aa179">الصح: '+q.o[q.a]+'</span></p>').join("")+'</div>'}).join(""):'<div class="n">مفيش غلطات محفوظة لسه. اختبر نفسك في أي درس.</div>')+bt("رجوع"))}
