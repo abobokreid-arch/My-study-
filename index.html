@@ -25,11 +25,12 @@ h2{font-size:19px;line-height:1.6;margin:0 0 14px;color:#fff;border-bottom:3px s
 .l{background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
 .s{display:flex;justify-content:space-between;align-items:center;background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:18px;margin-bottom:12px;font-size:19px;font-weight:700;cursor:pointer}
 .o1{color:#22c55e;font-weight:700;font-size:13px}
-.x{background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:16px;color:#dfe5ee}.x h3{color:#fff;font-size:17px;margin:16px 0 6px;padding:8px 10px;background:#1a2130;border-inline-end:4px solid #ff7a1a}
-.x p{margin:6px 0;line-height:2;font-size:16px}
+.x{background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:16px;color:#dfe5ee}
+.x h3{color:#fff;font-size:17px;margin:16px 0 6px;padding:8px 10px;background:#1a2130;border-inline-end:4px solid #ff7a1a}.x p{margin:6px 0;line-height:2;font-size:16px}
 .x p.p{padding-inline-start:16px;position:relative}
 .x p.p:before{content:"•";color:#7c5cff;position:absolute;inset-inline-start:0}
 .btn{background:#7c5cff;color:#fff;border:0;border-radius:12px;padding:13px 20px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:14px;font-family:inherit}
+.btn.ex{background:#ff7a1a}
 .btn.g{background:#ff7a1a}
 .q{background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:18px}
 .q p{margin:0 0 12px;color:#fff;font-weight:700;line-height:1.8;font-size:17px}
@@ -58,7 +59,30 @@ h2{font-size:19px;line-height:1.6;margin:0 0 14px;color:#fff;border-bottom:3px s
 .st{background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:14px;text-align:center}
 .st b{display:block;font-size:24px;color:#ff7a1a;margin-bottom:4px}
 .st span{font-size:11.5px;color:#9aa5b8;font-weight:700}
-</style><div id="tb"><div class="bn">My Study</div><div class="bc"><button class="tb-b" id="tbA" onclick="go(()=>account())">حساب</button><button class="tb-b" id="tbE" onclick="go(()=>errors())">الأخطاء</button><button class="tb-b tb-n" id="tbN" onclick="go(()=>notesScreen())" aria-label="الإشعارات"><span class="tb-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="tb-nt" id="tbNt">إشعارات</span><span class="bdg" id="tbNb">0</span></button><div class="tb-l" role="group" aria-label="Language"><button id="tbAr" onclick="setLang('ar')" title="العربية">ع</button><button id="tbEn" onclick="setLang('en')" title="English">EN</button></div></div></div>
+.rgw{display:flex;justify-content:center;margin:4px 0 18px}
+.rg{position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center}
+.rg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rv{position:relative;text-align:center;line-height:1.25;max-width:110px}.rv b{display:block;font-size:30px;font-weight:800;color:#fff}
+.rv span{display:block;font-size:11px;color:#9aa5b8;font-weight:700;margin-top:4px}
+.sl{background:#12161d;border:1px solid #1e2630;border-radius:14px;padding:12px 14px;margin:16px 0 0}
+.slr{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:#9aa5b8;font-weight:600;padding:3px 0}
+.slr b{color:#e8ecf2;font-weight:800;white-space:nowrap}
+.pb{height:7px;border-radius:6px;background:#0f131a;border:1px solid #1e2630;overflow:hidden;margin:7px 0 10px}
+.pb i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#7c5cff,#ff7a1a)}
+.hi{text-align:center;font-size:14px;font-weight:800;color:#c9d1de;margin:2px 0 10px}
+.hi b{color:#ff7a1a}
+.lb{border:1px solid #1e2630;border-radius:14px;overflow:hidden;background:#12161d}
+.lbr{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid #1a2130;font-size:14px}
+.lbr:last-child{border-bottom:0}
+.lbr.you{background:#1a2130}
+.lbi{width:32px;flex:0 0 auto;color:#9aa5b8;font-weight:800;font-size:12.5px}
+.lbr b{flex:1;color:#fff;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.lbp{color:#ff7a1a;font-weight:800;font-size:13.5px}
+.lbc{color:#9aa5b8;font-size:12px;min-width:42px;text-align:end}
+.lbh{background:#0f131a;color:#6b7686;font-size:11px;font-weight:700}
+.lbh b,.lbh .lbp{color:#6b7686;font-weight:700;font-size:11px}
+</style>
+<div id="tb"><div class="bn">My Study</div><div class="bc"><button class="tb-b" id="tbA" onclick="go(()=>account())">حساب</button><button class="tb-b" id="tbE" onclick="go(()=>errors())">الأخطاء</button><button class="tb-b tb-n" id="tbN" onclick="go(()=>notesScreen())" aria-label="الإشعارات"><span class="tb-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="tb-nt" id="tbNt">إشعارات</span><span class="bdg" id="tbNb">0</span></button><div class="tb-l" role="group" aria-label="Language"><button id="tbAr" onclick="setLang('ar')" title="العربية">ع</button><button id="tbEn" onclick="setLang('en')" title="English">EN</button></div></div></div>
 <header><div class="b">My Study</div><div class="t" id="sub">لخّص · اختبر نفسك · اتعلم من غلطك</div></header>
 <main id="a"></main>
 <script>
@@ -73,8 +97,7 @@ sub:"لخّص · اختبر نفسك · اتعلم من غلطك",learn:"اتع�
 soon:"الدروس هتتضاف قريب.",exam:"امتحان",questions:"أسئلة",
 exam_locked:"الامتحان هيتفتح لما الدروس التلاتة تخلص.",test:"اختبر نفسك",exit:"خروج",q:"سؤال",of:"من",
 exam_res:"نتيجة الامتحان",grade:"درجتك",correct_of:"صح من",see:"شوف غلطاتك",
-no_mistakes:"مفيش غلطات محفوظة لسه. اختبر نفسك في أي درس.",soon_sum:"التلخيص هيتضاف قريب.",
-soon_q:"الأسئلة هتتضاف قريب.",no_q:"مفيش أسئلة لسه.",correct:"الصح:",
+no_mistakes:"مفيش غلطات محفوظة لسه. اختبر نفسك في أي درس.",soon_sum:"التلخيص هيتضاف قريب.",soon_q:"الأسئلة هتتضاف قريب.",no_q:"مفيش أسئلة لسه.",correct:"الصح:",
 name:"الاسم",name_ph:"اكتب اسمك",save:"حفظ",saved:"اتحفظ ✓",profile:"حسابك",
 done:"خلصتها",avg:"متوسط الدرجات",wrongs:"أسئلة في الأخطاء",last:"آخر نتائجك",
 reset:"تصفير التقدّم",reset_q:"متأكد؟ ده هيمسح كل الدرجات والأخطاء اللي محفوظة.",
@@ -83,11 +106,15 @@ notes:"الإشعارات",qcount:"الأسئلة",gneed:"تسجيل الدخو�
 gimp:"استخدم تقدّمي المحلي في الحساب ده",gown:"التقدّم ده محفوظ للحساب ده على الجهاز ده.",
 gate_sub:"سجّل دخول بحساب جوجل عشان تبدأ.",gate_note:"تقدّمك محفوظ على الجهاز ده، ومربوط بحسابك.",
 gate_fail:"تعذّر تحميل تسجيل الدخول. اتأكد من الإنترنت وحاول تاني.",retry:"إعادة المحاولة",no_notes:"مفيش إشعارات لسه. أول ما تخلص درس أو امتحان هتلاقي النتيجة هنا.",
-clear_notes:"مسح الإشعارات",note_clr_q:"متأكد؟ ده هيمسح كل الإشعارات.",note_res:"نتيجة جديدة",note_wrong:"أسئلة جديدة في الأخطاء"},
+clear_notes:"مسح الإشعارات",note_clr_q:"متأكد؟ ده هيمسح كل الإشعارات.",note_res:"نتيجة جديدة",note_wrong:"أسئلة جديدة في الأخطاء",
+ring_label:"تقدّم المادة",less_done:"الدروس المكتملة",subj_wrongs:"أسئلة في الأخطاء",subj_exam:"امتحان المادة",
+welcome:"أهلاً",welcome_any:"أهلاً بيك",
+board:"المتصدرون",board_sub:"أفضل ١٠٠ طالب",rank:"ترتيبك",rank_you:"أنت",rank_none:"لسه مفيش نتيجة ليك. خلّص أي اختبار وترتيبك هيظهر هنا.",rank_out:"برّه أفضل ١٠٠",board_need:"سجّل دخول بحساب جوجل عشان تشوف ترتيبك.",board_fail:"مش قادر أجيب الترتيب دلوقتي. جرّب تاني بعدين.",board_empty:"مفيش نتايج لسه.",pct_word:"النسبة",correct_word:"إجابات صح",student:"الطالب",correct_short:"صح",board_loading:"بيحمّل الترتيب…"},
 en:{account:"Account",mistakes:"Mistakes",back:"Back",hero:"Baccalaureate",batch:"Class of 2027",
 sub:"Summaries · Quizzes · Mistakes",learn:"Learn from your mistakes",open:"Open",
 soon:"Lessons coming soon.",exam:"Exam",questions:"questions",
-exam_locked:"The exam opens when the three lessons are done.",test:"Test yourself",exit:"Exit",q:"Question",of:"of",exam_res:"Exam result",grade:"Your score",correct_of:"correct out of",see:"See your mistakes",
+exam_locked:"The exam opens when the three lessons are done.",test:"Test yourself",exit:"Exit",q:"Question",of:"of",
+exam_res:"Exam result",grade:"Your score",correct_of:"correct out of",see:"See your mistakes",
 no_mistakes:"No saved mistakes yet. Test yourself in any lesson.",soon_sum:"Summary coming soon.",
 soon_q:"Questions coming soon.",no_q:"No questions yet.",correct:"Correct:",
 name:"Name",name_ph:"Type your name",save:"Save",saved:"Saved ✓",profile:"Your account",
@@ -98,10 +125,12 @@ notes:"Notifications",qcount:"Questions",gneed:"Google sign-in isn't enabled yet
 gimp:"Use my local progress in this account",gown:"This progress is saved for this account on this device.",
 gate_sub:"Sign in with Google to start.",gate_note:"Your progress stays on this device, tied to your account.",
 gate_fail:"Sign-in did not load. Check your connection and try again.",retry:"Retry",no_notes:"Nothing yet. Finish a lesson or an exam and the result lands here.",
-clear_notes:"Clear notifications",note_clr_q:"Sure? This clears every notification.",note_res:"New result",note_wrong:"New saved mistakes"}
+clear_notes:"Clear notifications",note_clr_q:"Sure? This clears every notification.",note_res:"New result",note_wrong:"New saved mistakes",
+ring_label:"Subject progress",less_done:"Lessons completed",subj_wrongs:"In your mistakes",subj_exam:"Subject exam",
+welcome:"Welcome",welcome_any:"Welcome",board:"Leaderboard",board_sub:"Top 100 students",rank:"Your rank",rank_you:"You",rank_none:"No result for you yet. Finish any quiz and your rank shows up here.",rank_out:"Outside the top 100",board_need:"Sign in with Google to see your rank.",board_fail:"Couldn't load the leaderboard. Try again later.",board_empty:"No results yet.",pct_word:"Percent",correct_word:"Correct answers",student:"Student",correct_short:"Correct",board_loading:"Loading the leaderboard…"}
 };
 const t=k=>(S[LANG]&&S[LANG][k])||S.ar[k]||k;
-const NM={"اللغة العربية":"Arabic","اللغة الإنجليزية":"English","التاريخ":"History","الرياضيات":"Math","الفيزياء":"Physics","الكيمياء":"Chemistry","البرمجة":"Programming","العلوم المتكاملة":"Integrated Science","النصوص":"Texts","النحو والبلاغة والإملاء والتعبير":"Grammar, rhetoric, spelling & writing","النحو":"Grammar","بلاغة":"Rhetoric","إملاء":"Spelling","التعبير":"Writing","القصة":"Story","قواعد":"Grammar","كلمات":"Vocabulary","مهارات":"Skills","الوحدة الأولى":"Unit 1","الوحدة الثانية":"Unit 2","الوحدة الثالثة":"Unit 3"};
+const NM={"اللغة العربية":"Arabic","اللغة الإنجليزية":"English","التاريخ":"History","الرياضيات":"Math","الفيزياء":"Physics","الكيمياء":"Chemistry","البرمجة":"Programming","العلوم المتكاملة":"Integrated Science","النصوص":"Texts","النحو والبلاغة والإملاء والتعبير":"Grammar, rhetoric, spelling & writing","النحو":"Grammar","بلاغة":"Rhetoric","إملاء":"Spelling","البلاغة":"Rhetoric","الإملاء":"Spelling","التعبير":"Writing","القصة":"Story","قواعد":"Grammar","كلمات":"Vocabulary","مهارات":"Skills","الوحدة الأولى":"Unit 1","الوحدة الثانية":"Unit 2","الوحدة الثالثة":"Unit 3"};
 const en=s=>(LANG==="en"&&NM[s])?NM[s]:s;
 const num=n=>LANG==="en"?String(n):("٠١٢٣٤٥٦٧٨٩"[n]||String(n));
 function savedTxt(n){if(LANG==="en")return n===1?"1 saved question":n+" saved questions";return n===0?"مفيش أسئلة محفوظة":n===1?"سؤال واحد محفوظ":n===2?"سؤالان محفوظان":n+" أسئلة محفوظة"}
@@ -117,26 +146,72 @@ const UNITS=["الوحدة الأولى","الوحدة الثانية","الوح
 let H=[],Q={},TID=null;
 const key=(a,b,c)=>a+"|"+b+"|"+c;
 function prof(){try{const p=JSON.parse(localStorage.getItem("ms1p"))||{};if(!p.g||typeof p.g!=="object")p.g={};return p}catch(e){return{name:"",g:{},cur:null}}}
+function greetName(){const p=prof(),me=ACC?p.g[ACC]:null;const src=((me&&me.name)||p.name||"").trim();return src?src.split(/\s+/)[0]:""}
 function saveProf(p){try{localStorage.setItem("ms1p",JSON.stringify(p))}catch(e){}}
-let ACC=(function(){try{const p=prof();return (p.cur&&p.g[p.cur])?p.cur:null}catch(e){return null}})();function skey(){return ACC?("ms1.g."+ACC):"ms1"}
+let ACC=(function(){try{const p=prof();return (p.cur&&p.g[p.cur])?p.cur:null}catch(e){return null}})();
+function skey(){return ACC?("ms1.g."+ACC):"ms1"}
 function nkey(){return ACC?("ms1n.g."+ACC):"ms1n"}
 function store(){try{return JSON.parse(localStorage.getItem(skey()))||{done:{},wrong:{}}}catch(e){return{done:{},wrong:{}}}}
 function save(s){localStorage.setItem(skey(),JSON.stringify(s))}
-function go(f){clearInterval(TID);Q.live=0;H.push(f);f()}
-function back(){clearInterval(TID);Q.live=0;if(H.length>1)H.pop();H.at(-1)()}
+let NAV=0;
+function go(f){clearInterval(TID);Q.live=0;NAV++;H.push(f);f()}
+function back(){clearInterval(TID);Q.live=0;NAV++;if(H.length>1)H.pop();H.at(-1)()}
 function secsOf(n){return ((window.DATA||{})[n]||{}).sections||{}}
 function unitLessons(n,u){return (secsOf(n)["نصوص"]||[]).slice(u*3,u*3+3)}
-function poolOf(n,u){const o=[];unitLessons(n,u).forEach(x=>((window.QUIZ||{})[key(n,"نصوص",x)]||[]).forEach(q=>o.push(q)));return o}
-function home(){const s=store(),chev=LANG==="en"?"›":"‹";
-el('<div style="text-align:center;margin:6px 0 30px"><div style="font-family:Impact,sans-serif;font-size:clamp(34px,10vw,78px);line-height:1.1;background:linear-gradient(120deg,#7c5cff,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transparent">'+t("hero")+'</div><div style="font-size:13px;font-weight:700;color:#c9d1de;margin-top:10px;border:1px solid #1e2630;border-radius:20px;display:inline-block;padding:5px 18px;background:#12161d">'+t("batch")+'</div></div>'
+function poolOf(n,u){const o=[];unitLessons(n,u).forEach(x=>((window.QUIZ||{})[key(n,"نصوص",x)]||[]).forEach(q=>o.push(q)));return o}function home(){const s=store(),chev=LANG==="en"?"›":"‹";
+const fn=ACC?greetName():"";
+const hi=ACC?('<div class="hi">'+t("welcome")+(fn?(LANG==="en"?", ":" ")+'<b>'+esc(fn)+'</b>':"")+'</div>'):"";
+el(hi+'<div style="text-align:center;margin:6px 0 30px"><div style="font-family:Impact,sans-serif;font-size:clamp(34px,10vw,78px);line-height:1.1;background:linear-gradient(120deg,#7c5cff,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transparent">'+t("hero")+'</div><div style="font-size:13px;font-weight:700;color:#c9d1de;margin-top:10px;border:1px solid #1e2630;border-radius:20px;display:inline-block;padding:5px 18px;background:#12161d">'+t("batch")+'</div></div>'
 +B.map((x,i)=>'<div class="s" style="border-inline-start:6px solid '+col(i)+'" onclick="go(()=>subject(\''+x+'\','+i+'))"><span>'+en(x)+'</span><span style="color:'+col(i)+';font-size:22px">'+chev+'</span></div>').join("")
++'<div class="l" style="border-inline-start:6px solid #ff7a1a" onclick="go(()=>board())"><b>🏆 '+t("board")+'</b><span style="color:#ff7a1a;font-size:12.5px;font-weight:700">'+t("board_sub")+'</span></div>'
 +'<div class="n">'+t("learn")+': '+savedTxt(Object.keys(s.wrong).length)+'. <span style="cursor:pointer;color:#7c5cff" onclick="go(()=>errors())">'+t("open")+'</span></div>')}
-function subject(n,k){const d=(window.DATA||{})[n]||{};
-if(!d.sections){const L=d.lessons||[];el('<h2 style="color:'+col(k)+'">'+en(n)+'</h2>'+(L.length?L.map(x=>row(n,"",x,k)).join(""):'<div class="n">'+t("soon")+'</div>')+bt(t("back")));return}
+function subjLessons(n){const d=(window.DATA||{})[n]||{},o=[];
+if(d.sections){Object.keys(d.sections).forEach(sec=>{(d.sections[sec]||[]).forEach(x=>o.push([sec,x]))})}
+else{(d.lessons||[]).forEach(x=>o.push(["",x]))}
+return o}
+function subjPool(n){const o=[],seen={};
+subjLessons(n).forEach(p=>{((window.QUIZ||{})[key(n,p[0],p[1])]||[]).forEach(q=>{if(q&&q.q&&!seen[q.q]){seen[q.q]=1;o.push(q)}})});
+return o}
+function subjWrongQs(n){const s=store(),w=s.wrong||{},o=[],seen={};
+Object.keys(w).forEach(k=>{if(k.split("|")[0]!==n)return;(w[k]||[]).forEach(q=>{if(q&&q.q&&!seen[q.q]){seen[q.q]=1;o.push(q)}})});
+return o}
+function subjStats(n){const s=store(),done=s.done||{},w=s.wrong||{},ls=subjLessons(n);
+let d=0;ls.forEach(p=>{if(done[key(n,p[0],p[1])])d++});
+const sc=[];Object.keys(done).forEach(k=>{if(k.split("|")[0]!==n)return;const v=parseInt(done[k],10);if(!isNaN(v))sc.push(v)});
+const avg=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):0;
+const wr=Object.keys(w).filter(k=>k.split("|")[0]===n).reduce((a,k)=>a+((w[k]||[]).length),0);
+const total=ls.length,pct=total?Math.round((d/total)*100*0.7+avg*0.3):avg;
+return {total:total,done:d,avg:avg,wrong:wr,nq:subjPool(n).length,pct:Math.max(0,Math.min(100,pct))}}
+function ring(pct,label){const r=52,c=+(2*Math.PI*r).toFixed(2),off=+(c*(1-Math.max(0,Math.min(100,pct))/100)).toFixed(2);
+return '<div class="rgw"><div class="rg" role="img" aria-label="'+label+' '+pct+'%">'
++'<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient></defs>'
++'<circle cx="60" cy="60" r="'+r+'" fill="none" stroke="#1e2630" stroke-width="10"/>'
++'<circle cx="60" cy="60" r="'+r+'" fill="none" stroke="url(#rgG)" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+off+'" transform="rotate(-90 60 60)"/>'
++'</svg><div class="rv"><b>'+pct+'%</b><span>'+label+'</span></div></div></div>'}
+function subjLines(st){if(!st.total&&!st.wrong&&!st.nq)return"";const lp=st.total?Math.round(st.done/st.total*100):0;
+return '<div class="sl"><div class="slr"><span>'+t("less_done")+'</span><b><span dir="ltr">'+st.done+' / '+st.total+'</span></b></div>'
++'<div class="pb"><i style="width:'+lp+'%"></i></div>'
++'<div class="slr"><span>'+t("subj_wrongs")+'</span><b>'+st.wrong+'</b></div></div>'}
+function subjExamQs(n){const o=[],seen={};
+subjWrongQs(n).forEach(q=>{if(o.length<10&&!seen[q.q]){seen[q.q]=1;o.push(q)}});
+subjPool(n).forEach(q=>{if(o.length<10&&!seen[q.q]){seen[q.q]=1;o.push(q)}});
+return o}
+function subject(n,k){const d=(window.DATA||{})[n]||{},st=subjStats(n);
+const head='<h2 style="color:'+col(k)+'">'+en(n)+'</h2>'+(st.nq?ring(st.pct,t("ring_label")):"");
+const eq=subjExamQs(n);
+const foot=subjLines(st)
++(eq.length>2?'<button class="btn ex" onclick="go(()=>subjectExam(\''+n+'\','+k+'))">'+t("subj_exam")+' · '+eq.length+' '+t("questions")+'</button>':"")
++bt(t("back"));
+if(!d.sections){const L=d.lessons||[];
+el(head+(L.length?L.map(x=>row(n,"",x,k)).join(""):'<div class="n">'+t("soon")+'</div>')+foot);return}
 const g=GROUP[n];
-if(g){el('<h2 style="color:'+col(k)+'">'+en(n)+'</h2><div class="g">'+g.map((x,i)=>cd(en(x[0]),"go(()=>group(\'"+n+"\',"+i+","+k+"))",bg(i))).join("")+'</div>'+bt(t("back")));return}
+if(g){el(head+'<div class="g">'+g.map((x,i)=>cd(en(x[0]),"go(()=>group(\'"+n+"\',"+i+","+k+"))",bg(i))).join("")+'</div>'+foot);return}
 const ks=Object.keys(d.sections);
-el('<h2 style="color:'+col(k)+'">'+en(n)+'</h2><div class="g">'+ks.map((x,i)=>cd(en(x),"go(()=>section(\'"+n+"\',\'"+x+"\',"+i+","+k+"))",bg(i))).join("")+'</div>'+bt(t("back")))}
+el(head+(ks.length?'<div class="g">'+ks.map((x,i)=>cd(en(x),"go(()=>section(\'"+n+"\',\'"+x+"\',"+i+","+k+"))",bg(i))).join("")+'</div>':'<div class="n">'+t("soon")+'</div>')+foot)}
+function subjectExam(n,k){const qs=subjExamQs(n);
+if(qs.length<3){el('<div class="n">'+t("no_q")+'</div>'+bt(t("back")));return}
+Q={n:n,sec:"امتحان",x:"امتحان المادة",i:k,qs:qs,p:0,sc:0,w:[],t:1800,ex:1,su:n,u:null,h:null,live:1};
+showQ()}
 function group(n,gi,k){const g=GROUP[n][gi],ss=g[1].split(",");
 if(ss.length===1){return section(n,ss[0],0,k)}
 el('<h2 style="color:'+col(k)+'">'+en(g[0])+'</h2><div class="g">'+ss.map((x,i)=>cd(en(x),"go(()=>section(\'"+n+"\',\'"+x+"\',"+i+","+k+"))",bg(i))).join("")+'</div>'+bt(t("back")))}
@@ -146,11 +221,11 @@ const L=(secsOf(n)[x])||[];
 el('<h2 style="color:'+col(i)+'">'+en(n)+' — '+en(x)+'</h2>'+(L.length?L.map(y=>row(n,x,y,i)).join(""):'<div class="n">'+t("soon")+'</div>')+bt(t("back")))}
 function unit(n,u,k){const L=unitLessons(n,u),pool=poolOf(n,u),cut=Math.ceil(pool.length/2);
 let ex='<div class="n">'+t("exam_locked")+'</div>';
-if(pool.length>1){ex='<div class="g" style="margin-top:18px">'+[1,2].map(h=>{const c=h===1?cut:pool.length-cut;if(c<1)return"";return cd(t("exam")+" "+(h===1?"١":"٢")+" · "+c+" "+t("questions"),"go(()=>exam(\'"+n+"\',"+u+","+h+","+k+"))",bg(h))}).join("")+'</div>'}el('<h2 style="color:'+col(u)+'">'+en(UNITS[u])+'</h2>'+L.map(x=>row(n,"نصوص",x,u)).join("")+ex+bt(t("back")))}
+if(pool.length>1){ex='<div class="g" style="margin-top:18px">'+[1,2].map(h=>{const c=h===1?cut:pool.length-cut;if(c<1)return"";return cd(t("exam")+" "+(h===1?"١":"٢")+" · "+c+" "+t("questions"),"go(()=>exam(\'"+n+"\',"+u+","+h+","+k+"))",bg(h))}).join("")+'</div>'}
+el('<h2 style="color:'+col(u)+'">'+en(UNITS[u])+'</h2>'+L.map(x=>row(n,"نصوص",x,u)).join("")+ex+bt(t("back")))}
 function row(n,sec,x,i){const s=store(),kk=key(n,sec,x),d=s.done[kk]?' <span class="o1">✓ '+s.done[kk]+'</span>':"";
 return '<div class="l" style="border-inline-start:6px solid '+col(i)+'" onclick="go(()=>lesson(\''+n+'\',\''+sec+'\',\''+x+'\','+i+'))"><b>'+x+'</b>'+d+'</div>'}
-function fmt(t){return t.split("\n").map(l=>{const s=l.trim();if(!s)return"";if(/^[٠-٩]/.test(s))return'<h3>'+s+'</h3>';if(s[0]==="•")return'<p class="p">'+s.slice(1)+'</p>';return'<p>'+s+'</p>'}).join("")}
-function lesson(n,sec,x,i){const c=(window.CONTENT||{})[key(n,sec,x)],qs=(window.QUIZ||{})[key(n,sec,x)]||[];
+function fmt(t){return t.split("\n").map(l=>{const s=l.trim();if(!s)return"";if(/^[٠-٩]/.test(s))return'<h3>'+s+'</h3>';if(s[0]==="•")return'<p class="p">'+s.slice(1)+'</p>';return'<p>'+s+'</p>'}).join("")}function lesson(n,sec,x,i){const c=(window.CONTENT||{})[key(n,sec,x)],qs=(window.QUIZ||{})[key(n,sec,x)]||[];
 el('<h2 style="color:'+col(i)+'">'+x+'</h2><div class="x">'+(c?fmt(c):t("soon_sum"))+'</div>'
 +(qs.length?'<button class="btn" onclick="sq(\''+n+'\',\''+sec+'\',\''+x+'\','+i+')">'+t("test")+' ('+qs.length+' '+t("questions")+')</button>':'<div class="n">'+t("soon_q")+'</div>')
 +bt(t("back")))}
@@ -172,17 +247,20 @@ document.getElementById("o"+q.a).classList.add("r");
 if(j!==q.a){document.getElementById("o"+j).classList.add("w");Q.w.push(q)}else Q.sc++;
 setTimeout(()=>{Q.p++;if(Q.p<Q.qs.length)showQ();else fin()},700)}
 function fin(){clearInterval(TID);Q.live=0;const s=store(),kk=key(Q.n,Q.sec,Q.x),p=Math.round(Q.sc/Q.qs.length*100);
+const nx=Q.su?(en(Q.su)+" — "+t("subj_exam")):(Q.ex?null:Q.x),uu=(Q.ex&&!Q.su)?Q.u:null,hh=(Q.ex&&!Q.su)?Q.h:null;
+const base=okBase(s);
 s.done[kk]=p+"%";if(!s.wrong[kk])s.wrong[kk]=[];
-Q.w.forEach(q=>{if(!s.wrong[kk].some(w=>w.q===q.q))s.wrong[kk].push(q)});save(s);
-pushNote({k:"res",x:Q.ex?null:Q.x,u:Q.ex?Q.u:null,h:Q.ex?Q.h:null,p:p+"%",c:Q.qs.length});
-if(Q.w.length)pushNote({k:"wrong",x:Q.ex?null:Q.x,u:Q.ex?Q.u:null,h:Q.ex?Q.h:null,c:Q.w.length});
+Q.w.forEach(q=>{if(!s.wrong[kk].some(w=>w.q===q.q))s.wrong[kk].push(q)});
+s.ok=base+Q.sc;save(s);fbWrite();
+pushNote({k:"res",x:nx,u:uu,h:hh,p:p+"%",c:Q.qs.length});
+if(Q.w.length)pushNote({k:"wrong",x:nx,u:uu,h:hh,c:Q.w.length});
 el('<div class="r"><div style="color:#9aa5b8;font-size:13px">'+(Q.ex?t("exam_res"):t("grade"))+'</div><b>'+p+'%</b><div>'+Q.sc+' '+t("correct_of")+' '+Q.qs.length+'</div></div>'
 +(Q.w.length?'<button class="btn g" onclick="go(()=>errors())">'+t("see")+'</button>':'')+bt(t("back")))}
-function errors(){const s=store(),ks=Object.keys(s.wrong).filter(k=>s.wrong[k].length);el('<h2 style="color:#fff">'+t("learn")+'</h2>'+(ks.length?ks.map(k=>{const p=k.split("|");
+function errors(){const s=store(),ks=Object.keys(s.wrong).filter(k=>s.wrong[k].length);
+el('<h2 style="color:#fff">'+t("learn")+'</h2>'+(ks.length?ks.map(k=>{const p=k.split("|");
 return '<div class="l" style="display:block"><b>'+p[2]+'</b>'+s.wrong[k].map(q=>'<p style="margin:8px 0 0;line-height:1.8">'+q.q+'<br><span style="color:#1aa179">'+t("correct")+' '+q.o[q.a]+'</span></p>').join("")+'</div>'}).join(""):'<div class="n">'+t("no_mistakes")+'</div>')+bt(t("back")))}
 function account(){const s=store(),d=Object.keys(s.done),w=Object.keys(s.wrong).reduce((a,k)=>a+(s.wrong[k]||[]).length,0);
-const avg=d.length?Math.round(d.reduce((a,k)=>a+(parseInt(s.done[k],10)||0),0)/d.length):0,p=prof(),me=ACC?p.g[ACC]:null;
-el('<h2 style="color:#fff">'+t("profile")+'</h2>'
+const avg=d.length?Math.round(d.reduce((a,k)=>a+(parseInt(s.done[k],10)||0),0)/d.length):0,p=prof(),me=ACC?p.g[ACC]:null;el('<h2 style="color:#fff">'+t("profile")+'</h2>'
 +'<div class="ac">'+(me?gCard(me):(GOOGLE_ID?'<div class="gbx" id="gbtn"></div>':'<div class="n" style="margin:0 0 12px">'+t("gneed")+'</div>'))
 +(me?'':'<label for="nm">'+t("name")+'</label><input id="nm" value="'+esc(p.name||"")+'" placeholder="'+t("name_ph")+'"><button class="btn" onclick="saveName()">'+t("save")+'</button>')
 +'<div class="n" id="nmr">'+(me?t("gown"):t("local"))+'</div></div>'
@@ -209,7 +287,8 @@ document.getElementById("tbAr").className=en_?"":"on";
 document.getElementById("tbEn").className=en_?"on":""}
 function rerender(){if(gateOn()){showGate();return}if(Q&&Q.live&&Q.qs&&Q.qs.length)showQ();else H.at(-1)()}
 function gCard(me){const ini=((me.name||"?").trim().charAt(0)||"?");
-return '<div class="gm"><div class="gav">'+esc(ini)+(me.pic?'<img src="'+esc(me.pic)+'" alt="" onerror="this.remove()">':'')+'</div>'+'<div style="min-width:0;flex:1"><b style="display:block;font-size:15px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(me.name||"")+'</b>'
+return '<div class="gm"><div class="gav">'+esc(ini)+(me.pic?'<img src="'+esc(me.pic)+'" alt="" onerror="this.remove()">':'')+'</div>'
++'<div style="min-width:0;flex:1"><b style="display:block;font-size:15px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(me.name||"")+'</b>'
 +'<span style="font-size:12px;color:#9aa5b8;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(me.email||"")+'</span></div>'
 +'<button class="k" style="margin:0" onclick="gOut()">'+t("gout")+'</button></div>'}
 let GLOAD=0,GINIT=0;
@@ -217,8 +296,7 @@ function gInit(){if(!GOOGLE_ID)return;
 if(window.google&&google.accounts&&google.accounts.id){gRender();return}
 if(GLOAD)return;GLOAD=1;
 const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;s.defer=true;
-s.onload=function(){gRender()};s.onerror=function(){GLOAD=0};document.head.appendChild(s)}
-function gRender(){if(!(window.google&&google.accounts&&google.accounts.id))return;
+s.onload=function(){gRender()};s.onerror=function(){GLOAD=0};document.head.appendChild(s)}function gRender(){if(!(window.google&&google.accounts&&google.accounts.id))return;
 if(!GINIT){google.accounts.id.initialize({client_id:GOOGLE_ID,callback:gOn});GINIT=1}
 ["gbtn","gbtnG"].forEach(function(id){const e=document.getElementById(id);
 if(!e||e.getAttribute("data-g"))return;
@@ -247,16 +325,17 @@ b=b.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
 return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))))}catch(e){return null}}
 function gOn(r){const p=jwtPay(r&&r.credential);if(!p||!p.sub)return;
 const pr=prof();pr.g[p.sub]={name:p.name||"",email:p.email||"",pic:p.picture||""};pr.cur=p.sub;saveProf(pr);
-ACC=p.sub;badge();hideGate();H=[home];home()}
+ACC=p.sub;badge();hideGate();H=[home];home();fbSignIn(r&&r.credential)}
 function gOut(){const pr=prof();pr.cur=null;saveProf(pr);ACC=null;
-try{if(window.google&&google.accounts&&google.accounts.id)google.accounts.id.disableAutoSelect()}catch(e){}badge();if(gateOn()){showGate()}else{account()}}
+try{if(FB.auth)FB.auth.signOut()}catch(e){}
+try{if(window.google&&google.accounts&&google.accounts.id)google.accounts.id.disableAutoSelect()}catch(e){}
+badge();if(gateOn()){showGate()}else{account()}}
 function canImport(){if(!ACC)return false;if(Object.keys(store().done).length)return false;
 try{const l=JSON.parse(localStorage.getItem("ms1")||"null");return !!(l&&((l.done&&Object.keys(l.done).length)||(l.wrong&&Object.keys(l.wrong).length)))}catch(e){return false}}
 function importLocal(){try{const l=JSON.parse(localStorage.getItem("ms1")||"null")||{},cur=store();
 Object.keys(l.done||{}).forEach(k=>{if((parseInt(l.done[k],10)||0)>(parseInt(cur.done[k],10)||-1))cur.done[k]=l.done[k]});
 Object.keys(l.wrong||{}).forEach(k=>{cur.wrong[k]=cur.wrong[k]||[];(l.wrong[k]||[]).forEach(q=>{if(!cur.wrong[k].some(w=>w.q===q.q))cur.wrong[k].push(q)})});
-save(cur)}catch(e){}account()}
-function qTitle(){return Q.ex?(en(UNITS[Q.u])+" — "+t("exam")+" "+num(Q.h)):Q.x}
+save(cur)}catch(e){}account()}function qTitle(){return Q.ex?(Q.su?(en(Q.su)+" — "+t("subj_exam")):(en(UNITS[Q.u])+" — "+t("exam")+" "+num(Q.h))):Q.x}
 function notes(){try{return JSON.parse(localStorage.getItem(nkey()))||[]}catch(e){return[]}}
 function saveNotes(a){try{localStorage.setItem(nkey(),JSON.stringify(a.slice(-40)))}catch(e){}}
 function pushNote(o){const a=notes();o.t=Date.now();o.seen=0;a.push(o);saveNotes(a);badge()}
@@ -270,8 +349,87 @@ el('<h2 style="color:#fff">'+t("notes")+'</h2>'+(a.length?a.map(o=>'<div class="
 +(a.length?'<button class="k" style="border-color:#ef4444;color:#ff9b9b;display:block;width:100%" onclick="clearNotes()">'+t("clear_notes")+'</button>':'')+bt(t("back")));
 markRead()}
 function clearNotes(){if(!confirm(t("note_clr_q")))return;saveNotes([]);notesScreen()}
+/* ---- leaderboard (Firebase) ---- */
+const FB={cfg:{apiKey:"AIzaSyBnfDenZWYsumeg9gc7KQ8aXpd104wrPkTY",authDomain:"my-study-b8c04.firebaseapp.com",projectId:"my-study-b8c04",storageBucket:"my-study-b8c04.firebasestorage.app",messagingSenderId:"387989862311",appId:"1:387989862311:web:88b5e5d99438aec726e882"},
+ready:0,loading:0,auth:null,db:null,pendingTok:null};
+const LB={v:0,rows:[],me:null,rank:null,err:""};
+const FBS=["https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js","https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js","https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"];
+function fbLoad(){if(FB.loading)return;
+if(location.protocol==="file:")return;
+FB.loading=1;let i=0;
+(function next(){if(i>=FBS.length){fbInit();return}
+const sc=document.createElement("script");sc.src=FBS[i++];sc.async=true;
+sc.onload=next;sc.onerror=function(){FB.loading=0};
+document.head.appendChild(sc)})()}
+function fbInit(){try{
+if(!(window.firebase&&firebase.initializeApp)){FB.loading=0;return}
+if(!firebase.apps||!firebase.apps.length)firebase.initializeApp(FB.cfg);
+FB.auth=firebase.auth();FB.db=firebase.firestore();FB.ready=1;
+try{FB.auth.onAuthStateChanged(function(u){if(LB.v&&LB.v===NAV)lbLoad(LB.v)})}catch(e){}
+if(FB.pendingTok){const tk=FB.pendingTok;FB.pendingTok=null;fbSignIn(tk)}
+}catch(e){FB.ready=0;FB.loading=0}}
+function fbSignIn(tok){if(!tok)return;
+if(!FB.ready){FB.pendingTok=tok;return}
+try{FB.auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(tok)).then(function(){fbWrite()}).catch(function(){})}catch(e){}}function okBase(s){if(typeof s.ok==="number")return s.ok;
+let c=0;const done=s.done||{};
+Object.keys(done).forEach(function(k){const p=k.split("|"),qs=((window.QUIZ||{})[key(p[0],p[1],p[2])]||[]),pc=parseInt(done[k],10)||0;
+if(qs.length)c+=Math.round(pc*qs.length/100)});
+return c}
+function overall(s){s=s||store();const done=s.done||{};let total=0,d=0;
+Object.keys(window.DATA||{}).forEach(function(n){const ls=subjLessons(n);total+=ls.length;
+ls.forEach(function(p){if(done[key(n,p[0],p[1])])d++})});
+const sc=[];Object.keys(done).forEach(function(k){const v=parseInt(done[k],10);if(!isNaN(v))sc.push(v)});
+const avg=sc.length?Math.round(sc.reduce(function(a,b){return a+b},0)/sc.length):0;
+const pct=total?Math.round((d/total)*100*0.7+avg*0.3):avg;
+return {pct:Math.max(0,Math.min(100,pct)),correct:okBase(s)}}
+function fbWrite(){try{
+if(location.hash==="#local")return;
+if(!FB.ready||!FB.auth||!FB.auth.currentUser||!ACC)return;
+if(FB.auth.currentUser.uid!==ACC)return;
+const a=overall(),nm=(greetName()||"").slice(0,40);
+FB.db.collection("leaderboard").doc(FB.auth.currentUser.uid).set({name:nm,pct:a.pct,correct:a.correct,updated:Date.now()},{merge:true}).catch(function(){});
+}catch(e){}}
+function board(){const v=++NAV;LB.v=v;
+el('<h2 style="color:#fff">'+t("board")+'</h2><div class="n" id="lbMsg">'+t("board_loading")+'</div><div id="lbBox"></div>'+bt(t("back")));
+lbLoad(v)}
+function lbMsg(x){const e=document.getElementById("lbMsg");if(!e)return;
+e.textContent=x;e.style.display=x?"block":"none"}
+function lbLoad(v){LB.rows=[];LB.me=null;LB.rank=null;LB.err="";
+if(!FB.ready){LB.err=(location.protocol==="file:"||!navigator.onLine)?t("board_need"):t("board_fail");lbPaint(v);return}
+if(!FB.auth||!FB.auth.currentUser){LB.err=t("board_need");lbPaint(v);return}
+const uid=FB.auth.currentUser.uid,ref=FB.db.collection("leaderboard");
+ref.doc(uid).get().then(function(d){LB.me=d.exists?d.data():null}).catch(function(){}).then(function(){
+return ref.orderBy("pct","desc").orderBy("correct","desc").limit(100).get()
+.catch(function(){return ref.orderBy("pct","desc").limit(100).get()})
+}).then(function(snap){
+const rows=[];
+snap.forEach(function(doc){const d=doc.data()||{};
+rows.push({uid:doc.id,name:d.name||"",pct:typeof d.pct==="number"?d.pct:0,correct:typeof d.correct==="number"?d.correct:0})});
+rows.sort(function(a,b){return (b.pct-a.pct)||(b.correct-a.correct)});
+LB.rows=rows.slice(0,100);
+let mine=null;LB.rows.forEach(function(r){if(r.uid===uid){mine=r}});
+if(mine){mine.you=1;LB.rank=LB.rows.indexOf(mine)+1;return null}
+if(!LB.me)return null;
+return lbRank(ref,LB.me).then(function(r){LB.rank=r})
+}).then(function(){lbPaint(v)}).catch(function(){LB.err=t("board_fail");lbPaint(v)})}
+function lbRank(ref,me){try{
+const a=ref.where("pct",">",me.pct).count().get();
+const b=ref.where("pct","==",me.pct).where("correct",">",me.correct).count().get();
+return Promise.all([a,b]).then(function(r){return r[0].data().count+r[1].data().count+1}).catch(function(){return null});
+}catch(e){return Promise.resolve(null)}}
+function lbPaint(v){if(v!==NAV)return;const box=document.getElementById("lbBox");if(!box)return;
+if(LB.err){lbMsg(LB.err);box.innerHTML="";return}
+lbMsg("");
+let h="";
+if(LB.me){h+='<div class="sl" style="margin:0 0 14px"><div class="slr"><span>'+t("rank")+'</span><b>'+(LB.rank?("#"+LB.rank):t("rank_out"))+'</b></div>'+'<div class="slr"><span>'+t("pct_word")+'</span><b>'+LB.me.pct+'%</b></div>'
++'<div class="slr"><span>'+t("correct_word")+'</span><b>'+(LB.me.correct||0)+'</b></div></div>'}
+else h+='<div class="n" style="margin:0 0 14px">'+t("rank_none")+'</div>';
+if(LB.rows.length){h+='<div class="lb"><div class="lbr lbh"><span class="lbi">#</span><b>'+t("student")+'</b><span class="lbp">'+t("pct_word")+'</span><span class="lbc">'+t("correct_short")+'</span></div>'+LB.rows.map(function(r,i){
+return '<div class="lbr'+(r.you?" you":"")+'"><span class="lbi">'+(i+1)+'</span><b>'+esc(r.name||"—")+(r.you?" · "+t("rank_you"):"")+'</b><span class="lbp">'+r.pct+'%</span><span class="lbc">'+r.correct+'</span></div>'}).join("")+'</div>'}
+else h+='<div class="n">'+t("board_empty")+'</div>';
+box.innerHTML=h}
 applyLang();
 H=[home];
 if(gateOn())showGate();else home();
-["data.js","content.js","quiz.js","l1.js","l2.js","l3.js","l4.js","l5.js","l6.js","l7.js","l8.js","l9.js","l10.js","l11.js","l12.js"].forEach(f=>{const sc=document.createElement("script");sc.async=false;sc.src=f;document.head.appendChild(sc)});
+["data.js","content.js","quiz.js","l1.js","l2.js","l3.js","l4.js","l5.js","l6.js","l7.js","l8.js","l9.js","l10.js","l11.js","l12.js"].forEach(f=>{const sc=document.createElement("script");sc.async=false;sc.src=f;document.head.appendChild(sc)});fbLoad();
 </script></html>
