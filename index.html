@@ -83,6 +83,15 @@ h2{font-size:19px;line-height:1.6;margin:0 0 14px;color:#fff;border-bottom:3px s
 .lbc{color:#9aa5b8;font-size:12px;min-width:42px;text-align:end}
 .lbh{background:#0f131a;color:#6b7686;font-size:11px;font-weight:700}
 .lbh b,.lbh .lbp{color:#6b7686;font-weight:700;font-size:11px}
+
+.wbd{background:#fff;color:#12213a;border-radius:14px;padding:16px;min-height:300px;max-height:54vh;overflow:auto;line-height:2;font-size:16px;box-shadow:0 10px 26px rgba(0,0,0,.4);border:6px solid #e8eef7}
+.wbd h3{color:#0f3d91;margin:14px 0 6px;font-size:17px}
+.wbd p{margin:9px 0}
+.wbd .wq2{color:#7a3ea8;font-weight:700;border-bottom:1px dashed #cbd5e1;padding-bottom:6px}
+.wbd .wbth{color:#94a3b8;font-style:italic}
+.wbd .werr{color:#b91c1c;font-weight:700}
+.wbi{display:flex;gap:8px;margin-top:12px}
+.wbi input{flex:1;background:#12161d;border:1px solid #1e2630;border-radius:10px;color:#fff;padding:12px;font-family:inherit;font-size:14px}
 </style>
 <div id="tb"><div class="bn">My Study</div><div class="bc"><button class="tb-b" id="tbA" onclick="go(()=>account())">حساب</button><button class="tb-b" id="tbE" onclick="go(()=>errors())">الأخطاء</button><button class="tb-b tb-n" id="tbN" onclick="go(()=>notesScreen())" aria-label="الإشعارات"><span class="tb-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="tb-nt" id="tbNt">إشعارات</span><span class="bdg" id="tbNb">0</span></button><div class="tb-l" role="group" aria-label="Language"><button id="tbAr" onclick="setLang('ar')" title="العربية">ع</button><button id="tbEn" onclick="setLang('en')" title="English">EN</button></div></div></div>
 <header><div class="b">My Study</div><div class="t" id="sub">لخّص · اختبر نفسك · اتعلم من غلطك</div></header>
@@ -232,10 +241,78 @@ el('<h2 style="color:'+col(u)+'">'+en(UNITS[u])+'</h2>'+L.map(x=>row(n,"نصوص
 function row(n,sec,x,i){const s=store(),kk=key(n,sec,x),d=s.done[kk]?' <span class="o1">✓ '+s.done[kk]+'</span>':"";
 return '<div class="l" style="border-inline-start:6px solid '+col(i)+'" onclick="go(()=>lesson(\''+n+'\',\''+sec+'\',\''+x+'\','+i+'))"><b>'+x+'</b>'+d+'</div>'}
 function fmt(t){return t.split("\n").map(l=>{const s=l.trim();if(!s)return"";if(/^[٠-٩]/.test(s))return'<h3>'+s+'</h3>';if(s[0]==="•")return'<p class="p">'+s.slice(1)+'</p>';return'<p>'+s+'</p>'}).join("")}
-function lesson(n,sec,x,i){const c=(window.CONTENT||{})[key(n,sec,x)],qs=(window.QUIZ||{})[key(n,sec,x)]||[];
+function lesson(n,sec,x,i){el('<h2 style="color:'+col(i)+'">'+x+'</h2>'
++'<div class="g" style="margin-top:6px">'
++cd(wbT("التلخيص","Summary"),"go(()=>lessonSum(\'"+n+"\',\'"+sec+"\',\'"+x+"\',"+i+"))",bg(i))
++cd(wbT("الشرح","Explain"),"go(()=>whiteboard(\'"+n+"\',\'"+sec+"\',\'"+x+"\',"+i+"))",bg(i+1))
++'</div>'+bt(t("back")))}
+function lessonSum(n,sec,x,i){const c=(window.CONTENT||{})[key(n,sec,x)],qs=(window.QUIZ||{})[key(n,sec,x)]||[];
 el('<h2 style="color:'+col(i)+'">'+x+'</h2><div class="x">'+(c?fmt(c):t("soon_sum"))+'</div>'
 +(qs.length?'<button class="btn" onclick="sq(\''+n+'\',\''+sec+'\',\''+x+'\','+i+')">'+t("test")+' ('+qs.length+' '+t("questions")+')</button>':'<div class="n">'+t("soon_q")+'</div>')
 +bt(t("back")))}
+/* ---- AI whiteboard (Gemini) ---- */
+const AI_KEY="AQ.Ab8RN6LDb-WD-zO6ZfxUQasd2hEOROY1TMywRx4LCgzSCBc4Ew";
+const AI_MODELS=["gemini-3.1-flash-lite","gemini-3.5-flash-lite"];
+let WB={log:[],busy:0,spk:1};
+function wbT(a,e){return LANG==="en"?e:a}
+function whiteboard(n,sec,x,i){
+WB={log:[],busy:0,spk:1,n:n,sec:sec,x:x,i:i};
+el('<h2 style="color:'+col(i)+'">'+wbT("سبورة الشرح","Whiteboard")+'</h2>'
++'<div class="n" style="margin:0 0 10px">'+x+'</div>'
++'<div class="wbd" id="wbd"></div>'
++'<div class="wbi"><input id="wq" placeholder="'+wbT("اسأل: اشرح ...","Ask: explain ...")+'" onkeydown="if(event.key===\'Enter\'){event.preventDefault();wbAsk()}">'
++'<button class="btn" style="margin:0;padding:12px 18px" onclick="wbAsk()">'+wbT("اشرح","Go")+'</button></div>'
++'<div style="display:flex;gap:8px;margin-top:10px">'
++'<button class="k" style="flex:1;margin:0" id="wbspk" onclick="wbSpk()">🔊 '+wbT("الصوت","Voice")+'</button>'
++'<button class="k" style="flex:1;margin:0" onclick="wbClear()">'+wbT("مسح","Clear")+'</button>'
++'</div>'+bt(t("back")));
+wbPaint();setTimeout(function(){const q=document.getElementById("wq");if(q)q.focus()},150)}
+function wbEsc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function wbFmt(t){return String(t||"").split(/\n+/).map(function(l){const z=l.replace(/[*#_`]/g,"").trim();
+if(!z)return"";if(/^[-•\u0660-\u0669\d][.)\-]?\s/.test(z))return"<p>• "+wbEsc(z.replace(/^[-•]\s*/,""))+"</p>";return"<p>"+wbEsc(z)+"</p>"}).join("")}
+function wbPaint(){const d=document.getElementById("wbd");if(!d)return;
+d.innerHTML=WB.log.map(function(m){return m.r==="q"?'<p class="wq2">'+wbEsc(m.t)+'</p>':(m.r==="e"?'<p class="werr">'+wbEsc(m.t)+'</p>':wbFmt(m.t))}).join("");
+d.scrollTop=d.scrollHeight}
+function wbClear(){WB.log=[];wbPaint()}
+function wbSpk(){WB.spk=WB.spk?0:1;const b=document.getElementById("wbspk");
+if(b)b.style.borderColor=WB.spk?"#1e2630":"#ef4444";if(!WB.spk&&window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){}}
+function wbSay(t){if(!WB.spk||!window.speechSynthesis)return;
+try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[*#_`]/g,"").slice(0,1200));
+u.lang="ar-EG";const vs=speechSynthesis.getVoices()||[];const ar=vs.filter(function(v){return /ar/i.test(v.lang)});
+if(ar.length)u.voice=ar[0];u.rate=0.98;speechSynthesis.speak(u)}catch(e){}}
+function wbAsk(){const e=document.getElementById("wq");if(!e||WB.busy)return;
+const q=(e.value||"").trim();if(!q)return;e.value="";
+WB.log.push({r:"q",t:q});wbPaint();
+const d=document.getElementById("wbd");
+if(d){const th=document.createElement("p");th.className="wbth";th.id="wbth";th.textContent=wbT("...بيكتب","writing...");d.appendChild(th);d.scrollTop=d.scrollHeight}
+WB.busy=1;wbCall(q)}
+function wbPrompt(q){return "انت مدرس مصري بسيط بيشرح لتلميذ في المدرسة.\nالمادة: "+WB.n+"\nالدرس: "+WB.x+"\n"
++"اشرح بالعربي المصري في نقاط قصيرة (٣-٦ نقاط)، كل نقطة سطر واحد، وبسّط بمثال لو ينفع.\n"
++"ممنوع أي Markdown أو نجوم أو رموز تنسيق. ابدأ بالإجابة على طول من غير مقدمات.\n"
++"سؤال الطالب: "+q}
+function wbCall(q,mi){mi=mi||0;
+const M=AI_MODELS[mi]||AI_MODELS[0];
+fetch("https://generativelanguage.googleapis.com/v1beta/models/"+M+":generateContent?key="+AI_KEY,{method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({contents:[{role:"user",parts:[{text:wbPrompt(q)}]}],generationConfig:{temperature:0.55,maxOutputTokens:800}})})
+.then(function(r){return r.json().then(function(j){return{r:r,j:j}})})
+.then(function(o){
+if(o.r.status!==200){const msg=(o.j&&o.j.error&&o.j.error.message)||"";
+if((o.r.status===404||o.r.status===503||o.r.status===429)&&mi+1<AI_MODELS.length){return wbCall(q,mi+1)}
+throw new Error(msg||("HTTP "+o.r.status))}
+const c=(o.j.candidates||[])[0]||{};
+let tx="";((c.content||{}).parts||[]).forEach(function(p){if(p&&p.text)tx+=p.text});
+tx=tx.trim();if(!tx)throw new Error(wbT("مفيش رد، جرب تاني","empty reply"));
+wbType(tx)})
+.catch(function(err){const th=document.getElementById("wbth");if(th)th.remove();
+WB.log.push({r:"e",t:wbT("مش قادر أشرح دلوقتي، جرب تاني","Couldn't answer, try again")+(err&&err.message?" ("+err.message+")":"")});
+WB.busy=0;wbPaint()})}
+function wbType(tx){const th=document.getElementById("wbth");if(th)th.remove();
+const d=document.getElementById("wbd");if(!d){WB.busy=0;return}
+const p=document.createElement("div");d.appendChild(p);
+let k=0;const step=Math.max(3,Math.round(tx.length/90));
+const iv=setInterval(function(){k+=step;
+p.innerHTML=wbFmt(tx.slice(0,k));d.scrollTop=d.scrollHeight;
+if(k>=tx.length){clearInterval(iv);p.innerHTML=wbFmt(tx);WB.log.push({r:"a",t:tx});WB.busy=0;d.scrollTop=d.scrollHeight;wbSay(tx)}},45)}
 function exam(n,u,half,k){const pool=poolOf(n,u),cut=Math.ceil(pool.length/2);
 const qs=half===1?pool.slice(0,cut):pool.slice(cut);
 if(!qs.length){el('<div class="n">'+t("no_q")+'</div>'+bt(t("back")));return}
