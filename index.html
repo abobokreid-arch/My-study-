@@ -396,7 +396,9 @@ return {pct:Math.max(0,Math.min(100,pct)),correct:okBase(s)}}
 function fbWrite(){try{
 if(location.hash==="#local")return;
 if(!FB.ready||!FB.auth||!FB.auth.currentUser||!ACC)return;
-const a=overall(),nm=(greetName()||"").slice(0,40);
+const a=overall();
+if(!a.correct&&!a.pct){FB.db.collection("leaderboard").doc(FB.auth.currentUser.uid).delete().catch(function(){});return}
+const nm=(greetName()||"").slice(0,40);
 FB.db.collection("leaderboard").doc(FB.auth.currentUser.uid).set({name:nm,pct:a.pct,correct:a.correct,updated:Date.now()},{merge:true}).catch(function(){});
 }catch(e){}}
 function board(){const v=++NAV;LB.v=v;
