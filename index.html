@@ -278,7 +278,7 @@ el('<h2 style="color:#fff">'+t("profile")+'</h2>'
 +(d.length?'<h2 style="margin-top:22px">'+t("last")+'</h2>'+d.slice(-8).reverse().map(k=>{const p2=k.split("|");
 return '<div class="l"><b>'+p2[2]+'</b><span style="color:#ff7a1a;font-weight:700">'+s.done[k]+'</span></div>'}).join(""):'<div class="n">'+t("noprog")+'</div>')
 +(canImport()?'<button class="k" style="border-color:#7c5cff;color:#c9b6ff;display:block;width:100%" onclick="importLocal()">'+t("gimp")+'</button>':'')
-+'<button class="k" style="border-color:#ef4444;color:#ff9b9b;display:block;width:100%" onclick="resetAll()">'+t("reset")+'</button>'+bt(t("back")));
++bt(t("back")));
 gInit()}
 function saveName(){const e=document.getElementById("nm"),v=e?e.value.trim():"";
 const pr=prof();pr.name=v;saveProf(pr);
