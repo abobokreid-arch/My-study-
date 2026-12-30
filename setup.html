@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AssistantMe Ai - اختار سنتك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F1F5F9;font-family:'Cairo',system-ui,Tahoma,sans-serif;color:#0F172A;padding:14px 14px 110px;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto}
+#tb{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#16324F;color:#fff;font-weight:900;font-size:14px;border-radius:14px;margin-bottom:18px}
+#tb .b{margin-inline-start:auto;display:flex;gap:6px}
+#tb .b span{background:#fff;color:#16324F;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:700}
+.dots{display:flex;gap:6px;justify-content:center;margin:0 0 16px}
+.dots i{width:26px;height:5px;border-radius:4px;background:#E2E8F0;transition:.2s}
+.dots i.on{background:#16A34A;width:34px}
+h1{font-size:19px;font-weight:900;color:#16324F;margin:4px 2px 3px}
+.sub{font-size:12.5px;color:#64748B;font-weight:700;margin:0 2px 14px}
+.opt{display:flex;align-items:center;gap:11px;background:#fff;border:1.5px solid #E2E8F0;border-radius:16px;padding:13px;margin-bottom:10px;box-shadow:0 4px 14px rgba(15,37,57,.05);cursor:pointer;transition:.15s;-webkit-tap-highlight-color:transparent}
+.opt:active{transform:scale(.99)}
+.opt .ic{width:34px;height:34px;border-radius:11px;background:#ECFDF5;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.opt .ic svg{width:19px;height:19px;stroke:#16A34A;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.opt .tx{flex:1;min-width:0}
+.opt .tx b{display:block;font-size:15px;font-weight:900;color:#16324F}
+.opt .tx i{display:block;font-style:normal;font-size:11.5px;color:#94A3B8;font-weight:700;margin-top:2px}
+.opt .rd{width:20px;height:20px;border-radius:50%;border:2px solid #CBD5E1;flex:0 0 auto;position:relative}
+.opt.on{border-color:#16A34A;background:#F0FDF4;box-shadow:0 6px 18px rgba(22,163,74,.15)}
+.opt.on .rd{border-color:#16A34A;background:#16A34A}
+.opt.on .rd:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#fff}
+.opt.off{opacity:.55;cursor:not-allowed}
+.opt .soon{background:#F1F5F9;color:#94A3B8;font-size:10px;font-weight:800;border-radius:8px;padding:3px 7px}
+.note{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:10px 12px;font-size:11.5px;color:#64748B;font-weight:700;margin-top:12px;line-height:1.9}
+.bar{position:fixed;bottom:0;right:0;left:0;background:rgba(241,245,249,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:12px 14px;display:flex;gap:9px}
+.bar .wrap{display:flex;gap:9px;width:100%}
+.btn{flex:1;background:#16A34A;color:#fff;border:0;border-radius:14px;padding:15px;text-align:center;font-weight:900;font-size:15px;font-family:inherit;box-shadow:0 8px 20px rgba(22,163,74,.28);cursor:pointer}
+.btn[disabled]{background:#CBD5E1;box-shadow:none;cursor:not-allowed}
+.back{background:#fff;color:#16324F;border:1.5px solid #E2E8F0;border-radius:14px;padding:15px 18px;font-family:inherit;font-weight:900;font-size:14px;cursor:pointer}
+.step{display:none}.step.on{display:block}
+.lbl{font-size:11px;font-weight:900;color:#94A3B8;letter-spacing:.4px;margin:0 2px 8px}
+</style>
+<div class="wrap"><div id="tb">AssistantMe Ai<span class="b"><span dir="ltr">AR / EN</span></span></div>
+  <div class="dots"><i id="d1" class="on"></i><i id="d2"></i><i id="d3"></i></div>
+
+  <div class="step on" id="s1">
+    <h1>أهلاً بيك</h1>
+    <p class="sub">اختار سنتك الدراسية الأول، وبعدها مسارك</p>
+    <p class="lbl">السنة الدراسية</p>
+    <div class="opt on" data-year="2">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></svg></div>
+      <div class="tx"><b>تانية بكالوريا</b><i>فيها المسارات والتخصصات</i></div>
+      <div class="rd"></div>
+    </div>
+    <div class="opt off">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/></svg></div>
+      <div class="tx"><b>أولى ثانوي</b><i>من غير مسارات</i></div>
+      <span class="soon">قريبًا</span>
+    </div>
+    <div class="opt off">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/></svg></div>
+      <div class="tx"><b>تالتة ثانوي</b><i>من غير مسارات</i></div>
+      <span class="soon">قريبًا</span>
+    </div>
+  </div>
+
+  <div class="step" id="s2">
+    <h1>اختار مسارك</h1>
+    <p class="sub">موادك هتظهر على حسب المسار اللي تختاره</p>
+    <div id="tracks"></div>
+    <div class="note">مواد ثابتة لكل المسارات: اللغة العربية، اللغة الأجنبية الأولى، التاريخ. وفيه الثقافة المالية بس مش بتتحسب في المجموع.</div>
+  </div>
+
+  <div class="step" id="s3">
+    <h1>مادتك التخصصية</h1>
+    <p class="sub">المسار فيه مادتين، اختار اللي هتمتحن فيه</p>
+    <div id="specs"></div>
+  </div>
+</div>
+
+<div class="bar"><div class="wrap">
+  <button class="back" id="back" style="display:none">رجوع</button>
+  <button class="btn" id="next" disabled>التالي</button>
+</div></div>
+
+<script>
+var TRACKS=[
+ {id:'med',name:'الطب وعلوم الحياة',icon:'<path d="M3 12h4l2-5 3 10 2-5h7"/>',specs:[{id:'phy',name:'الفيزياء'},{id:'math',name:'الرياضيات'}]},
+ {id:'eng',name:'الهندسة وعلوم الحاسب',icon:'<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v2M14 3v2M10 19v2M14 19v2M3 10h2M3 14h2M19 10h2M19 14h2"/>',specs:[{id:'chem',name:'الكيمياء'},{id:'prog',name:'البرمجة والذكاء الاصطناعي'}]},
+ {id:'biz',name:'الأعمال',icon:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>',specs:[{id:'acc',name:'المحاسبة'},{id:'bizadm',name:'إدارة الأعمال'}]},
+ {id:'art',name:'الآداب والفنون',icon:'<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M12 12l3 1"/>',specs:[{id:'psy',name:'علم النفس'},{id:'lang2',name:'اللغة الأجنبية الثانية'}]}
+];
+var SHARED=['اللغة العربية','اللغة الأجنبية الأولى','التاريخ'];
+var st={year:'2',track:null,spec:null},step=1;
+
+function buildTracks(){
+  var h='';
+  for(var i=0;i<TRACKS.length;i++){
+    var t=TRACKS[i];
+    h+='<div class="opt" data-track="'+t.id+'">'
+      +'<div class="ic"><svg viewBox="0 0 24 24">'+t.icon+'</svg></div>'
+      +'<div class="tx"><b>'+t.name+'</b><i>'+t.specs[0].name+' أو '+t.specs[1].name+'</i></div>'
+      +'<div class="rd"></div></div>';
+  }
+  document.getElementById('tracks').innerHTML=h;
+}
+function buildSpecs(){
+  var t=null;
+  for(var i=0;i<TRACKS.length;i++) if(TRACKS[i].id===st.track) t=TRACKS[i];
+  var h='';
+  for(var j=0;j<t.specs.length;j++){
+    h+='<div class="opt" data-spec="'+t.specs[j].id+'">'
+      +'<div class="ic"><svg viewBox="0 0 24 24">'+t.icon+'</svg></div>'+'<div class="tx"><b>'+t.specs[j].name+'</b><i>'+t.name+'</i></div>'
+      +'<div class="rd"></div></div>';
+  }
+  document.getElementById('specs').innerHTML=h;
+  document.getElementById('s3').querySelector('.sub').textContent='مسار '+t.name+' فيه مادتين، اختار اللي هتمتحن فيه';
+}
+function paint(){
+  for(var i=1;i<=3;i++){
+    document.getElementById('s'+i).classList.toggle('on',i===step);
+    document.getElementById('d'+i).classList.toggle('on',i<=step);
+  }
+  var b=document.getElementById('back'),n=document.getElementById('next');
+  b.style.display=step>1?'block':'none';
+  n.textContent=step===3?'يلا نبدأ':'التالي';
+  n.disabled=step===2?!st.track:step===3?!st.spec:false;
+  if(step===2&&!document.getElementById('tracks').innerHTML) buildTracks();
+  if(step===3&&!document.getElementById('specs').innerHTML) buildSpecs();
+}
+document.addEventListener('click',function(e){
+  var o=e.target.closest('.opt'); if(!o||o.classList.contains('off'))return;
+  if(o.dataset.year){ st.year=o.dataset.year; }
+  if(o.dataset.track){
+    st.track=o.dataset.track; st.spec=null;
+    var all=document.querySelectorAll('#tracks .opt');
+    for(var i=0;i<all.length;i++) all[i].classList.toggle('on',all[i]===o);
+    document.getElementById('specs').innerHTML='';
+  }
+  if(o.dataset.spec){
+    st.spec=o.dataset.spec;
+    var a2=document.querySelectorAll('#specs .opt');
+    for(var j=0;j<a2.length;j++) a2[j].classList.toggle('on',a2[j]===o);
+  }
+  paint();
+});
+document.getElementById('next').addEventListener('click',function(){
+  if(step<3){ step++; paint(); window.scrollTo(0,0); return; }
+  var t=null,s=null,i;
+  for(i=0;i<TRACKS.length;i++) if(TRACKS[i].id===st.track){ t=TRACKS[i]; }
+  for(i=0;i<t.specs.length;i++) if(t.specs[i].id===st.spec){ s=t.specs[i]; }
+  var subs=SHARED.concat([s.name]);
+  try{
+    localStorage.setItem('am_year',st.year);
+    localStorage.setItem('am_track',t.id);
+    localStorage.setItem('am_track_name',t.name);
+    localStorage.setItem('am_spec',s.id);
+    localStorage.setItem('am_spec_name',s.name);
+    localStorage.setItem('am_subjects',JSON.stringify(subs));
+  }catch(err){}
+  location.href='index.html';
+});
+document.getElementById('back').addEventListener('click',function(){ if(step>1){step--;paint();window.scrollTo(0,0);} });
+if(location.hash==='#2'){step=2;paint();}
+if(location.hash==='#3'){step=2;st.track='med';paint();step=3;paint();}
+paint();
+</script>
+</html>
