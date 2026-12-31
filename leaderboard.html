@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AssistantMe Ai - المتصدرون</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F1F5F9;font-family:'Cairo',system-ui,Tahoma,sans-serif;color:#0F172A;padding:60px 14px 26px;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto}
+#tb{position:fixed;top:0;right:0;left:0;z-index:20;display:flex;align-items:center;gap:8px;padding:9px 12px;background:#16324F;color:#fff;font-weight:900;font-size:14px}
+#tb .b{margin-inline-start:auto;display:flex;gap:6px;align-items:center}
+#tb .b a{background:#fff;color:#16324F;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:700;text-decoration:none}
+h1{font-size:19px;font-weight:900;color:#16324F;margin:2px 2px 2px}
+.sub{font-size:12px;color:#64748B;font-weight:700;margin:0 2px 14px}
+.pod{display:flex;align-items:flex-end;gap:8px;justify-content:center;margin-bottom:16px}
+.p{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:10px 6px;text-align:center;flex:1;min-width:0;box-shadow:0 6px 18px rgba(15,37,57,.06)}
+.p .av{width:38px;height:38px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:15px;background:#94A3B8}
+.p b{display:block;font-size:11.5px;font-weight:900;color:#16324F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p i{display:block;font-style:normal;font-size:11px;font-weight:800;color:#16A34A;margin-top:2px}
+.p .m{width:20px;height:20px;border-radius:50%;margin:0 auto 4px;background:#94A3B8;color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.p1{border:2px solid #F59E0B;padding-top:16px;padding-bottom:16px}
+.p1 .av{width:46px;height:46px;font-size:17px;background:#F59E0B}
+.p1 .m{background:#F59E0B}
+.p3 .av,.p3 .m{background:#B45309}
+.row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:12px 14px;margin-bottom:8px;box-shadow:0 4px 14px rgba(15,37,57,.04)}
+.row .n{width:22px;text-align:center;font-weight:900;color:#94A3B8;font-size:13px;flex:0 0 auto}
+.row .nm{flex:1;font-weight:800;font-size:14px;color:#16324F;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .pc{font-weight:900;font-size:13px;color:#16A34A}
+.row .cr{font-size:10.5px;color:#94A3B8;font-weight:700;white-space:nowrap}
+.me{border:2px solid #16A34A;background:#F0FDF4}
+.me .n,.me .nm{color:#15803D}
+.sticky{position:sticky;bottom:8px;margin-top:14px}
+.mecard{background:#16324F;color:#fff;border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 24px rgba(22,50,79,.28)}
+.mecard .r{width:44px;height:44px;border-radius:13px;background:#16A34A;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;flex:0 0 auto}
+.mecard b{display:block;font-size:14px;font-weight:900}.mecard i{display:block;font-style:normal;font-size:11.5px;color:#CBD5E1;font-weight:700;margin-top:2px}
+.mecard .u{margin-inline-start:auto;font-size:11px;font-weight:800;background:rgba(255,255,255,.14);border-radius:9px;padding:6px 9px;white-space:nowrap}
+.note{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:12px;font-size:12px;color:#64748B;font-weight:700;margin-top:12px;line-height:1.9}
+.btn{background:#16A34A;color:#fff;border:0;border-radius:14px;padding:14px;width:100%;font-family:inherit;font-weight:900;font-size:14.5px;box-shadow:0 8px 20px rgba(22,163,74,.28);cursor:pointer;margin-top:10px}
+.sk{background:#fff;border:1px solid #E2E8F0;border-radius:14px;height:58px;margin-bottom:8px;opacity:.7}
+</style>
+<div id="tb">AssistantMe Ai<span class="b"><a href="dashboard.html">رجوع</a></span></div>
+<div class="wrap">
+  <h1>المتصدرون</h1>
+  <p class="sub">أفضل ١٠٠ طالب · بيتحدّث بعد كل اختبار</p>
+  <div id="msg" class="note" style="display:none"></div>
+  <div id="box">
+    <div class="sk"></div><div class="sk"></div><div class="sk"></div>
+  </div>
+</div>
+
+<script>
+var FB={cfg:{apiKey:"AIzaSyBnfDenZWYsume9gc7KQ8aXpd1O4wrPkTY",authDomain:"my-study-b8c04.firebaseapp.com",projectId:"my-study-b8c04",storageBucket:"my-study-b8c04.firebasestorage.app",messagingSenderId:"387989862311",appId:"1:387989862311:web:88b5e5d99438aec726e882"},ready:0,loading:0,auth:null,db:null};
+var FBS=["https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js","https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js","https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"];
+var BOX=document.getElementById('box'),MSG=document.getElementById('msg');
+function say(x){ if(!x){MSG.style.display='none';return} MSG.style.display='block'; MSG.innerHTML=x; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}) }
+function fbLoad(){
+  if(FB.loading)return; FB.loading=1; var i=0;
+  (function next(){
+    if(i>=FBS.length){fbInit();return}
+    var sc=document.createElement('script'); sc.src=FBS[i++]; sc.async=true;
+    sc.onload=next; sc.onerror=function(){FB.loading=0;say('مش قادر أحمّل الاتصال. اتأكد من النت وجرّب تاني.')};
+    document.head.appendChild(sc);
+  })();
+}
+function fbInit(){
+  try{
+    if(!(window.firebase&&firebase.initializeApp)){FB.loading=0;say('مش قادر أحمّل الاتصال. جرّب تاني.');return}
+    if(!firebase.apps||!firebase.apps.length)firebase.initializeApp(FB.cfg);
+    FB.auth=firebase.auth(); FB.db=firebase.firestore(); FB.ready=1;
+    FB.auth.getRedirectResult().catch(function(){});
+    var resolved=0;
+    FB.auth.onAuthStateChanged(function(u){
+      resolved=1;
+      if(u){ loadBoard(u) } else { needLogin() }
+    });
+    setTimeout(function(){ if(!resolved) needLogin(); },6000);
+  }catch(e){ FB.ready=0; FB.loading=0; say('حصلت مشكلة. جرّب تحديث الصفحة.'); }
+}
+function needLogin(){
+  say('');
+  BOX.innerHTML='<div class="note">سجّل دخول بحساب جوجل عشان تشوف ترتيبك بين الطلاب.</div>'
+    +'<button class="btn" id="gin">سجّل دخول بجوجل</button>';
+  var b=document.getElementById('gin');
+  if(b) b.onclick=function(){
+    b.disabled=true; b.textContent='بيفتح جوجل...';
+    var p=new firebase.auth.GoogleAuthProvider();
+    FB.auth.signInWithPopup(p).then(function(){ b.disabled=false; b.textContent='سجّل دخول بجوجل'; })
+    .catch(function(){
+      FB.auth.signInWithRedirect(p).catch(function(){
+        b.disabled=false; b.textContent='سجّل دخول بجوجل';say('مش عارف أفتح تسجيل الدخول. جرّب من المتصفح (كروم أو سفاري) مش من داخل تطبيق.');
+      });
+    });
+  };
+}
+function loadBoard(u){
+  say('');
+  var ref=FB.db.collection('leaderboard');
+  ref.doc(u.uid).get().then(function(d){ return d.exists? d.data() : null; }).catch(function(){ return null; })
+  .then(function(me){
+    return ref.orderBy('pct','desc').orderBy('correct','desc').limit(100).get()
+      .catch(function(){ return ref.orderBy('pct','desc').limit(100).get(); })
+      .then(function(snap){ return {me:me,snap:snap}; });
+  })
+  .then(function(res){
+    var rows=[];
+    res.snap.forEach(function(doc){ var d=doc.data()||{};
+      rows.push({uid:doc.id,name:d.name||'',pct:(typeof d.pct==='number'?d.pct:0),correct:(typeof d.correct==='number'?d.correct:0)});
+    });
+    rows.sort(function(a,b){ return (b.pct-a.pct)||(b.correct-a.correct) });
+    rows=rows.slice(0,100);
+    paint(rows,u.uid,res.me);
+  })
+  .catch(function(){ BOX.innerHTML=''; say('مش قادر أجيب الترتيب دلوقتي. جرّب تاني بعدين.'); });
+}
+function paint(rows,uid,me){
+  if(!rows.length){ BOX.innerHTML=''; say('مفيش نتايج لسه. خلّص أي اختبار وترتيبك هيظهر هنا.'); return; }
+  var myIdx=-1;
+  for(var i=0;i<rows.length;i++) if(rows[i].uid===uid) myIdx=i;
+  var h='';
+  if(rows.length>=3){
+    h+='<div class="pod">';
+    h+=podCard(rows[1],'٢','p2');
+    h+=podCard(rows[0],'١','p1');
+    h+=podCard(rows[2],'٣','p3');
+    h+='</div>';
+  }
+  var start=(rows.length>=3)?3:0;
+  for(var j=start;j<rows.length;j++){
+    var r=rows[j], mine=(r.uid===uid);
+    h+='<div class="row'+(mine?' me':'')+'">'
+      +'<span class="n">'+(j+1)+'</span>'
+      +'<span class="nm">'+(mine?'أنت':esc(r.name||'طالب'))+'</span>'
+      +'<span class="cr">'+(r.correct? r.correct+' إجابة':'')+'</span>'
+      +'<span class="pc"><span dir="ltr">'+r.pct+'%</span></span>'
+      +'</div>';
+  }
+  BOX.innerHTML=h;
+  var card=document.createElement('div'); card.className='sticky';
+  if(myIdx>=0){
+    var r2=rows[myIdx];
+    card.innerHTML='<div class="mecard"><div class="r">'+(myIdx+1)+'</div>'
+      +'<div><b>ترتيبك: '+(myIdx+1)+'</b><i>من أفضل ١٠٠ · دقتك <span dir="ltr">'+r2.pct+'%</span></i></div></div>';
+  } else if(me){
+    card.innerHTML='<div class="mecard"><div class="r">+١٠٠</div>'
+      +'<div><b>ترتيبك برّه أفضل ١٠٠</b><i>دقتك <span dir="ltr">'+(me.pct||0)+'%</span> · كمّل اختبارات أكتر</i></div></div>';
+  } else {
+    card.innerHTML='<div class="mecard"><div class="r">—</div>'
+      +'<div><b>لسه مفيش ترتيب ليك</b><i>خلّص أي اختبار وترتيبك هيظهر هنا</i></div></div>';
+  }
+  BOX.appendChild(card);
+}
+function podCard(r,m,cls){
+  var initial=(r.name||'ط').trim().charAt(0);
+  return '<div class="p '+cls+'"><div class="m">'+m+'</div><div class="av">'+esc(initial)+'</div>'
+    +'<b>'+esc(r.name||'طالب')+'</b><i><span dir="ltr">'+r.pct+'%</span></i></div>';
+}
+window.addEventListener('load',function(){ setTimeout(fbInit,30); });
+</script>
+</html>
