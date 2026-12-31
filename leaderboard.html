@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المتصدرون</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet">
+<script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F1F5F9;font-family:Cairo,Tahoma,sans-serif;color:#0F172A;padding:58px 14px 24px}
+#t{position:fixed;top:0;right:0;left:0;display:flex;align-items:center;padding:10px 12px;background:#16324F;color:#fff;font-weight:900;font-size:14px}
+#t a{margin-inline-start:auto;background:#fff;color:#16324F;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:700;text-decoration:none}
+h1{font-size:19px;font-weight:900;color:#16324F;margin:2px 2px 2px}.s{font-size:12px;color:#64748B;font-weight:700;margin:0 2px 14px}
+.d{display:flex;align-items:flex-end;gap:8px;margin-bottom:16px}
+.p{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:10px 6px;text-align:center;flex:1;min-width:0}
+.p .a{width:38px;height:38px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;background:#94A3B8}
+.p b{display:block;font-size:11.5px;font-weight:900;color:#16324F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p i{display:block;font-style:normal;font-size:11px;font-weight:800;color:#16A34A;margin-top:2px}
+.p .m{width:20px;height:20px;border-radius:50%;margin:0 auto 4px;background:#94A3B8;color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.q1{border:2px solid #F59E0B;padding:16px 6px}.q1 .a{width:46px;height:46px;font-size:17px;background:#F59E0B}.q1 .m{background:#F59E0B}
+.q3 .a,.q3 .m{background:#B45309}
+.r{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.r .n{width:22px;text-align:center;font-weight:900;color:#94A3B8;font-size:13px}
+.r .u{flex:1;font-weight:800;font-size:14px;color:#16324F;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r .c{font-size:10.5px;color:#94A3B8;font-weight:700}
+.r .v{font-weight:900;font-size:13px;color:#16A34A}
+.me{border:2px solid #16A34A;background:#F0FDF4}.me .n,.me .u{color:#15803D}
+#my{position:sticky;bottom:8px;margin-top:14px}
+#my .k{background:#16324F;color:#fff;border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px}
+#my .k .g{width:44px;height:44px;border-radius:13px;background:#16A34A;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
+#my .k b{display:block;font-size:14px;font-weight:900}#my .k i{display:block;font-style:normal;font-size:11.5px;color:#CBD5E1;font-weight:700;margin-top:2px}
+.nt{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:12px;font-size:12px;color:#64748B;font-weight:700;line-height:1.9;margin-top:12px}
+.b{background:#16A34A;color:#fff;border:0;border-radius:14px;padding:14px;width:100%;font-family:inherit;font-weight:900;font-size:14.5px;margin-top:10px}
+</style>
+<div id="t">AssistantMe Ai<a href="dashboard.html">رجوع</a></div>
+<h1>المتصدرون</h1><p class="s">أفضل ١٠٠ طالب · كل سؤال بيتحل بنقطة</p>
+<div id="m" class="nt" style="display:none"></div>
+<div id="x"><div class="nt">بيحمّل...</div></div>
+<script>var C={apiKey:"AIzaSyBnfDenZWYsume9gc7KQ8aXpd1O4wrPkTY",authDomain:"my-study-b8c04.firebaseapp.com",projectId:"my-study-b8c04",storageBucket:"my-study-b8c04.firebasestorage.app",messagingSenderId:"387989862311",appId:"1:387989862311:web:88b5e5d99438aec726e882"};
+var X=document.getElementById('x'),M=document.getElementById('m');
+function say(t){M.style.display=t?'block':'none';M.innerHTML=t}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+window.addEventListener('load',function(){setTimeout(init,30)});
+function init(){try{
+if(!(window.firebase&&firebase.initializeApp)){say('مش قادر أحمّل الاتصال. جرّب تحديث الصفحة.');return}
+if(!firebase.apps.length)firebase.initializeApp(C);
+var a=firebase.auth(),db=firebase.firestore(),ok=0;
+a.getRedirectResult().catch(function(){});
+a.onAuthStateChanged(function(u){ok=1;u?board(u,db):login(a)});
+setTimeout(function(){if(!ok)login(a)},6000);
+}catch(e){say('حصلت مشكلة. جرّب تحديث الصفحة.')}}
+function login(a){say('');
+X.innerHTML='<div class="nt">سجّل دخول بحساب جوجل عشان تشوف ترتيبك بين الطلاب.</div><button class="b" id="g">سجّل دخول بجوجل</button>';
+document.getElementById('g').onclick=function(){var b=this;b.disabled=1;b.textContent='بيفتح جوجل...';
+var p=new firebase.auth.GoogleAuthProvider();
+a.signInWithPopup(p).catch(function(){a.signInWithRedirect(p).catch(function(){b.disabled=0;b.textContent='سجّل دخول بجوجل';say('مش عارف أفتح تسجيل الدخول. جرّب من كروم أو سفاري.')})})}}
+function board(u,db){say('');var R=db.collection('leaderboard');
+R.doc(u.uid).get().catch(function(){return null}).then(function(m){
+return R.orderBy('correct','desc').limit(100).get().catch(function(){return R.orderBy('pct','desc').limit(100).get()})
+.then(function(s){return {m:m&&m.exists?m.data():null,s:s}})})
+.then(function(o){var rows=[];
+o.s.forEach(function(d){var v=d.data()||{};rows.push({id:d.id,n:v.name||'',p:(typeof v.pct=='number'?v.pct:0),c:(typeof v.correct=='number'?v.correct:0)})});
+rows.sort(function(a,b){return (b.c-a.c)||(b.p-a.p)});
+paint(rows.slice(0,100),u.uid,o.m)})
+.catch(function(){X.innerHTML='';say('مش قادر أجيب الترتيب دلوقتي. جرّب تاني بعدين.')})}
+function paint(rows,uid,me){
+if(!rows.length){X.innerHTML='';say('مفيش نتايج لسه. حلّ أي سؤال وترتيبك هيظهر هنا.');return}
+var i=-1,h='';
+for(var k=0;k<rows.length;k++)if(rows[k].id===uid)i=k;
+if(rows.length>2){h='<div class="d">'+pod(rows[1],'٢','')+pod(rows[0],'١','q1')+pod(rows[2],'٣','q3')+'</div>'}
+for(var j=(rows.length>2?3:0);j<rows.length;j++){var r=rows[j],y=r.id===uid;
+h+='<div class="r'+(y?' me':'')+'"><span class="n">'+(j+1)+'</span><span class="u">'+(y?'أنت':esc(r.n||'طالب'))+'</span><span class="c">'+(r.p?'<span dir="ltr">'+r.p+'%</span> دقة':'')+'</span><span class="v">'+r.c+' نقطة</span></div>'}
+X.innerHTML=h+'<div id="my"></div>';
+var k2='';
+if(i>=0)k2='<div class="k"><div class="g">'+(i+1)+'</div><div><b>ترتيبك: '+(i+1)+'</b><i>'+rows[i].c+' نقطة · دقة <span dir="ltr">'+rows[i].p+'%</span></i></div></div>';
+else if(me)k2='<div class="k"><div class="g">+١٠٠</div><div><b>ترتيبك برّه أفضل ١٠٠</b><i>'+(me.correct||0)+' نقطة · كمّل أسئلة أكتر</i></div></div>';
+else k2='<div class="k"><div class="g">—</div><div><b>لسه مفيش ترتيب ليك</b><i>حلّ أي سؤال وترتيبك هيظهر هنا</i></div></div>';
+document.getElementById('my').innerHTML=k2}
+function pod(r,m,c){return '<div class="p '+c+'"><div class="m">'+m+'</div><div class="a">'+esc((r.n||'ط').trim().charAt(0))+'</div><b>'+esc(r.n||'طالب')+'</b><i>'+r.c+' نقطة</i></div>'}
+</script>
+</html>
