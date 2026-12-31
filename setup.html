@@ -156,7 +156,7 @@ document.getElementById('next').addEventListener('click',function(){
     localStorage.setItem('am_spec_name',s.name);
     localStorage.setItem('am_subjects',JSON.stringify(subs));
   }catch(err){}
-  location.href='dashboard.html;
+  location.href='dashboard.html';
 });
 document.getElementById('back').addEventListener('click',function(){ if(step>1){step--;paint();window.scrollTo(0,0);} });
 if(location.hash==='#2'){step=2;paint();}
